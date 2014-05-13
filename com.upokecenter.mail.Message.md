@@ -24,10 +24,16 @@ Represents an email message. <p><b>Thread safety:</b> This class
  bodies, and in the prologue and epilogue of multipart messages (which
  will be ignored), if the transfer encoding is absent or ((declared
  instanceof 7bit) ? (7bit)declared : null), any 8-bit bytes are replaced
- with question marks.</li> <li>The name <code>ascii</code> is treated
- as a synonym for <code>us-ascii</code> , despite being a reserved
- name under RFC 2046.</li> <li>If a sequence of encoded words (RFC
- 2047) decodes to a string with a CTL character (U + 007F, or a character
+ with question marks.</li> <li>In text/html message bodies, if the
+ transfer encoding is absent or ((declared instanceof 7bit) ? (7bit)declared
+ : null), and the charset is declared as "ascii", "us-ascii", "windows-1252",
+ or "iso-8859-*" (all single byte encodings), the transfer encoding
+ is treated as 8bit instead.</li> <li>The name <code>ascii</code>
+ is treated as a synonym for <code>us-ascii</code> , despite being
+ a reserved name under RFC 2046. The name <code>cp1252</code> is treated
+ as a synonym for <code>windows-1252</code> , even though it's not
+ an IANA registered alias.</li> <li>If a sequence of encoded words
+ (RFC 2047) decodes to a string with a CTL character (U + 007F, or a character
  less than U + 0020 and not TAB) after being converted to Unicode, the
  encoded words are left un-decoded.</li> </ul>
 ## Methods
@@ -43,13 +49,16 @@ Represents an email message. <p><b>Thread safety:</b> This class
 * `Message GetBodyMessage()`<br>
   Returns the mail message contained in this message's body.
 * `String getBodyString()`<br>
-  Gets a value not documented yet.
+  Gets the body of this message as a Unicode string.
 * `List<NamedAddress> getCCAddresses()`<br>
   Gets a list of addresses found in the CC header field or fields.
 * `ContentDisposition getContentDisposition()`<br>
   Gets this message's content disposition.
 * `MediaType getContentType()`<br>
   Gets this message's media type.
+* `String getFileName()`<br>
+  Gets a filename suggested by this message for saving the message's
+ body to a file.
 * `List<NamedAddress> getFromAddresses()`<br>
   Gets a value not documented yet.
 * `String GetHeader(String name)`<br>
@@ -64,7 +73,7 @@ Represents an email message. <p><b>Thread safety:</b> This class
 * `List<NamedAddress> getToAddresses()`<br>
   Gets a list of addresses found in the To header field or fields.
 * `Message RemoveHeader(String name)`<br>
-  Not documented yet.
+  Removes all instances of the given header field from this message.
 * `void setContentDisposition(ContentDisposition value)`<br>
 * `void setContentType(MediaType value)`<br>
 * `Message SetHeader(String name,
@@ -210,11 +219,17 @@ Gets this message's subject.
     public void setSubject(String value)
 ### getBodyString
     public String getBodyString()
-Gets a value not documented yet.
+Gets the body of this message as a Unicode string.
 
 **Returns:**
 
-* A value not documented yet.
+* The body of this message as a Unicode string.
+
+
+**Throws:**
+
+* <code>UnsupportedOperationException</code> - This message has no character encoding
+ declared on it, or the character encoding is not supported.
 
 ### GetBodyMessage
     public Message GetBodyMessage()
@@ -222,8 +237,8 @@ Returns the mail message contained in this message's body.
 
 **Returns:**
 
-* A message object if this object's content type is "message/rfc822"
- or "message/global", or null otherwise.
+* A message object if this object's content type is "message/rfc822",
+ "message/news", or "message/global", or null otherwise.
 
 ### getContentType
     public MediaType getContentType()
@@ -245,6 +260,16 @@ Gets this message's content disposition.
 
 ### setContentDisposition
     public void setContentDisposition(ContentDisposition value)
+### getFileName
+    public String getFileName()
+Gets a filename suggested by this message for saving the message's
+ body to a file.
+
+**Returns:**
+
+* A suggested name for the file, or the empty string if there
+ is no filename suggested by the content type or content disposition.
+
 ### GetHeader
     public String GetHeader(String name)
 Gets the first instance of the header field with the specified name,
@@ -287,30 +312,38 @@ Sets the value of this message's header field. If a header field with
 
 ### RemoveHeader
     public Message RemoveHeader(String name)
-Not documented yet.
+Removes all instances of the given header field from this message.
+ If this is a multipart message, the header field is not removed from
+ its body part headers.
 
 **Parameters:**
 
-* <code>name</code> - A string object.
+* <code>name</code> - The name of the header field to remove.
 
 
 **Returns:**
 
-* A Message object.
+* This instance.
 
 ### Generate
     public String Generate()
 Generates this message's data in text form.<p>The generated message
  will always be 7-bit ASCII, and the transfer encoding will always
  be 7bit, quoted-printable, or base64 (the declared transfer encoding
- for this message will be ignored).</p> <p> If the From header field
- has an invalid syntax or has no addresses, or if the field is missing,
- this method will generate a synthetic From field with the contents
- of the previous From field or fields as the name, and the address <code>me@author-address.invalid</code>
+ for this message will be ignored).</p> <p>The following applies
+ to the From, To, Cc, and Bcc header fields. If the header field has an
+ invalid syntax or has no addresses, this method will generate a synthetic
+ header field with the display-name set to the contents of all of the
+ header fields with the same name, and the address set to <code>me@[header-name]-address.invalid</code>
  as the address (a <code>.invalid</code> address is a reserved address
  that can never belong to anyone). </p>
 
 **Returns:**
 
 * The generated message.
+
+
+**Throws:**
+
+* <code>MessageDataException</code> - The message can't be generated.
 

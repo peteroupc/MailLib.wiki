@@ -1,20 +1,15 @@
 # com.upokecenter.text.Idna
 
-    public class Idna extends Object
+    public final class Idna extends Object
 
 Contains methods that implement Internationalized Domain Names
  in Applications (IDNA).
 ## Methods
 
-* `Idna()`<br>
 * `static String EncodeDomainName(String value)`<br>
   Tries to encode each label of a domain name into PunyCode.
 * `static boolean IsValidDomainName(String str,
                  boolean lookupRules)`<br>
-
-## Constructors
-
-* `Idna()`<br>
 
 ## Method Details
 

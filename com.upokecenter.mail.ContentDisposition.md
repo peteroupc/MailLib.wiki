@@ -23,6 +23,9 @@ Description of ContentDisposition.
   Gets a value indicating whether the disposition type is attachment.
 * `boolean isInline()`<br>
   Gets a value indicating whether the disposition type is inline.
+* `static String MakeFilename(String str)`<br>
+  Converts a filename from the Content-Disposition header to a suitable
+ name for saving data to a file.
 * `static ContentDisposition Parse(String dispoValue)`<br>
   Parses a media type string and returns a media type object.
 * `static ContentDisposition Parse(String str,
@@ -103,6 +106,25 @@ Converts this object to a text string.
 **Returns:**
 
 * A string representation of this object.
+
+### MakeFilename
+    public static String MakeFilename(String str)
+Converts a filename from the Content-Disposition header to a suitable
+ name for saving data to a file.
+
+**Parameters:**
+
+* <code>str</code> - A string representing a file name.
+
+
+**Returns:**
+
+* A string with the converted version of the file name. Among
+ other things, encoded words under RFC 2047 are decoded (since they
+ occur so frequently in Content-Disposition filenames); characters
+ unsuitable for use in a filename (including the directory separators
+ slash and backslash) are replaced with underscores; and the filename
+ is truncated if it would otherwise be too long.
 
 ### GetParameter
     public String GetParameter(String name)

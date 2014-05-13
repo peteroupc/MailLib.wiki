@@ -36,10 +36,6 @@ Exception thrown when a message has invalid syntax.
 Not documented yet.
 
 
-* [com.upokecenter.text.ByteData](wiki/com.upokecenter.text.ByteData) - 
-Not documented yet.
-
-
 * [com.upokecenter.text.Idna](wiki/com.upokecenter.text.Idna) - 
 Contains methods that implement Internationalized Domain Names
  in Applications (IDNA).
@@ -51,8 +47,14 @@ Implements the Unicode normalization algorithm and contains methods
  normalization.
 
 
+* [com.upokecenter.text.NormalizingCharacterInput](wiki/com.upokecenter.text.NormalizingCharacterInput) - 
+Implements the Unicode normalization algorithm and contains methods
+ and functionality to test and convert Unicode strings for Unicode
+ normalization.
+
+
 * [com.upokecenter.text.Normalization](wiki/com.upokecenter.text.Normalization) - 
-Not documented yet.
+Represents a Unicode normalization form.
 
 
 * [com.upokecenter.util.ArrayWriter](wiki/com.upokecenter.util.ArrayWriter) - 

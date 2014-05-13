@@ -2,17 +2,19 @@
 
     public enum Normalization extends Enum<Normalization>
 
-Not documented yet.
+Represents a Unicode normalization form.
 ## Enum Constants
 
 * `NFC`<br>
-  Normalization form C.
+  Normalization form C: canonical decomposition followed by canonical
+ composition.
 * `NFD`<br>
-  Normalization form D.
+  Normalization form D: canonical decomposition.
 * `NFKC`<br>
-  Normalization form KC.
+  Normalization form KC: compatibility decomposition followed by
+ canonical composition.
 * `NFKD`<br>
-  Normalization form KD.
+  Normalization form KD: compatibility decomposition.
 
 ## Methods
 
@@ -23,16 +25,18 @@ Not documented yet.
 
 ### NFC
     public static final Normalization NFC
-Normalization form C.
+Normalization form C: canonical decomposition followed by canonical
+ composition.
 ### NFD
     public static final Normalization NFD
-Normalization form D.
+Normalization form D: canonical decomposition.
 ### NFKC
     public static final Normalization NFKC
-Normalization form KC.
+Normalization form KC: compatibility decomposition followed by
+ canonical composition.
 ### NFKD
     public static final Normalization NFKD
-Normalization form KD.
+Normalization form KD: compatibility decomposition.
 ## Method Details
 
 ### values
