@@ -24,11 +24,16 @@ Represents an email message. <p><b>Thread safety:</b> This class
  bodies, and in the prologue and epilogue of multipart messages (which
  will be ignored), if the transfer encoding is absent or ((declared
  instanceof 7bit) ? (7bit)declared : null), any 8-bit bytes are replaced
- with question marks.</li> <li>In text/html message bodies, if the
- transfer encoding is absent or ((declared instanceof 7bit) ? (7bit)declared
- : null), and the charset is declared as <code>ascii</code> , <code>us-ascii</code>
- , "windows-1252", or "iso-8859-*" (all single byte encodings),
- the transfer encoding is treated as 8bit instead.</li> <li>The name
+ with question marks.</li> <li>If the transfer encoding is absent
+ or ((declared instanceof 7bit) ? (7bit)declared : null), and the
+ charset is declared to be <code>utf-8</code> , the transfer encoding
+ is treated as 8bit instead.</li> <li>In text/html message bodies,
+ if the transfer encoding is absent or ((declared instanceof 7bit)
+ ? (7bit)declared : null), and the charset is declared to be <code>ascii</code>
+ , <code>us-ascii</code> , "windows-1252", or "iso-8859-*" (all
+ single byte encodings), the transfer encoding is treated as 8bit
+ instead.</li> <li>If the first line of the message starts with the
+ word "From" followed by a space, it is skipped.</li> <li>The name
  <code>ascii</code> is treated as a synonym for <code>us-ascii</code>
  , despite being a reserved name under RFC 2046. The name <code>cp1252</code>
  is treated as a synonym for <code>windows-1252</code> , even though
@@ -64,8 +69,12 @@ Represents an email message. <p><b>Thread safety:</b> This class
 * `String GetHeader(String name)`<br>
   Gets the first instance of the header field with the specified name,
  comparing the field name in an ASCII case-insensitive manner.
-* `List<String> getHeaders()`<br>
+* `List<Map.Entry<String,String>> getHeaderFields()`<br>
   Gets a snapshot of the header fields of this message.
+* `List<String> getHeaders()`<br>
+  Deprecated. 
+Use HeaderFields instead.
+ Use HeaderFields instead.
 * `List<Message> getParts()`<br>
   Gets a value not documented yet.
 * `String getSubject()`<br>
@@ -105,16 +114,24 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### getHeaders
-    public List<String> getHeaders()
-Gets a snapshot of the header fields of this message. The list contains
- an alternating set of header field names and values, in the order they
- were declared in the message.
+    @Deprecated
+public List<String> getHeaders()
+<span class="strong">Deprecated.</span>&nbsp;<i>Use HeaderFields instead.</i>
 
 **Returns:**
 
 * A snapshot of the header fields of this message. The list contains
  an alternating set of header field names and values, in the order they
  were declared in the message.
+
+### getHeaderFields
+    public List<Map.Entry<String,String>> getHeaderFields()
+Gets a snapshot of the header fields of this message. For each item
+ in the list, the key is the header field's name and the value is its value.
+
+**Returns:**
+
+* A snapshot of the header fields of this message.
 
 ### GetBody
     public byte[] GetBody()
