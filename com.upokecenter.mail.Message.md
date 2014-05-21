@@ -54,7 +54,7 @@ Represents an email message. <p><b>Thread safety:</b> This class
 * `List<NamedAddress> getBccAddresses()`<br>
   Gets a value not documented yet.
 * `byte[] GetBody()`<br>
-  Gets a value not documented yet.
+  Gets the byte array for this message's body.
 * `Message GetBodyMessage()`<br>
   Returns the mail message contained in this message's body.
 * `String getBodyString()`<br>
@@ -87,6 +87,8 @@ Use HeaderFields instead.
   Gets a list of addresses found in the To header field or fields.
 * `Message RemoveHeader(String name)`<br>
   Removes all instances of the given header field from this message.
+* `void SetBody(byte[] bytes)`<br>
+  Sets the body of this message to the given byte array.
 * `void setContentDisposition(ContentDisposition value)`<br>
 * `void setContentType(MediaType value)`<br>
 * `Message SetHeader(String name,
@@ -139,11 +141,24 @@ Gets a snapshot of the header fields of this message. For each item
 
 ### GetBody
     public byte[] GetBody()
-Gets a value not documented yet.
+Gets the byte array for this message's body.
 
 **Returns:**
 
 * A byte array.
+
+### SetBody
+    public void SetBody(byte[] bytes)
+Sets the body of this message to the given byte array.
+
+**Parameters:**
+
+* <code>bytes</code> - A byte array.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - "Body" is null.
 
 ### SetTextBody
     public Message SetTextBody(String str)
@@ -298,13 +313,18 @@ Gets the first instance of the header field with the specified name,
 
 **Parameters:**
 
-* <code>name</code> - A string object.
+* <code>name</code> - The name of a header field.
 
 
 **Returns:**
 
 * The value of the first header field with that name, or null
  if there is none.
+
+
+**Throws:**
+
+* <code>NullPointerException</code> - Name is null.
 
 ### SetHeader
     public Message SetHeader(String name,
