@@ -1,19 +1,19 @@
 # com.upokecenter.mail.MessageDataException
 
-    public class MessageDataException extends RuntimeException
+    public class MessageDataException extends java.lang.RuntimeException
 
 Exception thrown when a message has invalid syntax.
 ## Methods
 
 * `MessageDataException()`<br>
-* `MessageDataException(String message)`<br>
-* `MessageDataException(String message,
-                    Throwable innerException)`<br>
+* `MessageDataException(java.lang.String message)`<br>
+* `MessageDataException(java.lang.String message,
+                    java.lang.Throwable innerException)`<br>
 
 ## Constructors
 
 * `MessageDataException()`<br>
-* `MessageDataException(String message)`<br>
-* `MessageDataException(String message,
-                    Throwable innerException)`<br>
+* `MessageDataException(java.lang.String message)`<br>
+* `MessageDataException(java.lang.String message,
+                    java.lang.Throwable innerException)`<br>
 

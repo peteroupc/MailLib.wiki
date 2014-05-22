@@ -1,26 +1,26 @@
 # com.upokecenter.mail.Address
 
-    public class Address extends Object
+    public class Address extends java.lang.Object
 
 Represents an email address.
 ## Methods
 
-* `Address(String addressValue)`<br>
-* `String getDomain()`<br>
+* `Address(java.lang.String addressValue)`<br>
+* `java.lang.String getDomain()`<br>
   Gets a value not documented yet.
-* `String getLocalPart()`<br>
+* `java.lang.String getLocalPart()`<br>
   Gets a value not documented yet.
-* `String toString()`<br>
+* `java.lang.String toString()`<br>
   Converts this object to a text string.
 
 ## Constructors
 
-* `Address(String addressValue)`<br>
+* `Address(java.lang.String addressValue)`<br>
 
 ## Method Details
 
 ### getLocalPart
-    public String getLocalPart()
+    public java.lang.String getLocalPart()
 Gets a value not documented yet.
 
 **Returns:**
@@ -28,12 +28,12 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### toString
-    public String toString()
+    public java.lang.String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Returns:**
@@ -41,7 +41,7 @@ Converts this object to a text string.
 * A string representation of this object.
 
 ### getDomain
-    public String getDomain()
+    public java.lang.String getDomain()
 Gets a value not documented yet.
 
 **Returns:**

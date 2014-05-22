@@ -1,6 +1,6 @@
 # com.upokecenter.mail.Message
 
-    public final class Message extends Object
+    public final class Message extends java.lang.Object
 
 Represents an email message. <p><b>Thread safety:</b> This class
  is mutable; its properties can be changed. None of its methods are
@@ -30,11 +30,11 @@ Represents an email message. <p><b>Thread safety:</b> This class
  is treated as 8bit instead.</li> <li>In text/html message bodies,
  if the transfer encoding is absent or ((declared instanceof 7bit)
  ? (7bit)declared : null), and the charset is declared to be <code>ascii</code>
- , <code>us-ascii</code> , "windows-1252", or "iso-8859-*" (all
- single byte encodings), the transfer encoding is treated as 8bit
- instead.</li> <li>If the first line of the message starts with the
- word "From" followed by a space, it is skipped.</li> <li>The name
- <code>ascii</code> is treated as a synonym for <code>us-ascii</code>
+ , <code>us-ascii</code> , "windows-1252", "windows-1251", or
+ "iso-8859-*" (all single byte encodings), the transfer encoding
+ is treated as 8bit instead.</li> <li>If the first line of the message
+ starts with the word "From" followed by a space, it is skipped.</li>
+ <li>The name <code>ascii</code> is treated as a synonym for <code>us-ascii</code>
  , despite being a reserved name under RFC 2046. The name <code>cp1252</code>
  is treated as a synonym for <code>windows-1252</code> , even though
  it's not an IANA registered alias.</li> <li>If a sequence of encoded
@@ -48,71 +48,71 @@ Represents an email message. <p><b>Thread safety:</b> This class
 ## Methods
 
 * `Message()`<br>
-* `Message(InputStream stream)`<br>
-* `String Generate()`<br>
+* `Message(java.io.InputStream stream)`<br>
+* `java.lang.String Generate()`<br>
   Generates this message's data in text form.
-* `List<NamedAddress> getBccAddresses()`<br>
+* `java.util.List<NamedAddress> getBccAddresses()`<br>
   Gets a value not documented yet.
 * `byte[] GetBody()`<br>
   Gets the byte array for this message's body.
 * `Message GetBodyMessage()`<br>
   Returns the mail message contained in this message's body.
-* `String getBodyString()`<br>
+* `java.lang.String getBodyString()`<br>
   Gets the body of this message as a Unicode string.
-* `List<NamedAddress> getCCAddresses()`<br>
+* `java.util.List<NamedAddress> getCCAddresses()`<br>
   Gets a list of addresses found in the CC header field or fields.
 * `ContentDisposition getContentDisposition()`<br>
   Gets this message's content disposition.
 * `MediaType getContentType()`<br>
   Gets this message's media type.
-* `String getFileName()`<br>
+* `java.lang.String getFileName()`<br>
   Gets a filename suggested by this message for saving the message's
  body to a file.
-* `List<NamedAddress> getFromAddresses()`<br>
+* `java.util.List<NamedAddress> getFromAddresses()`<br>
   Gets a value not documented yet.
-* `String GetHeader(String name)`<br>
+* `java.lang.String GetHeader(java.lang.String name)`<br>
   Gets the first instance of the header field with the specified name,
  comparing the field name in an ASCII case-insensitive manner.
-* `List<Map.Entry<String,String>> getHeaderFields()`<br>
+* `java.util.List<java.util.Map.Entry<java.lang.String,java.lang.String>> getHeaderFields()`<br>
   Gets a snapshot of the header fields of this message.
-* `List<String> getHeaders()`<br>
+* `java.util.List<java.lang.String> getHeaders()`<br>
   Deprecated. 
 Use HeaderFields instead.
  Use HeaderFields instead.
-* `List<Message> getParts()`<br>
+* `java.util.List<Message> getParts()`<br>
   Gets a value not documented yet.
-* `String getSubject()`<br>
+* `java.lang.String getSubject()`<br>
   Gets this message's subject.
-* `List<NamedAddress> getToAddresses()`<br>
+* `java.util.List<NamedAddress> getToAddresses()`<br>
   Gets a list of addresses found in the To header field or fields.
-* `Message RemoveHeader(String name)`<br>
+* `Message RemoveHeader(java.lang.String name)`<br>
   Removes all instances of the given header field from this message.
 * `void SetBody(byte[] bytes)`<br>
   Sets the body of this message to the given byte array.
 * `void setContentDisposition(ContentDisposition value)`<br>
 * `void setContentType(MediaType value)`<br>
-* `Message SetHeader(String name,
-         String value)`<br>
+* `Message SetHeader(java.lang.String name,
+         java.lang.String value)`<br>
   Sets the value of this message's header field.
-* `Message SetHtmlBody(String str)`<br>
+* `Message SetHtmlBody(java.lang.String str)`<br>
   Sets the body of this message to the specified string in HTML format.
-* `void setSubject(String value)`<br>
-* `Message SetTextAndHtml(String text,
-              String html)`<br>
+* `void setSubject(java.lang.String value)`<br>
+* `Message SetTextAndHtml(java.lang.String text,
+              java.lang.String html)`<br>
   Sets the body of this message to a multipart body with plain text and
  HTML versions of the same message.
-* `Message SetTextBody(String str)`<br>
+* `Message SetTextBody(java.lang.String str)`<br>
   Sets the body of this message to the specified plain text string.
 
 ## Constructors
 
 * `Message()`<br>
-* `Message(InputStream stream)`<br>
+* `Message(java.io.InputStream stream)`<br>
 
 ## Method Details
 
 ### getParts
-    public List<Message> getParts()
+    public java.util.List<Message> getParts()
 Gets a value not documented yet.
 
 **Returns:**
@@ -121,7 +121,7 @@ Gets a value not documented yet.
 
 ### getHeaders
     @Deprecated
-public List<String> getHeaders()
+public java.util.List<java.lang.String> getHeaders()
 <span class="strong">Deprecated.</span>&nbsp;<i>Use HeaderFields instead.</i>
 
 **Returns:**
@@ -131,7 +131,7 @@ public List<String> getHeaders()
  were declared in the message.
 
 ### getHeaderFields
-    public List<Map.Entry<String,String>> getHeaderFields()
+    public java.util.List<java.util.Map.Entry<java.lang.String,java.lang.String>> getHeaderFields()
 Gets a snapshot of the header fields of this message. For each item
  in the list, the key is the header field's name and the value is its value.
 
@@ -158,10 +158,10 @@ Sets the body of this message to the given byte array.
 
 **Throws:**
 
-* <code>NullPointerException</code> - Bytes is null.
+* <code>java.lang.NullPointerException</code> - Bytes is null.
 
 ### SetTextBody
-    public Message SetTextBody(String str)
+    public Message SetTextBody(java.lang.String str)
 Sets the body of this message to the specified plain text string. The
  character sequences CR, LF, and CR/LF will be converted to CR/LF line
  breaks. Unpaired surrogate code points will be replaced with replacement
@@ -177,7 +177,7 @@ Sets the body of this message to the specified plain text string. The
 * This instance.
 
 ### SetHtmlBody
-    public Message SetHtmlBody(String str)
+    public Message SetHtmlBody(java.lang.String str)
 Sets the body of this message to the specified string in HTML format.
  The character sequences CR, LF, and CR/LF will be converted to CR/LF
  line breaks. Unpaired surrogate code points will be replaced with
@@ -193,8 +193,8 @@ Sets the body of this message to the specified string in HTML format.
 * This instance.
 
 ### SetTextAndHtml
-    public Message SetTextAndHtml(String text,
-                     String html)
+    public Message SetTextAndHtml(java.lang.String text,
+                     java.lang.String html)
 Sets the body of this message to a multipart body with plain text and
  HTML versions of the same message. The character sequences CR, LF,
  and CR/LF will be converted to CR/LF line breaks. Unpaired surrogate
@@ -212,7 +212,7 @@ Sets the body of this message to a multipart body with plain text and
 * This instance.
 
 ### getFromAddresses
-    public List<NamedAddress> getFromAddresses()
+    public java.util.List<NamedAddress> getFromAddresses()
 Gets a value not documented yet.
 
 **Returns:**
@@ -220,7 +220,7 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### getToAddresses
-    public List<NamedAddress> getToAddresses()
+    public java.util.List<NamedAddress> getToAddresses()
 Gets a list of addresses found in the To header field or fields.
 
 **Returns:**
@@ -228,7 +228,7 @@ Gets a list of addresses found in the To header field or fields.
 * A list of addresses found in the To header field or fields.
 
 ### getCCAddresses
-    public List<NamedAddress> getCCAddresses()
+    public java.util.List<NamedAddress> getCCAddresses()
 Gets a list of addresses found in the CC header field or fields.
 
 **Returns:**
@@ -236,7 +236,7 @@ Gets a list of addresses found in the CC header field or fields.
 * A list of addresses found in the CC header field or fields.
 
 ### getBccAddresses
-    public List<NamedAddress> getBccAddresses()
+    public java.util.List<NamedAddress> getBccAddresses()
 Gets a value not documented yet.
 
 **Returns:**
@@ -244,7 +244,7 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### getSubject
-    public String getSubject()
+    public java.lang.String getSubject()
 Gets this message's subject.
 
 **Returns:**
@@ -252,9 +252,9 @@ Gets this message's subject.
 * This message's subject.
 
 ### setSubject
-    public void setSubject(String value)
+    public void setSubject(java.lang.String value)
 ### getBodyString
-    public String getBodyString()
+    public java.lang.String getBodyString()
 Gets the body of this message as a Unicode string.
 
 **Returns:**
@@ -264,7 +264,7 @@ Gets the body of this message as a Unicode string.
 
 **Throws:**
 
-* <code>UnsupportedOperationException</code> - This message has no character encoding
+* <code>java.lang.UnsupportedOperationException</code> - This message has no character encoding
  declared on it, or the character encoding is not supported.
 
 ### GetBodyMessage
@@ -297,7 +297,7 @@ Gets this message's content disposition.
 ### setContentDisposition
     public void setContentDisposition(ContentDisposition value)
 ### getFileName
-    public String getFileName()
+    public java.lang.String getFileName()
 Gets a filename suggested by this message for saving the message's
  body to a file.
 
@@ -307,7 +307,7 @@ Gets a filename suggested by this message for saving the message's
  is no filename suggested by the content type or content disposition.
 
 ### GetHeader
-    public String GetHeader(String name)
+    public java.lang.String GetHeader(java.lang.String name)
 Gets the first instance of the header field with the specified name,
  comparing the field name in an ASCII case-insensitive manner.
 
@@ -324,11 +324,11 @@ Gets the first instance of the header field with the specified name,
 
 **Throws:**
 
-* <code>NullPointerException</code> - Name is null.
+* <code>java.lang.NullPointerException</code> - Name is null.
 
 ### SetHeader
-    public Message SetHeader(String name,
-                String value)
+    public Message SetHeader(java.lang.String name,
+                java.lang.String value)
 Sets the value of this message's header field. If a header field with
  the same name exists, its value is replaced.
 
@@ -347,12 +347,12 @@ Sets the value of this message's header field. If a header field with
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The header field name is too long
+* <code>java.lang.IllegalArgumentException</code> - The header field name is too long
  or contains an invalid character, or the header field's value is syntactically
  invalid.
 
 ### RemoveHeader
-    public Message RemoveHeader(String name)
+    public Message RemoveHeader(java.lang.String name)
 Removes all instances of the given header field from this message.
  If this is a multipart message, the header field is not removed from
  its body part headers.
@@ -367,7 +367,7 @@ Removes all instances of the given header field from this message.
 * This instance.
 
 ### Generate
-    public String Generate()
+    public java.lang.String Generate()
 Generates this message's data in text form.<p>The generated message
  will always be 7-bit ASCII, and the transfer encoding will always
  be 7bit, quoted-printable, or base64 (the declared transfer encoding

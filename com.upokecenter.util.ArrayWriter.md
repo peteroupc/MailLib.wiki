@@ -1,6 +1,6 @@
 # com.upokecenter.util.ArrayWriter
 
-    public final class ArrayWriter extends Object
+    public final class ArrayWriter extends java.lang.Object
 
 A lightweight version of MemoryStream, since it doesn't derive from
  InputStream and doesn't use IO exceptions.

@@ -1,6 +1,6 @@
 # com.upokecenter.mail.ContentDisposition
 
-    public class ContentDisposition extends Object
+    public class ContentDisposition extends java.lang.Object
 
 Description of ContentDisposition.
 ## Fields
@@ -10,12 +10,12 @@ Description of ContentDisposition.
 
 ## Methods
 
-* `boolean equals(Object obj)`<br>
-* `String getDispositionType()`<br>
+* `boolean equals(java.lang.Object obj)`<br>
+* `java.lang.String getDispositionType()`<br>
   Gets a value not documented yet.
-* `String GetParameter(String name)`<br>
+* `java.lang.String GetParameter(java.lang.String name)`<br>
   Not documented yet.
-* `Map<String,String> getParameters()`<br>
+* `java.util.Map<java.lang.String,java.lang.String> getParameters()`<br>
   Gets a value not documented yet.
 * `int hashCode()`<br>
   Returns the hash code for this instance.
@@ -23,15 +23,15 @@ Description of ContentDisposition.
   Gets a value indicating whether the disposition type is attachment.
 * `boolean isInline()`<br>
   Gets a value indicating whether the disposition type is inline.
-* `static String MakeFilename(String str)`<br>
+* `static java.lang.String MakeFilename(java.lang.String str)`<br>
   Converts a filename from the Content-Disposition header to a suitable
  name for saving data to a file.
-* `static ContentDisposition Parse(String dispoValue)`<br>
+* `static ContentDisposition Parse(java.lang.String dispoValue)`<br>
   Parses a media type string and returns a media type object.
-* `static ContentDisposition Parse(String str,
+* `static ContentDisposition Parse(java.lang.String str,
      ContentDisposition defaultValue)`<br>
   Not documented yet.
-* `String toString()`<br>
+* `java.lang.String toString()`<br>
   Converts this object to a text string.
 
 ## Field Details
@@ -43,7 +43,7 @@ Description of ContentDisposition.
 ## Method Details
 
 ### getDispositionType
-    public String getDispositionType()
+    public java.lang.String getDispositionType()
 Gets a value not documented yet.
 
 **Returns:**
@@ -51,11 +51,11 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### equals
-    public boolean equals(Object obj)
+    public boolean equals(java.lang.Object obj)
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 ### hashCode
     public int hashCode()
@@ -63,7 +63,7 @@ Returns the hash code for this instance.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Returns:**
@@ -87,7 +87,7 @@ Gets a value indicating whether the disposition type is attachment.
 * Whether the disposition type is attachment.
 
 ### getParameters
-    public Map<String,String> getParameters()
+    public java.util.Map<java.lang.String,java.lang.String> getParameters()
 Gets a value not documented yet.
 
 **Returns:**
@@ -95,12 +95,12 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### toString
-    public String toString()
+    public java.lang.String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Returns:**
@@ -108,7 +108,7 @@ Converts this object to a text string.
 * A string representation of this object.
 
 ### MakeFilename
-    public static String MakeFilename(String str)
+    public static java.lang.String MakeFilename(java.lang.String str)
 Converts a filename from the Content-Disposition header to a suitable
  name for saving data to a file.
 
@@ -128,7 +128,7 @@ Converts a filename from the Content-Disposition header to a suitable
  would otherwise be too long.
 
 ### GetParameter
-    public String GetParameter(String name)
+    public java.lang.String GetParameter(java.lang.String name)
 Not documented yet.
 
 **Parameters:**
@@ -141,7 +141,7 @@ Not documented yet.
 * A string object.
 
 ### Parse
-    public static ContentDisposition Parse(String dispoValue)
+    public static ContentDisposition Parse(java.lang.String dispoValue)
 Parses a media type string and returns a media type object.
 
 **Parameters:**
@@ -155,7 +155,7 @@ Parses a media type string and returns a media type object.
  is empty or syntactically invalid.
 
 ### Parse
-    public static ContentDisposition Parse(String str,
+    public static ContentDisposition Parse(java.lang.String str,
                        ContentDisposition defaultValue)
 Not documented yet.
 

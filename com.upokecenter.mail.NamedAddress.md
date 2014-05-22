@@ -1,49 +1,49 @@
 # com.upokecenter.mail.NamedAddress
 
-    public class NamedAddress extends Object
+    public class NamedAddress extends java.lang.Object
 
 Represents an email address and a name for that address.
 ## Methods
 
-* `NamedAddress(String address)`<br>
-* `NamedAddress(String displayName,
+* `NamedAddress(java.lang.String address)`<br>
+* `NamedAddress(java.lang.String displayName,
             Address address)`<br>
-* `NamedAddress(String groupName,
-            List<NamedAddress> mailboxes)`<br>
-* `NamedAddress(String displayName,
-            String address)`<br>
-* `NamedAddress(String displayName,
-            String localPart,
-            String domain)`<br>
+* `NamedAddress(java.lang.String groupName,
+            java.util.List<NamedAddress> mailboxes)`<br>
+* `NamedAddress(java.lang.String displayName,
+            java.lang.String address)`<br>
+* `NamedAddress(java.lang.String displayName,
+            java.lang.String localPart,
+            java.lang.String domain)`<br>
 * `Address getAddress()`<br>
   Gets a value not documented yet.
-* `List<NamedAddress> getGroupAddresses()`<br>
+* `java.util.List<NamedAddress> getGroupAddresses()`<br>
   Gets a value not documented yet.
-* `String getName()`<br>
+* `java.lang.String getName()`<br>
   Gets the display name for this email address.
 * `boolean isGroup()`<br>
   Gets a value indicating whether this represents a group of addresses
  rather than a single address.
-* `String toString()`<br>
+* `java.lang.String toString()`<br>
   Converts this object to a text string.
 
 ## Constructors
 
-* `NamedAddress(String address)`<br>
-* `NamedAddress(String displayName,
+* `NamedAddress(java.lang.String address)`<br>
+* `NamedAddress(java.lang.String displayName,
             Address address)`<br>
-* `NamedAddress(String groupName,
-            List<NamedAddress> mailboxes)`<br>
-* `NamedAddress(String displayName,
-            String address)`<br>
-* `NamedAddress(String displayName,
-            String localPart,
-            String domain)`<br>
+* `NamedAddress(java.lang.String groupName,
+            java.util.List<NamedAddress> mailboxes)`<br>
+* `NamedAddress(java.lang.String displayName,
+            java.lang.String address)`<br>
+* `NamedAddress(java.lang.String displayName,
+            java.lang.String localPart,
+            java.lang.String domain)`<br>
 
 ## Method Details
 
 ### getName
-    public String getName()
+    public java.lang.String getName()
 Gets the display name for this email address.
 
 **Returns:**
@@ -68,12 +68,12 @@ Gets a value indicating whether this represents a group of addresses
 * Whether this represents a group of addresses.
 
 ### toString
-    public String toString()
+    public java.lang.String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 
 **Returns:**
@@ -81,7 +81,7 @@ Converts this object to a text string.
 * A string representation of this object.
 
 ### getGroupAddresses
-    public List<NamedAddress> getGroupAddresses()
+    public java.util.List<NamedAddress> getGroupAddresses()
 Gets a value not documented yet.
 
 **Returns:**
