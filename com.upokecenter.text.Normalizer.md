@@ -1,18 +1,18 @@
 # com.upokecenter.text.Normalizer
 
-    public final class Normalizer extends java.lang.Object
+    public final class Normalizer extends Object
 
 Implements the Unicode normalization algorithm and contains methods
  and functionality to test and convert Unicode strings for Unicode
  normalization.
 ## Methods
 
-* `Normalizer(java.lang.String str,
+* `Normalizer(String str,
           Normalization form)`<br>
-* `static boolean IsNormalized(java.lang.String str,
+* `static boolean IsNormalized(String str,
             Normalization form)`<br>
   Not documented yet.
-* `static java.lang.String Normalize(java.lang.String str,
+* `static String Normalize(String str,
          Normalization form)`<br>
 * `int Read(int[] chars,
     int index,
@@ -22,16 +22,16 @@ Implements the Unicode normalization algorithm and contains methods
 
 ## Constructors
 
-* `Normalizer(java.lang.String str,
+* `Normalizer(String str,
           Normalization form)`<br>
 
 ## Method Details
 
 ### Normalize
-    public static java.lang.String Normalize(java.lang.String str,
-                         Normalization form)
+    public static String Normalize(String str,
+               Normalization form)
 ### IsNormalized
-    public static boolean IsNormalized(java.lang.String str,
+    public static boolean IsNormalized(String str,
                    Normalization form)
 Not documented yet.
 

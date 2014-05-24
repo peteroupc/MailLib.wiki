@@ -1,49 +1,49 @@
 # com.upokecenter.mail.MediaTypeBuilder
 
-    public final class MediaTypeBuilder extends java.lang.Object
+    public final class MediaTypeBuilder extends Object
 
 A mutable media type object.
 ## Methods
 
 * `MediaTypeBuilder()`<br>
 * `MediaTypeBuilder(MediaType mt)`<br>
-* `MediaTypeBuilder(java.lang.String type,
-                java.lang.String subtype)`<br>
-* `java.lang.String getSubType()`<br>
+* `MediaTypeBuilder(String type,
+                String subtype)`<br>
+* `String getSubType()`<br>
   Gets this value's subtype.
-* `java.lang.String getTopLevelType()`<br>
+* `String getTopLevelType()`<br>
   Gets this value's top-level type.
 * `boolean isMultipart()`<br>
   Gets a value indicating whether this is a multipart media type.
 * `boolean isText()`<br>
   Gets a value indicating whether this is a text media type.
-* `MediaTypeBuilder RemoveParameter(java.lang.String name)`<br>
+* `MediaTypeBuilder RemoveParameter(String name)`<br>
   Not documented yet.
-* `MediaTypeBuilder SetParameter(java.lang.String name,
-            java.lang.String value)`<br>
+* `MediaTypeBuilder SetParameter(String name,
+            String value)`<br>
   Not documented yet.
-* `void setSubType(java.lang.String value)`<br>
-* `MediaTypeBuilder SetSubType(java.lang.String str)`<br>
+* `void setSubType(String value)`<br>
+* `MediaTypeBuilder SetSubType(String str)`<br>
   Not documented yet.
-* `void setTopLevelType(java.lang.String value)`<br>
-* `MediaTypeBuilder SetTopLevelType(java.lang.String str)`<br>
+* `void setTopLevelType(String value)`<br>
+* `MediaTypeBuilder SetTopLevelType(String str)`<br>
   Not documented yet.
 * `MediaType ToMediaType()`<br>
   Not documented yet.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
   Converts this object to a text string.
 
 ## Constructors
 
 * `MediaTypeBuilder()`<br>
 * `MediaTypeBuilder(MediaType mt)`<br>
-* `MediaTypeBuilder(java.lang.String type,
-                java.lang.String subtype)`<br>
+* `MediaTypeBuilder(String type,
+                String subtype)`<br>
 
 ## Method Details
 
 ### getTopLevelType
-    public java.lang.String getTopLevelType()
+    public String getTopLevelType()
 Gets this value's top-level type.
 
 **Returns:**
@@ -51,9 +51,9 @@ Gets this value's top-level type.
 * This value's top-level type.
 
 ### setTopLevelType
-    public void setTopLevelType(java.lang.String value)
+    public void setTopLevelType(String value)
 ### getSubType
-    public java.lang.String getSubType()
+    public String getSubType()
 Gets this value's subtype.
 
 **Returns:**
@@ -61,7 +61,7 @@ Gets this value's subtype.
 * This value's subtype.
 
 ### setSubType
-    public void setSubType(java.lang.String value)
+    public void setSubType(String value)
 ### isText
     public boolean isText()
 Gets a value indicating whether this is a text media type.
@@ -87,7 +87,7 @@ Not documented yet.
 * A MediaType object.
 
 ### SetTopLevelType
-    public MediaTypeBuilder SetTopLevelType(java.lang.String str)
+    public MediaTypeBuilder SetTopLevelType(String str)
 Not documented yet.
 
 **Parameters:**
@@ -100,7 +100,7 @@ Not documented yet.
 * This instance.
 
 ### RemoveParameter
-    public MediaTypeBuilder RemoveParameter(java.lang.String name)
+    public MediaTypeBuilder RemoveParameter(String name)
 Not documented yet.
 
 **Parameters:**
@@ -113,8 +113,8 @@ Not documented yet.
 * This instance.
 
 ### SetParameter
-    public MediaTypeBuilder SetParameter(java.lang.String name,
-                            java.lang.String value)
+    public MediaTypeBuilder SetParameter(String name,
+                            String value)
 Not documented yet.
 
 **Parameters:**
@@ -129,7 +129,7 @@ Not documented yet.
 * This instance.
 
 ### SetSubType
-    public MediaTypeBuilder SetSubType(java.lang.String str)
+    public MediaTypeBuilder SetSubType(String str)
 Not documented yet.
 
 **Parameters:**
@@ -142,12 +142,12 @@ Not documented yet.
 * This instance.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 
 **Returns:**

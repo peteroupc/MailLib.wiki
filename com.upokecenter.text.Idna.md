@@ -1,20 +1,20 @@
 # com.upokecenter.text.Idna
 
-    public final class Idna extends java.lang.Object
+    public final class Idna extends Object
 
 Contains methods that implement Internationalized Domain Names
  in Applications (IDNA).
 ## Methods
 
-* `static java.lang.String EncodeDomainName(java.lang.String value)`<br>
+* `static String EncodeDomainName(String value)`<br>
   Tries to encode each label of a domain name into PunyCode.
-* `static boolean IsValidDomainName(java.lang.String str,
+* `static boolean IsValidDomainName(String str,
                  boolean lookupRules)`<br>
 
 ## Method Details
 
 ### EncodeDomainName
-    public static java.lang.String EncodeDomainName(java.lang.String value)
+    public static String EncodeDomainName(String value)
 Tries to encode each label of a domain name into PunyCode.
 
 **Parameters:**
@@ -31,8 +31,8 @@ Tries to encode each label of a domain name into PunyCode.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - Value is null.
+* <code>NullPointerException</code> - Value is null.
 
 ### IsValidDomainName
-    public static boolean IsValidDomainName(java.lang.String str,
+    public static boolean IsValidDomainName(String str,
                         boolean lookupRules)

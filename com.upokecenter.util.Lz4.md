@@ -1,6 +1,6 @@
 # com.upokecenter.util.Lz4
 
-    public final class Lz4 extends java.lang.Object
+    public final class Lz4 extends Object
 
 Implements the LZ4 algorithm (see "LZ4 Format Description" by Y.
  Collet for more information).

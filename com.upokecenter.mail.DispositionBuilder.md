@@ -1,42 +1,42 @@
 # com.upokecenter.mail.DispositionBuilder
 
-    public class DispositionBuilder extends java.lang.Object
+    public class DispositionBuilder extends Object
 
 Description of DispositionBuilder.
 ## Methods
 
 * `DispositionBuilder()`<br>
 * `DispositionBuilder(ContentDisposition mt)`<br>
-* `DispositionBuilder(java.lang.String type)`<br>
-* `java.lang.String getDispositionType()`<br>
+* `DispositionBuilder(String type)`<br>
+* `String getDispositionType()`<br>
   Gets a value not documented yet.
 * `boolean isMultipart()`<br>
   Gets a value indicating whether this is a multipart media type.
 * `boolean isText()`<br>
   Gets a value indicating whether this is a text media type.
-* `DispositionBuilder RemoveParameter(java.lang.String name)`<br>
+* `DispositionBuilder RemoveParameter(String name)`<br>
   Not documented yet.
-* `void setDispositionType(java.lang.String value)`<br>
-* `DispositionBuilder SetDispositionType(java.lang.String str)`<br>
+* `void setDispositionType(String value)`<br>
+* `DispositionBuilder SetDispositionType(String str)`<br>
   Not documented yet.
-* `DispositionBuilder SetParameter(java.lang.String name,
-            java.lang.String value)`<br>
+* `DispositionBuilder SetParameter(String name,
+            String value)`<br>
   Not documented yet.
 * `ContentDisposition ToDisposition()`<br>
   Not documented yet.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
   Converts this object to a text string.
 
 ## Constructors
 
 * `DispositionBuilder()`<br>
 * `DispositionBuilder(ContentDisposition mt)`<br>
-* `DispositionBuilder(java.lang.String type)`<br>
+* `DispositionBuilder(String type)`<br>
 
 ## Method Details
 
 ### getDispositionType
-    public java.lang.String getDispositionType()
+    public String getDispositionType()
 Gets a value not documented yet.
 
 **Returns:**
@@ -44,7 +44,7 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### setDispositionType
-    public void setDispositionType(java.lang.String value)
+    public void setDispositionType(String value)
 ### isText
     public boolean isText()
 Gets a value indicating whether this is a text media type.
@@ -70,7 +70,7 @@ Not documented yet.
 * A MediaType object.
 
 ### SetDispositionType
-    public DispositionBuilder SetDispositionType(java.lang.String str)
+    public DispositionBuilder SetDispositionType(String str)
 Not documented yet.
 
 **Parameters:**
@@ -83,7 +83,7 @@ Not documented yet.
 * This instance.
 
 ### RemoveParameter
-    public DispositionBuilder RemoveParameter(java.lang.String name)
+    public DispositionBuilder RemoveParameter(String name)
 Not documented yet.
 
 **Parameters:**
@@ -96,8 +96,8 @@ Not documented yet.
 * This instance.
 
 ### SetParameter
-    public DispositionBuilder SetParameter(java.lang.String name,
-                              java.lang.String value)
+    public DispositionBuilder SetParameter(String name,
+                              String value)
 Not documented yet.
 
 **Parameters:**
@@ -112,12 +112,12 @@ Not documented yet.
 * This instance.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 
 **Returns:**

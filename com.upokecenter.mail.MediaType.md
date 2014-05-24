@@ -1,6 +1,6 @@
 # com.upokecenter.mail.MediaType
 
-    public final class MediaType extends java.lang.Object
+    public final class MediaType extends Object
 
 Specifies what kind of data a message body is.
 ## Fields
@@ -11,20 +11,20 @@ Specifies what kind of data a message body is.
 
 ## Methods
 
-* `boolean equals(java.lang.Object obj)`<br>
-* `java.lang.String GetCharset() "us-ascii"`<br>
+* `boolean equals(Object obj)`<br>
+* `String GetCharset() "us-ascii"`<br>
   Returns the charset parameter, converted to ASCII lower-case, if
  it exists, or "us-ascii" if the media type is ill-formed
  (RFC2045 sec.
-* `java.lang.String GetParameter(java.lang.String name)`<br>
+* `String GetParameter(String name)`<br>
   Not documented yet.
-* `java.util.Map<java.lang.String,java.lang.String> getParameters()`<br>
+* `Map<String,String> getParameters()`<br>
   Gets a value not documented yet.
-* `java.lang.String getSubType()`<br>
+* `String getSubType()`<br>
   Gets this media type's subtype.
-* `java.lang.String getTopLevelType()`<br>
+* `String getTopLevelType()`<br>
   Gets a value not documented yet.
-* `java.lang.String getTypeAndSubType()`<br>
+* `String getTypeAndSubType()`<br>
   Gets a value not documented yet.
 * `int hashCode()`<br>
   Returns the hash code for this instance.
@@ -32,12 +32,12 @@ Specifies what kind of data a message body is.
   Gets a value indicating whether this is a multipart media type.
 * `boolean isText()`<br>
   Gets a value indicating whether this is a text media type.
-* `static MediaType Parse(java.lang.String mediaTypeValue)`<br>
+* `static MediaType Parse(String mediaTypeValue)`<br>
   Parses a media type string and returns a media type object.
-* `static MediaType Parse(java.lang.String str,
+* `static MediaType Parse(String str,
      MediaType defaultValue)`<br>
   Not documented yet.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
   Converts this object to a text string.
 
 ## Field Details
@@ -51,7 +51,7 @@ Specifies what kind of data a message body is.
 ## Method Details
 
 ### getTopLevelType
-    public java.lang.String getTopLevelType()
+    public String getTopLevelType()
 Gets a value not documented yet.
 
 **Returns:**
@@ -59,11 +59,11 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### equals
-    public boolean equals(java.lang.Object obj)
+    public boolean equals(Object obj)
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
 ### hashCode
     public int hashCode()
@@ -71,7 +71,7 @@ Returns the hash code for this instance.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
 
 **Returns:**
@@ -79,7 +79,7 @@ Returns the hash code for this instance.
 * A 32-bit hash code.
 
 ### getSubType
-    public java.lang.String getSubType()
+    public String getSubType()
 Gets this media type's subtype.
 
 **Returns:**
@@ -103,7 +103,7 @@ Gets a value indicating whether this is a multipart media type.
 * Whether this is a multipart media type.
 
 ### getParameters
-    public java.util.Map<java.lang.String,java.lang.String> getParameters()
+    public Map<String,String> getParameters()
 Gets a value not documented yet.
 
 **Returns:**
@@ -111,12 +111,12 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 
 **Returns:**
@@ -124,7 +124,7 @@ Converts this object to a text string.
 * A string representation of this object.
 
 ### GetCharset
-    public java.lang.String GetCharset()
+    public String GetCharset()
 Returns the charset parameter, converted to ASCII lower-case, if
  it exists, or <code>"us-ascii"</code> if the media type is ill-formed
  (RFC2045 sec. 5.2), or if the media type is "text/plain" and doesn't
@@ -137,7 +137,7 @@ Returns the charset parameter, converted to ASCII lower-case, if
 * A string object.
 
 ### GetParameter
-    public java.lang.String GetParameter(java.lang.String name)
+    public String GetParameter(String name)
 Not documented yet.
 
 **Parameters:**
@@ -150,7 +150,7 @@ Not documented yet.
 * A string object.
 
 ### getTypeAndSubType
-    public java.lang.String getTypeAndSubType()
+    public String getTypeAndSubType()
 Gets a value not documented yet.
 
 **Returns:**
@@ -158,7 +158,7 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### Parse
-    public static MediaType Parse(java.lang.String mediaTypeValue)
+    public static MediaType Parse(String mediaTypeValue)
 Parses a media type string and returns a media type object.
 
 **Parameters:**
@@ -172,7 +172,7 @@ Parses a media type string and returns a media type object.
  is empty or syntactically invalid.
 
 ### Parse
-    public static MediaType Parse(java.lang.String str,
+    public static MediaType Parse(String str,
               MediaType defaultValue)
 Not documented yet.
 

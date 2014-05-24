@@ -1,6 +1,6 @@
 # com.upokecenter.text.Normalization
 
-    public enum Normalization extends java.lang.Enum<Normalization>
+    public enum Normalization extends Enum<Normalization>
 
 Represents a Unicode normalization form.
 ## Enum Constants
@@ -18,7 +18,7 @@ Represents a Unicode normalization form.
 
 ## Methods
 
-* `static Normalization valueOf(java.lang.String name)`<br>
+* `static Normalization valueOf(String name)`<br>
 * `static Normalization[] values()`<br>
 
 ## Enum Constant Details
@@ -42,4 +42,4 @@ Normalization form KD: compatibility decomposition.
 ### values
     public static Normalization[] values()
 ### valueOf
-    public static Normalization valueOf(java.lang.String name)
+    public static Normalization valueOf(String name)

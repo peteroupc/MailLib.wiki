@@ -1,6 +1,6 @@
 # com.upokecenter.text.NormalizingCharacterInput
 
-    public final class NormalizingCharacterInput extends java.lang.Object implements ICharacterInput
+    public final class NormalizingCharacterInput extends Object implements ICharacterInput
 
 Implements the Unicode normalization algorithm and contains methods
  and functionality to test and convert Unicode strings for Unicode
@@ -12,31 +12,31 @@ Implements the Unicode normalization algorithm and contains methods
  using Normalization Form C.
 * `NormalizingCharacterInput(ICharacterInput stream,
                          Normalization form)`<br>
-* `NormalizingCharacterInput(java.util.List<java.lang.Integer> characterList)`<br>
+* `NormalizingCharacterInput(List<Integer> characterList)`<br>
   Initializes a new instance of the NormalizingCharacterInput class
  using Normalization Form C.
-* `NormalizingCharacterInput(java.util.List<java.lang.Integer> characterList,
+* `NormalizingCharacterInput(List<Integer> characterList,
                          Normalization form)`<br>
   Initializes a new instance of the NormalizingCharacterInput class
  using the given normalization form.
-* `NormalizingCharacterInput(java.lang.String str)`<br>
+* `NormalizingCharacterInput(String str)`<br>
   Initializes a new instance of the NormalizingCharacterInput class
  using Normalization Form C.
-* `NormalizingCharacterInput(java.lang.String str,
+* `NormalizingCharacterInput(String str,
                          int index,
                          int length,
                          Normalization form)`<br>
-* `NormalizingCharacterInput(java.lang.String str,
+* `NormalizingCharacterInput(String str,
                          Normalization form)`<br>
-* `static java.util.List<java.lang.Integer> GetChars(ICharacterInput str,
+* `static List<Integer> GetChars(ICharacterInput str,
         Normalization form)`<br>
-* `static java.util.List<java.lang.Integer> GetChars(java.lang.String str,
+* `static List<Integer> GetChars(String str,
         Normalization form)`<br>
 * `static boolean IsNormalized(ICharacterInput chars,
             Normalization form)`<br>
-* `static boolean IsNormalized(java.util.List<java.lang.Integer> charList,
+* `static boolean IsNormalized(List<Integer> charList,
             Normalization form)`<br>
-* `static boolean IsNormalized(java.lang.String str,
+* `static boolean IsNormalized(String str,
             Normalization form)`<br>
 * `int Read(int[] chars,
     int index,
@@ -51,39 +51,39 @@ Implements the Unicode normalization algorithm and contains methods
  using Normalization Form C.
 * `NormalizingCharacterInput(ICharacterInput stream,
                          Normalization form)`<br>
-* `NormalizingCharacterInput(java.util.List<java.lang.Integer> characterList)`<br>
+* `NormalizingCharacterInput(List<Integer> characterList)`<br>
   Initializes a new instance of the NormalizingCharacterInput class
  using Normalization Form C.
-* `NormalizingCharacterInput(java.util.List<java.lang.Integer> characterList,
+* `NormalizingCharacterInput(List<Integer> characterList,
                          Normalization form)`<br>
   Initializes a new instance of the NormalizingCharacterInput class
  using the given normalization form.
-* `NormalizingCharacterInput(java.lang.String str)`<br>
+* `NormalizingCharacterInput(String str)`<br>
   Initializes a new instance of the NormalizingCharacterInput class
  using Normalization Form C.
-* `NormalizingCharacterInput(java.lang.String str,
+* `NormalizingCharacterInput(String str,
                          int index,
                          int length,
                          Normalization form)`<br>
-* `NormalizingCharacterInput(java.lang.String str,
+* `NormalizingCharacterInput(String str,
                          Normalization form)`<br>
 
 ## Method Details
 
 ### GetChars
-    public static java.util.List<java.lang.Integer> GetChars(java.lang.String str,
-                                         Normalization form)
+    public static List<Integer> GetChars(String str,
+                     Normalization form)
 ### GetChars
-    public static java.util.List<java.lang.Integer> GetChars(ICharacterInput str,
-                                         Normalization form)
+    public static List<Integer> GetChars(ICharacterInput str,
+                     Normalization form)
 ### IsNormalized
     public static boolean IsNormalized(ICharacterInput chars,
                    Normalization form)
 ### IsNormalized
-    public static boolean IsNormalized(java.lang.String str,
+    public static boolean IsNormalized(String str,
                    Normalization form)
 ### IsNormalized
-    public static boolean IsNormalized(java.util.List<java.lang.Integer> charList,
+    public static boolean IsNormalized(List<Integer> charList,
                    Normalization form)
 ### ReadChar
     public int ReadChar()
