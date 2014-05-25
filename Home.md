@@ -12,6 +12,10 @@ Description of ContentDisposition.
 Description of DispositionBuilder.
 
 
+* [com.upokecenter.mail.LineBreakNormalizeTransform](wiki/com.upokecenter.mail.LineBreakNormalizeTransform) - 
+Normalizes bare CR and bare LF to CRLF.
+
+
 * [com.upokecenter.mail.MediaType](wiki/com.upokecenter.mail.MediaType) - 
 Specifies what kind of data a message body is.
 
