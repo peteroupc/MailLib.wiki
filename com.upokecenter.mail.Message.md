@@ -24,7 +24,7 @@ Represents an email message. <p><b>Thread safety:</b> This class
  bodies, and in the prologue and epilogue of multipart messages (which
  will be ignored), if the transfer encoding is absent or ((declared
  instanceof 7bit) ? (7bit)declared : null), any 8-bit bytes are replaced
- with the ASCII substitute character (0x1A).</li> <li>If the transfer
+ with the ASCII substitute character (0x1a).</li> <li>If the transfer
  encoding is absent or ((declared instanceof 7bit) ? (7bit)declared
  : null), and the charset is declared to be <code>utf-8</code> , the
  transfer encoding is treated as 8bit instead.</li> <li>In text/html
