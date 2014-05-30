@@ -76,7 +76,7 @@ Gets a value indicating whether the disposition type is inline.
 
 **Returns:**
 
-* Whether the disposition type is inline.
+* True if the disposition type is inline; otherwise, false..
 
 ### isAttachment
     public boolean isAttachment()
@@ -84,7 +84,7 @@ Gets a value indicating whether the disposition type is attachment.
 
 **Returns:**
 
-* Whether the disposition type is attachment.
+* True if the disposition type is attachment; otherwise, false..
 
 ### getParameters
     public Map<String,String> getParameters()

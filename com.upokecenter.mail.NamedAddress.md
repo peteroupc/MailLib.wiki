@@ -65,7 +65,8 @@ Gets a value indicating whether this represents a group of addresses
 
 **Returns:**
 
-* Whether this represents a group of addresses.
+* True if this represents a group of addresses; otherwise,
+ false..
 
 ### toString
     public String toString()

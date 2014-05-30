@@ -51,7 +51,7 @@ Gets a value indicating whether this is a text media type.
 
 **Returns:**
 
-* Whether this is a text media type.
+* True if this is a text media type; otherwise, false..
 
 ### isMultipart
     public boolean isMultipart()
@@ -59,7 +59,7 @@ Gets a value indicating whether this is a multipart media type.
 
 **Returns:**
 
-* Whether this is a multipart media type.
+* True if this is a multipart media type; otherwise, false..
 
 ### ToDisposition
     public ContentDisposition ToDisposition()
