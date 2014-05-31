@@ -2,7 +2,7 @@
 
     public interface ICharacterInput
 
-Not documented yet.
+An interface for reading Unicode characters.
 ## Methods
 
 * `int Read(int[] chars,

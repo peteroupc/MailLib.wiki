@@ -15,15 +15,15 @@ Description of DispositionBuilder.
 * `boolean isText()`<br>
   Gets a value indicating whether this is a text media type.
 * `DispositionBuilder RemoveParameter(String name)`<br>
-  Not documented yet.
+  Removes a parameter from this content disposition.
 * `void setDispositionType(String value)`<br>
 * `DispositionBuilder SetDispositionType(String str)`<br>
   Not documented yet.
 * `DispositionBuilder SetParameter(String name,
             String value)`<br>
-  Not documented yet.
+  Sets a parameter of this content dispostion.
 * `ContentDisposition ToDisposition()`<br>
-  Not documented yet.
+  Converts this object to an immutable ContentDisposition object.
 * `String toString()`<br>
   Converts this object to a text string.
 
@@ -63,7 +63,7 @@ Gets a value indicating whether this is a multipart media type.
 
 ### ToDisposition
     public ContentDisposition ToDisposition()
-Not documented yet.
+Converts this object to an immutable ContentDisposition object.
 
 **Returns:**
 
@@ -84,11 +84,11 @@ Not documented yet.
 
 ### RemoveParameter
     public DispositionBuilder RemoveParameter(String name)
-Not documented yet.
+Removes a parameter from this content disposition.
 
 **Parameters:**
 
-* <code>name</code> - A string object.
+* <code>name</code> - The parameter to remove. The name is compared case insensitively.
 
 
 **Returns:**
@@ -98,13 +98,14 @@ Not documented yet.
 ### SetParameter
     public DispositionBuilder SetParameter(String name,
                               String value)
-Not documented yet.
+Sets a parameter of this content dispostion.
 
 **Parameters:**
 
-* <code>name</code> - A string object.
+* <code>name</code> - Name of the parameter to set. If this name already exists
+ (compared case-insensitively), it will be overwritten.
 
-* <code>value</code> - A string object. (2).
+* <code>value</code> - Value of the parameter to set.
 
 
 **Returns:**

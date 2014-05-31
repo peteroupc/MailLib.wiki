@@ -30,7 +30,8 @@ Description of ContentDisposition.
   Parses a media type string and returns a media type object.
 * `static ContentDisposition Parse(String str,
      ContentDisposition defaultValue)`<br>
-  Not documented yet.
+  Creates a new content disposition object from the value of a Content-Disposition
+ header field.
 * `String toString()`<br>
   Converts this object to a text string.
 
@@ -157,13 +158,16 @@ Parses a media type string and returns a media type object.
 ### Parse
     public static ContentDisposition Parse(String str,
                        ContentDisposition defaultValue)
-Not documented yet.
+Creates a new content disposition object from the value of a Content-Disposition
+ header field.
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A string object that should be the value of a Content-Disposition
+ header field.
 
-* <code>defaultValue</code> - Can be null.
+* <code>defaultValue</code> - The value to return in case the "str"
+ parameter is syntactically invalid. Can be null.
 
 
 **Returns:**

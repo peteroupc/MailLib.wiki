@@ -37,7 +37,7 @@ Exception thrown when a message has invalid syntax.
 
 
 * [com.upokecenter.text.ICharacterInput](wiki/com.upokecenter.text.ICharacterInput) - 
-Not documented yet.
+An interface for reading Unicode characters.
 
 
 * [com.upokecenter.text.Idna](wiki/com.upokecenter.text.Idna) - 

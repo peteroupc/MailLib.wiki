@@ -300,7 +300,7 @@ Gets this message's content disposition.
 ### getFileName
     public String getFileName()
 Gets a filename suggested by this message for saving the message's
- body to a file.
+ body to a file. For more information on the algorithm, see ContentDisposition.MakeFilename.
 
 **Returns:**
 
