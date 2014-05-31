@@ -14,8 +14,8 @@ Specifies what kind of data a message body is.
 * `boolean equals(Object obj)`<br>
 * `String GetCharset() "us-ascii"`<br>
   Returns the charset parameter, converted to ASCII lower-case, if
- it exists, or "us-ascii" if the media type is ill-formed
- (RFC2045 sec.
+ it exists, or "us-ascii" if the media type is ill-formed (RFC2045
+ sec.
 * `String GetParameter(String name)`<br>
   Not documented yet.
 * `Map<String,String> getParameters()`<br>
@@ -126,11 +126,11 @@ Converts this object to a text string.
 ### GetCharset
     public String GetCharset()
 Returns the charset parameter, converted to ASCII lower-case, if
- it exists, or <code>"us-ascii"</code> if the media type is ill-formed
- (RFC2045 sec. 5.2), or if the media type is "text/plain" and doesn't
- have a charset parameter (see RFC2046 and RFC3023, respectively),
- or the default charset, if any, for the media type if the charset parameter
- is absent. Returns an empty string in all other cases.
+ it exists, or <code>"us-ascii"</code> if the media type is ill-formed (RFC2045
+ sec. 5.2), or if the media type is "text/plain" and doesn't have a charset
+ parameter (see RFC2046 and RFC3023, respectively), or the default
+ charset, if any, for the media type if the charset parameter is absent.
+ Returns an empty string in all other cases.
 
 **Returns:**
 
