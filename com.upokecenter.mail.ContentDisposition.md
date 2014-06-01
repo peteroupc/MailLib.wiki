@@ -28,7 +28,7 @@ Description of ContentDisposition.
  name for saving data to a file.
 * `static ContentDisposition Parse(String dispoValue)`<br>
   Parses a media type string and returns a media type object.
-* `static ContentDisposition Parse(String str,
+* `static ContentDisposition Parse(String dispositionValue,
      ContentDisposition defaultValue)`<br>
   Creates a new content disposition object from the value of a Content-Disposition
  header field.
@@ -156,18 +156,18 @@ Parses a media type string and returns a media type object.
  is empty or syntactically invalid.
 
 ### Parse
-    public static ContentDisposition Parse(String str,
+    public static ContentDisposition Parse(String dispositionValue,
                        ContentDisposition defaultValue)
 Creates a new content disposition object from the value of a Content-Disposition
  header field.
 
 **Parameters:**
 
-* <code>str</code> - A string object that should be the value of a Content-Disposition
- header field.
+* <code>dispositionValue</code> - A string object that should be the value
+ of a Content-Disposition header field.
 
-* <code>defaultValue</code> - The value to return in case the "str"
- parameter is syntactically invalid. Can be null.
+* <code>defaultValue</code> - The value to return in case the disposition value
+ is syntactically invalid. Can be null.
 
 
 **Returns:**

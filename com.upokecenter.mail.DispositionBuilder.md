@@ -21,7 +21,7 @@ Description of DispositionBuilder.
   Not documented yet.
 * `DispositionBuilder SetParameter(String name,
             String value)`<br>
-  Sets a parameter of this content dispostion.
+  Sets a parameter of this content disposition.
 * `ContentDisposition ToDisposition()`<br>
   Converts this object to an immutable ContentDisposition object.
 * `String toString()`<br>
@@ -98,7 +98,7 @@ Removes a parameter from this content disposition.
 ### SetParameter
     public DispositionBuilder SetParameter(String name,
                               String value)
-Sets a parameter of this content dispostion.
+Sets a parameter of this content disposition.
 
 **Parameters:**
 
