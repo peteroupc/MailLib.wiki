@@ -52,9 +52,9 @@ Implements the Unicode normalization algorithm and contains
 
 
 * [com.upokecenter.text.NormalizingCharacterInput](wiki/com.upokecenter.text.NormalizingCharacterInput) - 
-Implements the Unicode normalization algorithm and contains methods
- and functionality to test and convert Unicode strings for Unicode
- normalization.
+Implements the Unicode normalization algorithm and contains
+ methods and functionality to test and convert Unicode strings for
+ Unicode normalization.
 
 
 * [com.upokecenter.text.Normalization](wiki/com.upokecenter.text.Normalization) - 
