@@ -46,9 +46,9 @@ Contains methods that implement Internationalized Domain Names
 
 
 * [com.upokecenter.text.Normalizer](wiki/com.upokecenter.text.Normalizer) - 
-Implements the Unicode normalization algorithm and contains methods
- and functionality to test and convert Unicode strings for Unicode
- normalization.
+Implements the Unicode normalization algorithm and contains
+ methods and functionality to test and convert Unicode strings for
+ Unicode normalization.
 
 
 * [com.upokecenter.text.NormalizingCharacterInput](wiki/com.upokecenter.text.NormalizingCharacterInput) - 
