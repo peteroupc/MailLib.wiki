@@ -94,7 +94,6 @@ Not documented yet.
 
 * <code>str</code> - A string object.
 
-
 **Returns:**
 
 * This instance.
@@ -106,7 +105,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>name</code> - A string object.
-
 
 **Returns:**
 
@@ -123,7 +121,6 @@ Not documented yet.
 
 * <code>value</code> - A string object. (2).
 
-
 **Returns:**
 
 * This instance.
@@ -135,7 +132,6 @@ Not documented yet.
 **Parameters:**
 
 * <code>str</code> - A string object.
-
 
 **Returns:**
 
@@ -149,8 +145,6 @@ Converts this object to a text string.
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Returns:**
 
 * A string representation of this object.
-

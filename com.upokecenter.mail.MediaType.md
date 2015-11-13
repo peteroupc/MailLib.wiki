@@ -73,7 +73,6 @@ Returns the hash code for this instance.
 
 * <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Returns:**
 
 * A 32-bit hash code.
@@ -118,7 +117,6 @@ Converts this object to a text string.
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Returns:**
 
 * A string representation of this object.
@@ -144,7 +142,6 @@ Not documented yet.
 
 * <code>name</code> - A string object. (2).
 
-
 **Returns:**
 
 * A string object.
@@ -165,7 +162,6 @@ Parses a media type string and returns a media type object.
 
 * <code>mediaTypeValue</code> - A string object.
 
-
 **Returns:**
 
 * A media type object, or text/plain if <code>mediaTypeValue</code>
@@ -182,8 +178,6 @@ Not documented yet.
 
 * <code>defaultValue</code> - Can be null.
 
-
 **Returns:**
 
 * A MediaType object.
-

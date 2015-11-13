@@ -155,7 +155,6 @@ Sets the body of this message to the given byte array.
 
 * <code>bytes</code> - A byte array.
 
-
 **Throws:**
 
 * <code>NullPointerException</code> - Bytes is null.
@@ -171,7 +170,6 @@ Sets the body of this message to the specified plain text string. The
 
 * <code>str</code> - A string object.
 
-
 **Returns:**
 
 * This instance.
@@ -186,7 +184,6 @@ Sets the body of this message to the specified string in HTML format.
 **Parameters:**
 
 * <code>str</code> - A string object.
-
 
 **Returns:**
 
@@ -205,7 +202,6 @@ Sets the body of this message to a multipart body with plain text and
 * <code>text</code> - A string object.
 
 * <code>html</code> - A string object. (2).
-
 
 **Returns:**
 
@@ -261,7 +257,6 @@ Gets the body of this message as a Unicode string.
 
 * The body of this message as a Unicode string.
 
-
 **Throws:**
 
 * <code>UnsupportedOperationException</code> - This message has no character encoding
@@ -315,12 +310,10 @@ Gets the first instance of the header field with the specified name,
 
 * <code>name</code> - The name of a header field.
 
-
 **Returns:**
 
 * The value of the first header field with that name, or null
  if there is none.
-
 
 **Throws:**
 
@@ -339,11 +332,9 @@ Sets the value of this message's header field. If a header field with
 
 * <code>value</code> - The header field's value.
 
-
 **Returns:**
 
 * This instance.
-
 
 **Throws:**
 
@@ -360,7 +351,6 @@ Removes all instances of the given header field from this message.
 **Parameters:**
 
 * <code>name</code> - The name of the header field to remove.
-
 
 **Returns:**
 
@@ -383,8 +373,6 @@ Generates this message's data in text form.<p>The generated message
 
 * The generated message.
 
-
 **Throws:**
 
 * <code>MessageDataException</code> - The message can't be generated.
-

@@ -73,7 +73,6 @@ Not documented yet.
 
 * <code>form</code> - A Normalization object.
 
-
 **Returns:**
 
 * A Boolean object.
@@ -94,8 +93,6 @@ Not documented yet.
 
 * <code>length</code> - A 32-bit signed integer. (3).
 
-
 **Returns:**
 
 * A 32-bit signed integer.
-

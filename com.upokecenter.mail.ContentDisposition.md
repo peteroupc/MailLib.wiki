@@ -66,7 +66,6 @@ Returns the hash code for this instance.
 
 * <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Returns:**
 
 * A 32-bit hash code.
@@ -103,7 +102,6 @@ Converts this object to a text string.
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Returns:**
 
 * A string representation of this object.
@@ -116,7 +114,6 @@ Converts a filename from the Content-Disposition header to a suitable
 **Parameters:**
 
 * <code>str</code> - A string representing a file name.
-
 
 **Returns:**
 
@@ -136,7 +133,6 @@ Not documented yet.
 
 * <code>name</code> - A string object. (2).
 
-
 **Returns:**
 
 * A string object.
@@ -148,7 +144,6 @@ Parses a media type string and returns a media type object.
 **Parameters:**
 
 * <code>dispoValue</code> - A string object.
-
 
 **Returns:**
 
@@ -169,8 +164,6 @@ Creates a new content disposition object from the value of a Content-Disposition
 * <code>defaultValue</code> - The value to return in case the disposition value
  is syntactically invalid. Can be null.
 
-
 **Returns:**
 
 * A ContentDisposition object.
-

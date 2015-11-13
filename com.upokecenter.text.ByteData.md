@@ -28,7 +28,6 @@ Not documented yet.
 
 * <code>cp</code> - A 32-bit signed integer.
 
-
 **Returns:**
 
 * A Boolean object.
@@ -41,8 +40,6 @@ Not documented yet.
 
 * <code>cp</code> - A 32-bit signed integer.
 
-
 **Returns:**
 
 * A Byte object.
-

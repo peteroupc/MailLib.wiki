@@ -77,7 +77,6 @@ Not documented yet.
 
 * <code>str</code> - A string object.
 
-
 **Returns:**
 
 * This instance.
@@ -89,7 +88,6 @@ Removes a parameter from this content disposition.
 **Parameters:**
 
 * <code>name</code> - The parameter to remove. The name is compared case insensitively.
-
 
 **Returns:**
 
@@ -107,7 +105,6 @@ Sets a parameter of this content disposition.
 
 * <code>value</code> - Value of the parameter to set.
 
-
 **Returns:**
 
 * This instance.
@@ -120,8 +117,6 @@ Converts this object to a text string.
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Returns:**
 
 * A string representation of this object.
-

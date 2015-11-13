@@ -19,7 +19,6 @@ Decompresses a byte array compressed using the LZ4 format.
 
 * <code>input</code> - Input byte array.
 
-
 **Returns:**
 
 * Decompressed output byte array.
@@ -32,8 +31,6 @@ Decompresses a byte array compressed using the LZ4 format.
 
 * <code>input</code> - Input byte array.
 
-
 **Returns:**
 
 * Decompressed output byte array.
-

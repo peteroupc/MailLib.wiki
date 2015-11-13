@@ -26,13 +26,11 @@ Tries to encode each label of a domain name into PunyCode.
 
 * <code>value</code> - A domain name.
 
-
 **Returns:**
 
 * The domain name where each label with non-ASCII characters
  is encoded into PunyCode. Labels where this is not possible remain
  unchanged.
-
 
 **Throws:**
 

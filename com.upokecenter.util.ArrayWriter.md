@@ -64,7 +64,6 @@ Not documented yet.
 
 * <code>length</code> - A 32-bit signed integer. (3).
 
-
 **Returns:**
 
 * A 32-bit signed integer.
@@ -82,4 +81,3 @@ Not documented yet.
 * <code>offset</code> - A 32-bit signed integer.
 
 * <code>length</code> - A 32-bit signed integer. (2).
-

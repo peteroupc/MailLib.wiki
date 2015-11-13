@@ -28,4 +28,3 @@ Not documented yet.
 **Returns:**
 
 * A 32-bit signed integer.
-

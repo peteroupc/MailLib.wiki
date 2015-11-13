@@ -35,7 +35,6 @@ Converts this object to a text string.
 
 * <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
-
 **Returns:**
 
 * A string representation of this object.
@@ -47,4 +46,3 @@ Gets a value not documented yet.
 **Returns:**
 
 * A value not documented yet.
-

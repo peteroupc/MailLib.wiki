@@ -16,4 +16,3 @@ Exception thrown when a message has invalid syntax.
 * `MessageDataException(String message)`<br>
 * `MessageDataException(String message,
                     Throwable innerException)`<br>
-

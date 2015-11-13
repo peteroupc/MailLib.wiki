@@ -108,7 +108,6 @@ Not documented yet.
 
 * <code>Read</code>&nbsp;in interface&nbsp;<code>ICharacterInput</code>
 
-
 **Parameters:**
 
 * <code>chars</code> - An array of 32-bit unsigned integers.
@@ -117,8 +116,6 @@ Not documented yet.
 
 * <code>length</code> - A 32-bit signed integer. (3).
 
-
 **Returns:**
 
 * A 32-bit signed integer.
-
