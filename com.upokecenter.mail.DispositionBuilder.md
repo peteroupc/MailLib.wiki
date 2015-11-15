@@ -6,60 +6,92 @@ Description of DispositionBuilder.
 ## Methods
 
 * `DispositionBuilder()`<br>
-* `DispositionBuilder(ContentDisposition mt)`<br>
-* `DispositionBuilder(String type)`<br>
+ Initializes a new instance of the DispositionBuilder class.
+* `DispositionBuilder(ContentDisposition mt)`<br>
+ Initializes a new instance of the DispositionBuilder class.
+* `DispositionBuilder(String type)`<br>
+ Initializes a new instance of the DispositionBuilder class.
 * `String getDispositionType()`<br>
-  Gets a value not documented yet.
+ Gets this value's disposition type, such value, such as "inline" or
+ "attachment".
 * `boolean isMultipart()`<br>
-  Gets a value indicating whether this is a multipart media type.
+ Gets a value indicating whether this is a multipart media type.
 * `boolean isText()`<br>
-  Gets a value indicating whether this is a text media type.
-* `DispositionBuilder RemoveParameter(String name)`<br>
-  Removes a parameter from this content disposition.
-* `void setDispositionType(String value)`<br>
-* `DispositionBuilder SetDispositionType(String str)`<br>
-  Not documented yet.
-* `DispositionBuilder SetParameter(String name,
-            String value)`<br>
-  Sets a parameter of this content disposition.
+ Gets a value indicating whether this is a text media type.
+* `DispositionBuilder RemoveParameter(String name)`<br>
+ Removes a parameter from this content disposition.
+* `void setDispositionType(String value)`<br>
+* `DispositionBuilder SetDispositionType(String str)`<br>
+ Sets the disposition type, such as "inline".
+* `DispositionBuilder SetParameter(String name,
+            String value)`<br>
+ Sets a parameter of this content disposition.
 * `ContentDisposition ToDisposition()`<br>
-  Converts this object to an immutable ContentDisposition object.
+ Converts this object to an immutable ContentDisposition object.
 * `String toString()`<br>
-  Converts this object to a text string.
+ Converts this object to a text string.
 
 ## Constructors
 
 * `DispositionBuilder()`<br>
-* `DispositionBuilder(ContentDisposition mt)`<br>
-* `DispositionBuilder(String type)`<br>
+ Initializes a new instance of the DispositionBuilder class.
+* `DispositionBuilder(ContentDisposition mt)`<br>
+ Initializes a new instance of the DispositionBuilder class.
+* `DispositionBuilder(String type)`<br>
+ Initializes a new instance of the DispositionBuilder class.
 
 ## Method Details
 
+### DispositionBuilder
+    public DispositionBuilder()
+Initializes a new instance of the DispositionBuilder class.
+### DispositionBuilder
+    public DispositionBuilder(ContentDisposition mt)
+Initializes a new instance of the DispositionBuilder class.
+
+**Parameters:**
+
+* <code>mt</code> - A ContentDisposition object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>mt</code> is null.
+
+### DispositionBuilder
+    public DispositionBuilder(String type)
+Initializes a new instance of the DispositionBuilder class.
+
+**Parameters:**
+
+* <code>type</code> - A string object.
+
 ### getDispositionType
-    public String getDispositionType()
-Gets a value not documented yet.
+    public final String getDispositionType()
+Gets this value's disposition type, such value, such as "inline" or
+ "attachment".
 
 **Returns:**
 
-* A value not documented yet.
+* This value's disposition type, such value, such as "inline" or
+ "attachment".
 
 ### setDispositionType
-    public void setDispositionType(String value)
+    public final void setDispositionType(String value)
 ### isText
-    public boolean isText()
+    public final boolean isText()
 Gets a value indicating whether this is a text media type.
 
 **Returns:**
 
-* True if this is a text media type; otherwise, false..
+* True if this is a text media type; otherwise, false.
 
 ### isMultipart
-    public boolean isMultipart()
+    public final boolean isMultipart()
 Gets a value indicating whether this is a multipart media type.
 
 **Returns:**
 
-* True if this is a multipart media type; otherwise, false..
+* True if this is a multipart media type; otherwise, false.
 
 ### ToDisposition
     public ContentDisposition ToDisposition()
@@ -71,7 +103,7 @@ Converts this object to an immutable ContentDisposition object.
 
 ### SetDispositionType
     public DispositionBuilder SetDispositionType(String str)
-Not documented yet.
+Sets the disposition type, such as "inline".
 
 **Parameters:**
 
@@ -81,21 +113,29 @@ Not documented yet.
 
 * This instance.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
 ### RemoveParameter
     public DispositionBuilder RemoveParameter(String name)
 Removes a parameter from this content disposition.
 
 **Parameters:**
 
-* <code>name</code> - The parameter to remove. The name is compared case insensitively.
+* <code>name</code> - The parameter to remove. The name is compared case
+ insensitively.
 
 **Returns:**
 
 * This instance.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>name</code> is null.
+
 ### SetParameter
-    public DispositionBuilder SetParameter(String name,
-                              String value)
+    public DispositionBuilder SetParameter(String name, String value)
 Sets a parameter of this content disposition.
 
 **Parameters:**
@@ -108,6 +148,13 @@ Sets a parameter of this content disposition.
 **Returns:**
 
 * This instance.
+
+**Throws:**
+
+* <code>NullPointerException</code> - Either <code>value</code> or <code>name</code> is null.
+
+* <code>IllegalArgumentException</code> - The parameter <code>name</code> is empty, or it isn't a
+ well-formed parameter name.
 
 ### toString
     public String toString()

@@ -2,142 +2,273 @@
 
     public final class Message extends Object
 
-Represents an email message. <p><b>Thread safety:</b> This class
- is mutable; its properties can be changed. None of its methods are
- designed to be thread safe. Therefore, access to objects from this
- class must be synchronized if multiple threads can access them at
- the same time.</p> <p>The following lists known deviations from
- the mail specifications (Internet Message Format and MIME):</p>
- <ul> <li>The content-transfer-encoding "quoted-printable" is
- treated as 7bit instead if it occurs in a message or body part with content
- type "multipart/*" or "message/*" (other than "message/global",
+<p>Represents an email message, and contains methods and properties for
+ accessing and modifying email message data. This class implements the
+ Internet Message Format (RFC 5322) and Multipurpose Internet Mail
+ Extensions (MIME; RFC 2045-2047, RFC 2049).</p> <p><b>Thread
+ safety:</b> This class is mutable; its properties can be changed.
+ None of its instance methods are designed to be thread safe.
+ Therefore, access to objects from this class must be synchronized if
+ multiple threads can access them at the same time.</p> <p>The
+ following lists known deviations from the mail specifications
+ (Internet Message Format and MIME):</p> <ul><li>The
+ content-transfer-encoding "quoted-printable" is treated as 7bit
+ instead if it occurs in a message or body part with content type
+ "multipart/*" or "message/*" (other than "message/global",
  "message/global-headers", "message/global-disposition-notification",
- or "message/global-delivery-status").</li> <li>Non-UTF-8 bytes
- appearing in header field values are replaced with replacement characters.
- Moreover, UTF-8 is parsed everywhere in header field values, even
- in those parts of some structured header fields where this appears
- not to be allowed.</li> <li>The To and Cc header fields are allowed
- to contain only comments and whitespace, but these "empty" header
- fields will be omitted when generating.</li> <li>There is no line
- length limit imposed when parsing quoted-printable or base64 encoded
- bodies.</li> <li>In non-MIME message bodies, in text/plain message
- bodies, and in the prologue and epilogue of multipart messages (which
- will be ignored), if the transfer encoding is absent or ((declared
- instanceof 7bit) ? (7bit)declared : null), any 8-bit bytes are replaced
- with the ASCII substitute character (0x1a).</li> <li>If the transfer
- encoding is absent or ((declared instanceof 7bit) ? (7bit)declared
- : null), and the charset is declared to be <code>utf-8</code> , the transfer
- encoding is treated as 8bit instead.</li> <li>In text/html message
- bodies, if the transfer encoding is absent or ((declared instanceof
- 7bit) ? (7bit)declared : null), and the charset is declared to be <code>ascii</code>
- , <code>us-ascii</code> , "windows-1252", "windows-1251", or "iso-8859-*"
- (all single byte encodings), the transfer encoding is treated as
- 8bit instead.</li> <li>If the first line of the message starts with
- the word "From" followed by a space, it is skipped.</li> <li>The name
- <code>ascii</code> is treated as a synonym for <code>us-ascii</code> , despite
- being a reserved name under RFC 2046. The name <code>cp1252</code> is treated
- as a synonym for <code>windows-1252</code> , even though it's not an IANA
- registered alias.</li> <li>If a sequence of encoded words (RFC 2047)
- decodes to a string with a CTL character (U + 007F, or a character less
- than U + 0020 and not TAB) after being converted to Unicode, the encoded
- words are left un-decoded.</li> <li>This implementation can decode
- an encoded word that uses ISO-2022-JP (the only supported encoding
- that uses code switching) even if the encoded word's payload ends
- in a different mode from ASCII mode. (Each encoded word still starts
- in ASCII mode, though.)</li> </ul>
+ or "message/global-delivery-status").</li> <li>If a message has two
+ or more Content-Type header fields, it is treated as having a content
+ type of "application/octet-stream", unless one or more of the header
+ fields is syntactically invalid.</li> <li>Non-UTF-8 bytes appearing
+ in header field values are replaced with replacement characters.
+ Moreover, UTF-8 is parsed everywhere in header field values, even in
+ those parts of some structured header fields where this appears not
+ to be allowed.</li> <li>The To and Cc header fields are allowed to
+ contain only comments and whitespace, but these "empty" header fields
+ will be omitted when generating.</li> <li>There is no line length
+ limit imposed when parsing quoted-printable or base64 encoded
+ bodies.</li> <li>In the following cases, if the transfer encoding is
+ absent or declared as 7bit, 8-bit bytes are still allowed:</li>
+ <li>(a) The preamble and epilogue of multipart messages, which will
+ be ignored.</li> <li>(b) If the charset is declared to be
+ <code>utf-8</code> .</li> <li>(c) If the content type is "text/html" and
+ the charset is declared to be <code>ascii</code> , <code>us-ascii</code> ,
+ "windows-1252", "windows-1251", or "iso-8859-*" (all single byte
+ encodings).</li> <li>(d) In non-MIME message bodies and in text/plain
+ message bodies. Any 8-bit bytes are replaced with the ASCII
+ substitute character (0x1a).</li> <li>If the first line of the
+ message starts with the word "From" followed by a space, it is
+ skipped.</li> <li>The name <code>ascii</code> is treated as a synonym for
+ <code>us-ascii</code> , despite being a reserved name under RFC 2046. The
+ name <code>cp1252</code> is treated as a synonym for <code>windows-1252</code> ,
+ even though it's not an IANA registered alias.</li> <li>The following
+ deviations involve encoded words under RFC 2047:</li> <li>(a) If a
+ sequence of encoded words decodes to a string with a CTL character (U
+ + 007F, or a character less than U + 0020 and not TAB) after being
+ converted to Unicode, the encoded words are left un-decoded.</li>
+ <li>(b) This implementation can decode an encoded word that uses
+ ISO-2022-JP (the only supported encoding that uses code switching)
+ even if the encoded word's payload ends in a different mode from
+ ASCII mode. (Each encoded word still starts in ASCII mode,
+ though.)</li> </ul>
 ## Methods
 
 * `Message()`<br>
-* `Message(InputStream stream)`<br>
+ Initializes a new instance of the Message class The message will be plain
+ text and have an artificial From address.
+* `Message(InputStream stream)`<br>
+ Initializes a new instance of the Message class.
+* `Message AddHeader(Map.Entry<String,String> header)`<br>
+ Not documented yet.
+* `Message AddHeader(String name,
+         String value)`<br>
+ Not documented yet.
 * `String Generate()`<br>
-  Generates this message's data in text form.
+ Generates this message's data in text form.
 * `List<NamedAddress> getBccAddresses()`<br>
-  Gets a value not documented yet.
+ Gets a list of addresses found in the BCC header field or fields.
 * `byte[] GetBody()`<br>
-  Gets the byte array for this message's body.
+ Gets the byte array for this message's body.
 * `Message GetBodyMessage()`<br>
-  Returns the mail message contained in this message's body.
+ Returns the mail message contained in this message's body.
 * `String getBodyString()`<br>
-  Gets the body of this message as a Unicode string.
+ Gets the body of this message as a Unicode string.
 * `List<NamedAddress> getCCAddresses()`<br>
-  Gets a list of addresses found in the CC header field or fields.
+ Gets a list of addresses found in the CC header field or fields.
 * `ContentDisposition getContentDisposition()`<br>
-  Gets this message's content disposition.
+ Gets this message's content disposition.
 * `MediaType getContentType()`<br>
-  Gets this message's media type.
+ Gets this message's media type.
 * `String getFileName()`<br>
-  Gets a filename suggested by this message for saving the message's
- body to a file.
+ Gets a filename suggested by this message for saving the message's body to a
+ file.
 * `List<NamedAddress> getFromAddresses()`<br>
-  Gets a value not documented yet.
-* `String GetHeader(String name)`<br>
-  Gets the first instance of the header field with the specified name,
+ Gets a list of addresses found in the From header field or fields.
+* `Map.Entry<String,String> GetHeader(int index)`<br>
+ Not documented yet.
+* `String GetHeader(String name)`<br>
+ Gets the first instance of the header field with the specified name,
  comparing the field name in an ASCII case-insensitive manner.
 * `List<Map.Entry<String,String>> getHeaderFields()`<br>
-  Gets a snapshot of the header fields of this message.
-* `List<String> getHeaders()`<br>
-  Deprecated. 
-Use HeaderFields instead.
- Use HeaderFields instead.
+ Gets a snapshot of the header fields of this message, in the order they were
+ added.
 * `List<Message> getParts()`<br>
-  Gets a value not documented yet.
+ Gets a list of all the parts of this message.
 * `String getSubject()`<br>
-  Gets this message's subject.
+ Gets this message's subject.
 * `List<NamedAddress> getToAddresses()`<br>
-  Gets a list of addresses found in the To header field or fields.
-* `Message RemoveHeader(String name)`<br>
-  Removes all instances of the given header field from this message.
-* `void SetBody(byte[] bytes)`<br>
-  Sets the body of this message to the given byte array.
-* `void setContentDisposition(ContentDisposition value)`<br>
-* `void setContentType(MediaType value)`<br>
-* `Message SetHeader(String name,
-         String value)`<br>
-  Sets the value of this message's header field.
-* `Message SetHtmlBody(String str)`<br>
-  Sets the body of this message to the specified string in HTML format.
-* `void setSubject(String value)`<br>
-* `Message SetTextAndHtml(String text,
-              String html)`<br>
-  Sets the body of this message to a multipart body with plain text and
- HTML versions of the same message.
-* `Message SetTextBody(String str)`<br>
-  Sets the body of this message to the specified plain text string.
+ Gets a list of addresses found in the To header field or fields.
+* `Message RemoveHeader(int index)`<br>
+ Not documented yet.
+* `Message RemoveHeader(String name)`<br>
+ Removes all instances of the given header field from this message.
+* `void SetBody(byte[] bytes)`<br>
+ Sets the body of this message to the given byte array.
+* `void setContentDisposition(ContentDisposition value)`<br>
+* `void setContentType(MediaType value)`<br>
+* `Message SetHeader(int index,
+         Map.Entry<String,String> header)`<br>
+ Not documented yet.
+* `Message SetHeader(int index,
+         String value)`<br>
+ Not documented yet.
+* `Message SetHeader(int index,
+         String name,
+         String value)`<br>
+ Not documented yet.
+* `Message SetHeader(String name,
+         String value)`<br>
+ Sets the value of this message's header field.
+* `Message SetHtmlBody(String str)`<br>
+ Sets the body of this message to the specified string in HTML format.
+* `void setSubject(String value)`<br>
+* `Message SetTextAndHtml(String text,
+              String html)`<br>
+ Sets the body of this message to a multipart body with plain text and HTML
+ versions of the same message.
+* `Message SetTextBody(String str)`<br>
+ Sets the body of this message to the specified plain text string.
 
 ## Constructors
 
 * `Message()`<br>
-* `Message(InputStream stream)`<br>
+ Initializes a new instance of the Message class The message will be plain
+ text and have an artificial From address.
+* `Message(InputStream stream)`<br>
+ Initializes a new instance of the Message class.
 
 ## Method Details
 
+### Message
+    public Message(InputStream stream)
+Initializes a new instance of the Message class. Reads from the given InputStream
+ object to initialize the message.
+
+**Parameters:**
+
+* <code>stream</code> - A readable data stream.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+### Message
+    public Message()
+Initializes a new instance of the Message class The message will be plain
+ text and have an artificial From address.
 ### getParts
-    public List<Message> getParts()
-Gets a value not documented yet.
+    public final List<Message> getParts()
+Gets a list of all the parts of this message. This list is editable. This
+ will only be used if the message is a multipart message.
 
 **Returns:**
 
-* A value not documented yet.
-
-### getHeaders
-    @Deprecated
-public List<String> getHeaders()
-<span class="strong">Deprecated.</span>&nbsp;<i>Use HeaderFields instead.</i>
-
-**Returns:**
-
-* A snapshot of the header fields of this message. The list contains
- an alternating set of header field names and values, in the order they
- were declared in the message.
+* A list of all the parts of this message. This list is editable. This
+ will only be used if the message is a multipart message.
 
 ### getHeaderFields
-    public List<Map.Entry<String,String>> getHeaderFields()
-Gets a snapshot of the header fields of this message. For each item
- in the list, the key is the header field's name and the value is its value.
+    public final List<Map.Entry<String,String>> getHeaderFields()
+Gets a snapshot of the header fields of this message, in the order they were
+ added. For each item in the list, the key is the header field's name
+ and the value is its value.
 
 **Returns:**
 
 * A snapshot of the header fields of this message.
+
+### GetHeader
+    public Map.Entry<String,String> GetHeader(int index)
+Not documented yet.
+
+**Parameters:**
+
+* <code>index</code> - A 32-bit signed integer.
+
+**Returns:**
+
+* A Map.Entry(string, string) object.
+
+### RemoveHeader
+    public Message RemoveHeader(int index)
+Not documented yet.
+
+**Parameters:**
+
+* <code>index</code> - A 32-bit signed integer.
+
+**Returns:**
+
+* A Message object.
+
+### AddHeader
+    public Message AddHeader(Map.Entry<String,String> header)
+Not documented yet.
+
+**Parameters:**
+
+* <code>header</code> - A Map.Entry object.
+
+**Returns:**
+
+* A Message object.
+
+### AddHeader
+    public Message AddHeader(String name, String value)
+Not documented yet.
+
+**Parameters:**
+
+* <code>name</code> - A string object.
+
+* <code>value</code> - Another string object.
+
+**Returns:**
+
+* A Message object.
+
+### SetHeader
+    public Message SetHeader(int index, Map.Entry<String,String> header)
+Not documented yet.
+
+**Parameters:**
+
+* <code>index</code> - A 32-bit signed integer.
+
+* <code>header</code> - A Map.Entry object.
+
+**Returns:**
+
+* A Message object.
+
+### SetHeader
+    public Message SetHeader(int index, String name, String value)
+Not documented yet.
+
+**Parameters:**
+
+* <code>index</code> - A 32-bit signed integer.
+
+* <code>name</code> - A string object.
+
+* <code>value</code> - Another string object.
+
+**Returns:**
+
+* A Message object.
+
+### SetHeader
+    public Message SetHeader(int index, String value)
+Not documented yet.
+
+**Parameters:**
+
+* <code>index</code> - A 32-bit signed integer.
+
+* <code>value</code> - A string object.
+
+**Returns:**
+
+* A Message object.
 
 ### GetBody
     public byte[] GetBody()
@@ -163,22 +294,7 @@ Sets the body of this message to the given byte array.
     public Message SetTextBody(String str)
 Sets the body of this message to the specified plain text string. The
  character sequences CR, LF, and CR/LF will be converted to CR/LF line
- breaks. Unpaired surrogate code points will be replaced with replacement
- characters.
-
-**Parameters:**
-
-* <code>str</code> - A string object.
-
-**Returns:**
-
-* This instance.
-
-### SetHtmlBody
-    public Message SetHtmlBody(String str)
-Sets the body of this message to the specified string in HTML format.
- The character sequences CR, LF, and CR/LF will be converted to CR/LF
- line breaks. Unpaired surrogate code points will be replaced with
+ breaks. Unpaired surrogate code points will be replaced with
  replacement characters.
 
 **Parameters:**
@@ -189,34 +305,61 @@ Sets the body of this message to the specified string in HTML format.
 
 * This instance.
 
-### SetTextAndHtml
-    public Message SetTextAndHtml(String text,
-                     String html)
-Sets the body of this message to a multipart body with plain text and
- HTML versions of the same message. The character sequences CR, LF,
- and CR/LF will be converted to CR/LF line breaks. Unpaired surrogate
- code points will be replaced with replacement characters.
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
+### SetHtmlBody
+    public Message SetHtmlBody(String str)
+Sets the body of this message to the specified string in HTML format. The
+ character sequences CR, LF, and CR/LF will be converted to CR/LF line
+ breaks. Unpaired surrogate code points will be replaced with
+ replacement characters.
 
 **Parameters:**
 
-* <code>text</code> - A string object.
-
-* <code>html</code> - A string object. (2).
+* <code>str</code> - A string object.
 
 **Returns:**
 
 * This instance.
 
-### getFromAddresses
-    public List<NamedAddress> getFromAddresses()
-Gets a value not documented yet.
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
+### SetTextAndHtml
+    public Message SetTextAndHtml(String text, String html)
+Sets the body of this message to a multipart body with plain text and HTML
+ versions of the same message. The character sequences CR, LF, and
+ CR/LF will be converted to CR/LF line breaks. Unpaired surrogate code
+ points will be replaced with replacement characters.
+
+**Parameters:**
+
+* <code>text</code> - A string object.
+
+* <code>html</code> - Another string object.
 
 **Returns:**
 
-* A value not documented yet.
+* This instance.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>text</code> or <code>html</code> is
+ null.
+
+### getFromAddresses
+    public final List<NamedAddress> getFromAddresses()
+Gets a list of addresses found in the From header field or fields.
+
+**Returns:**
+
+* A list of addresses found in the From header field or fields.
 
 ### getToAddresses
-    public List<NamedAddress> getToAddresses()
+    public final List<NamedAddress> getToAddresses()
 Gets a list of addresses found in the To header field or fields.
 
 **Returns:**
@@ -224,7 +367,7 @@ Gets a list of addresses found in the To header field or fields.
 * A list of addresses found in the To header field or fields.
 
 ### getCCAddresses
-    public List<NamedAddress> getCCAddresses()
+    public final List<NamedAddress> getCCAddresses()
 Gets a list of addresses found in the CC header field or fields.
 
 **Returns:**
@@ -232,15 +375,15 @@ Gets a list of addresses found in the CC header field or fields.
 * A list of addresses found in the CC header field or fields.
 
 ### getBccAddresses
-    public List<NamedAddress> getBccAddresses()
-Gets a value not documented yet.
+    public final List<NamedAddress> getBccAddresses()
+Gets a list of addresses found in the BCC header field or fields.
 
 **Returns:**
 
-* A value not documented yet.
+* A list of addresses found in the BCC header field or fields.
 
 ### getSubject
-    public String getSubject()
+    public final String getSubject()
 Gets this message's subject.
 
 **Returns:**
@@ -248,9 +391,9 @@ Gets this message's subject.
 * This message's subject.
 
 ### setSubject
-    public void setSubject(String value)
+    public final void setSubject(String value)
 ### getBodyString
-    public String getBodyString()
+    public final String getBodyString()
 Gets the body of this message as a Unicode string.
 
 **Returns:**
@@ -272,34 +415,40 @@ Returns the mail message contained in this message's body.
  "message/news", or "message/global", or null otherwise.
 
 ### getContentType
-    public MediaType getContentType()
+    public final MediaType getContentType()
 Gets this message's media type.
 
 **Returns:**
 
 * This message's media type.
 
+**Throws:**
+
+* <code>NullPointerException</code> - This value is being set and "value" is null.
+
 ### setContentType
-    public void setContentType(MediaType value)
+    public final void setContentType(MediaType value)
 ### getContentDisposition
-    public ContentDisposition getContentDisposition()
-Gets this message's content disposition.
+    public final ContentDisposition getContentDisposition()
+Gets this message's content disposition. The content disposition specifies
+ how a user agent should handle or otherwise display this message.
 
 **Returns:**
 
 * This message's content disposition, or null if none is specified.
 
 ### setContentDisposition
-    public void setContentDisposition(ContentDisposition value)
+    public final void setContentDisposition(ContentDisposition value)
 ### getFileName
-    public String getFileName()
-Gets a filename suggested by this message for saving the message's
- body to a file. For more information on the algorithm, see ContentDisposition.MakeFilename.
+    public final String getFileName()
+Gets a filename suggested by this message for saving the message's body to a
+ file. For more information on the algorithm, see
+ ContentDisposition.MakeFilename.
 
 **Returns:**
 
-* A suggested name for the file, or the empty string if there
- is no filename suggested by the content type or content disposition.
+* A suggested name for the file, or the empty string if there is no
+ filename suggested by the content type or content disposition.
 
 ### GetHeader
     public String GetHeader(String name)
@@ -312,25 +461,24 @@ Gets the first instance of the header field with the specified name,
 
 **Returns:**
 
-* The value of the first header field with that name, or null
- if there is none.
+* The value of the first header field with that name, or null if there
+ is none.
 
 **Throws:**
 
 * <code>NullPointerException</code> - Name is null.
 
 ### SetHeader
-    public Message SetHeader(String name,
-                String value)
-Sets the value of this message's header field. If a header field with
- the same name exists, its value is replaced.
+    public Message SetHeader(String name, String value)
+Sets the value of this message's header field. If a header field with the
+ same name exists, its value is replaced.
 
 **Parameters:**
 
-* <code>name</code> - The name of a header field, such as "from" or
- "subject".
+* <code>name</code> - The name of a header field, such as &#x22;from&#x22; or
+ &#x22;subject&#x22;.
 
-* <code>value</code> - The header field's value.
+* <code>value</code> - The header field&#x27;s value.
 
 **Returns:**
 
@@ -338,15 +486,18 @@ Sets the value of this message's header field. If a header field with
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The header field name is too long
- or contains an invalid character, or the header field's value is syntactically
+* <code>IllegalArgumentException</code> - The header field name is too long or contains an
+ invalid character, or the header field's value is syntactically
  invalid.
+
+* <code>NullPointerException</code> - The parameter <code>name</code> or <code>value</code> is
+ null.
 
 ### RemoveHeader
     public Message RemoveHeader(String name)
-Removes all instances of the given header field from this message.
- If this is a multipart message, the header field is not removed from
- its body part headers.
+Removes all instances of the given header field from this message. If this
+ is a multipart message, the header field is not removed from its body
+ part headers.
 
 **Parameters:**
 
@@ -356,18 +507,23 @@ Removes all instances of the given header field from this message.
 
 * This instance.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>name</code> is null.
+
 ### Generate
     public String Generate()
-Generates this message's data in text form.<p>The generated message
- will always be 7-bit ASCII, and the transfer encoding will always
- be 7bit, quoted-printable, or base64 (the declared transfer encoding
- for this message will be ignored).</p> <p>The following applies
- to the From, To, Cc, and Bcc header fields. If the header field has an
- invalid syntax or has no addresses, this method will generate a synthetic
+Generates this message's data in text form. <p>The generated message will
+ always be 7-bit ASCII, and the transfer encoding will always be 7bit,
+ quoted-printable, or base64 (the declared transfer encoding for this
+ message will be ignored).</p> <p>The following applies to the From,
+ To, Cc, and Bcc header fields. If the header field has an invalid
+ syntax or has no addresses, this method will generate a synthetic
  header field with the display-name set to the contents of all of the
- header fields with the same name, and the address set to <code>me@[header-name]-address.invalid</code>
- as the address (a <code>.invalid</code> address is a reserved address that
- can never belong to anyone). </p>
+ header fields with the same name, and the address set to
+ <code>me@[header-name]-address.invalid</code> as the address (a
+ <code>.invalid</code> address is a reserved address that can never belong
+ to anyone).</p>
 
 **Returns:**
 

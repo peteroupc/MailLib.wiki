@@ -6,13 +6,19 @@ Exception thrown when a message has invalid syntax.
 ## Methods
 
 * `MessageDataException()`<br>
-* `MessageDataException(String message)`<br>
-* `MessageDataException(String message,
-                    Throwable innerException)`<br>
+ Initializes a new instance of the MessageDataException class.
+* `MessageDataException(String message)`<br>
+ Initializes a new instance of the MessageDataException class.
+* `MessageDataException(String message,
+                    Throwable innerException)`<br>
+ Initializes a new instance of the MessageDataException class.
 
 ## Constructors
 
 * `MessageDataException()`<br>
-* `MessageDataException(String message)`<br>
-* `MessageDataException(String message,
-                    Throwable innerException)`<br>
+ Initializes a new instance of the MessageDataException class.
+* `MessageDataException(String message)`<br>
+ Initializes a new instance of the MessageDataException class.
+* `MessageDataException(String message,
+                    Throwable innerException)`<br>
+ Initializes a new instance of the MessageDataException class.

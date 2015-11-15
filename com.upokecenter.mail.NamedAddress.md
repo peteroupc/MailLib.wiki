@@ -5,45 +5,132 @@
 Represents an email address and a name for that address.
 ## Methods
 
-* `NamedAddress(String address)`<br>
-* `NamedAddress(String displayName,
-            Address address)`<br>
-* `NamedAddress(String groupName,
-            List<NamedAddress> mailboxes)`<br>
-* `NamedAddress(String displayName,
-            String address)`<br>
-* `NamedAddress(String displayName,
-            String localPart,
-            String domain)`<br>
+* `NamedAddress(String address)`<br>
+ Initializes a new instance of the NamedAddress class.
+* `NamedAddress(String displayName,
+            Address address)`<br>
+ Initializes a new instance of the NamedAddress class.
+* `NamedAddress(String groupName,
+            List<NamedAddress> mailboxes)`<br>
+ Initializes a new instance of the NamedAddress class.
+* `NamedAddress(String displayName,
+            String address)`<br>
+ Initializes a new instance of the NamedAddress class using the given display
+ name and email address.
+* `NamedAddress(String displayName,
+            String localPart,
+            String domain)`<br>
+ Initializes a new instance of the NamedAddress class using the given name
+ and an email address made up of its local part and domain.
 * `Address getAddress()`<br>
-  Gets a value not documented yet.
+ Gets a value not documented yet.
 * `List<NamedAddress> getGroupAddresses()`<br>
-  Gets a value not documented yet.
+ Gets a read-only list of addresses that make up the group, if this object
+ represents a group, or an empty list otherwise.
 * `String getName()`<br>
-  Gets the display name for this email address.
+ Gets the display name for this email address.
 * `boolean isGroup()`<br>
-  Gets a value indicating whether this represents a group of addresses
- rather than a single address.
+ Gets a value indicating whether this represents a group of addresses rather
+ than a single address.
 * `String toString()`<br>
-  Converts this object to a text string.
+ Converts this object to a text string.
 
 ## Constructors
 
-* `NamedAddress(String address)`<br>
-* `NamedAddress(String displayName,
-            Address address)`<br>
-* `NamedAddress(String groupName,
-            List<NamedAddress> mailboxes)`<br>
-* `NamedAddress(String displayName,
-            String address)`<br>
-* `NamedAddress(String displayName,
-            String localPart,
-            String domain)`<br>
+* `NamedAddress(String address)`<br>
+ Initializes a new instance of the NamedAddress class.
+* `NamedAddress(String displayName,
+            Address address)`<br>
+ Initializes a new instance of the NamedAddress class.
+* `NamedAddress(String groupName,
+            List<NamedAddress> mailboxes)`<br>
+ Initializes a new instance of the NamedAddress class.
+* `NamedAddress(String displayName,
+            String address)`<br>
+ Initializes a new instance of the NamedAddress class using the given display
+ name and email address.
+* `NamedAddress(String displayName,
+            String localPart,
+            String domain)`<br>
+ Initializes a new instance of the NamedAddress class using the given name
+ and an email address made up of its local part and domain.
 
 ## Method Details
 
+### NamedAddress
+    public NamedAddress(String address)
+Initializes a new instance of the NamedAddress class.
+
+**Parameters:**
+
+* <code>address</code> - A string object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>address</code> is null.
+
+### NamedAddress
+    public NamedAddress(String displayName, String address)
+Initializes a new instance of the NamedAddress class using the given display
+ name and email address.
+
+**Parameters:**
+
+* <code>displayName</code> - A string object.
+
+* <code>address</code> - Another string object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>address</code> is null.
+
+### NamedAddress
+    public NamedAddress(String displayName, Address address)
+Initializes a new instance of the NamedAddress class.
+
+**Parameters:**
+
+* <code>displayName</code> - A string object.
+
+* <code>address</code> - An email address.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>address</code> is null.
+
+### NamedAddress
+    public NamedAddress(String displayName, String localPart, String domain)
+Initializes a new instance of the NamedAddress class using the given name
+ and an email address made up of its local part and domain.
+
+**Parameters:**
+
+* <code>displayName</code> - A string object.
+
+* <code>localPart</code> - Another string object.
+
+* <code>domain</code> - A string object. (3).
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>localPart</code> or <code>domain</code> is null.
+
+### NamedAddress
+    public NamedAddress(String groupName, List<NamedAddress> mailboxes)
+Initializes a new instance of the NamedAddress class.
+
+**Parameters:**
+
+* <code>groupName</code> - A string object.
+
+* <code>mailboxes</code> - An List object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>groupName</code> or <code>mailboxes</code> is null.
+
 ### getName
-    public String getName()
+    public final String getName()
 Gets the display name for this email address.
 
 **Returns:**
@@ -51,7 +138,7 @@ Gets the display name for this email address.
 * The display name for this email address.
 
 ### getAddress
-    public Address getAddress()
+    public final Address getAddress()
 Gets a value not documented yet.
 
 **Returns:**
@@ -59,14 +146,13 @@ Gets a value not documented yet.
 * A value not documented yet.
 
 ### isGroup
-    public boolean isGroup()
-Gets a value indicating whether this represents a group of addresses
- rather than a single address.
+    public final boolean isGroup()
+Gets a value indicating whether this represents a group of addresses rather
+ than a single address.
 
 **Returns:**
 
-* True if this represents a group of addresses; otherwise,
- false..
+* True if this represents a group of addresses; otherwise, false.
 
 ### toString
     public String toString()
@@ -81,9 +167,11 @@ Converts this object to a text string.
 * A string representation of this object.
 
 ### getGroupAddresses
-    public List<NamedAddress> getGroupAddresses()
-Gets a value not documented yet.
+    public final List<NamedAddress> getGroupAddresses()
+Gets a read-only list of addresses that make up the group, if this object
+ represents a group, or an empty list otherwise.
 
 **Returns:**
 
-* A value not documented yet.
+* A list of address that make up the group, if this object represents
+ a group, or an empty list otherwise.

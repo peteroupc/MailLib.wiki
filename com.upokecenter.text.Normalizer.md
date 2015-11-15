@@ -1,75 +1,82 @@
 # com.upokecenter.text.Normalizer
 
-    public final class Normalizer extends Object
+    @Deprecated public final class Normalizer extends Object
 
-<p>Implements the Unicode normalization algorithm and contains
- methods and functionality to test and convert Unicode strings for
- Unicode normalization.</p> <p>NOTICE: While this class's source
- code is in the public domain, the class uses an class, called
- NormalizationData, that includes data derived from the Unicode
- Character Database. In case doing so is required, the permission
- notice for the Unicode Character Database is given here:</p> <p>COPYRIGHT
- AND PERMISSION NOTICE</p> <p>Copyright (c) 1991-2014 Unicode,
- Inc. All rights reserved. Distributed under the Terms of Use in http://www.unicode.org/copyright.html.</p>
- <p> Permission is hereby granted, free of charge, to any person obtaining
- a copy of the Unicode data files and any associated documentation
- (the "Data Files") or Unicode software and any associated documentation
- (the "Software") to deal in the Data Files or Software without restriction,
- including without limitation the rights to use, copy, modify, merge,
- publish, distribute, and/or sell copies of the Data Files or Software,
- and to permit persons to whom the Data Files or Software are furnished
- to do so, provided that (a) this copyright and permission notice appear
- with all copies of the Data Files or Software, (b) this copyright and
- permission notice appear in associated documentation, and (c) there
- is clear notice in each modified Data File or in the Software as well
- as in the documentation associated with the Data File(s) or Software
- that the data or software has been modified.</p> <p>THE DATA FILES
- AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
- OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF THIRD PARTY
- RIGHTS. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED
- IN THIS NOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL
- DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA
- OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
- TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE
- OF THE DATA FILES OR SOFTWARE.</p> <p>Except as contained in this
- notice, the name of a copyright holder shall not be used in advertising
- or otherwise to promote the sale, use or other dealings in these Data
- Files or Software without prior written authorization of the copyright
- holder.</p>
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
+<div class='block'><span class='deprecationComment'>Use NormalizingCharacterInput instead; that class is much more flexible than
+ Normalizer.</span></div>
+
 ## Methods
 
-* `Normalizer(String str,
-          Normalization form)`<br>
-* `static boolean IsNormalized(String str,
-            Normalization form)`<br>
-  Not documented yet.
-* `static String Normalize(String str,
-         Normalization form)`<br>
-* `int Read(int[] chars,
-    int index,
-    int length)`<br>
-  Not documented yet.
+* `Normalizer(String str,
+          Normalization form)`<br>
+ Deprecated.  Initializes a new instance of the Normalizer class.
+* `static boolean IsNormalized(String str,
+            Normalization form)`<br>
+ Deprecated.  Not documented yet.
+* `static String Normalize(String str,
+         Normalization form)`<br>
+ Deprecated.  Converts a string to the given Unicode normalization form.
+* `int Read(int[] chars,
+    int index,
+    int length)`<br>
+ Deprecated.  Not documented yet.
 * `int ReadChar()`<br>
+ Deprecated.  Not documented yet.
 
 ## Constructors
 
-* `Normalizer(String str,
-          Normalization form)`<br>
+* `Normalizer(String str,
+          Normalization form)`<br>
+ Deprecated.  Initializes a new instance of the Normalizer class.
 
 ## Method Details
 
-### Normalize
-    public static String Normalize(String str,
-               Normalization form)
-### IsNormalized
-    public static boolean IsNormalized(String str,
-                   Normalization form)
-Not documented yet.
+### Normalizer
+    public Normalizer(String str, Normalization form)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
 
 * <code>str</code> - A string object.
+
+* <code>form</code> - A Normalization object.
+
+### Normalizer
+    public Normalizer(String str, Normalization form)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
+
+**Parameters:**
+
+* <code>str</code> - A string object.
+
+* <code>form</code> - A Normalization object.
+
+### Normalize
+    public static String Normalize(String str, Normalization form)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
+
+**Parameters:**
+
+* <code>str</code> - An arbitrary string.
+
+* <code>form</code> - The Unicode normalization form to convert to.
+
+**Returns:**
+
+* The parameter <code>str</code> converted to the given normalization form.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
+### IsNormalized
+    public static boolean IsNormalized(String str, Normalization form)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
+
+**Parameters:**
+
+* <code>str</code> - Not documented yet.
 
 * <code>form</code> - A Normalization object.
 
@@ -79,11 +86,15 @@ Not documented yet.
 
 ### ReadChar
     public int ReadChar()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
+
+**Returns:**
+
+* A 32-bit signed integer.
+
 ### Read
-    public int Read(int[] chars,
-       int index,
-       int length)
-Not documented yet.
+    public int Read(int[] chars, int index, int length)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
 
@@ -96,3 +107,8 @@ Not documented yet.
 **Returns:**
 
 * A 32-bit signed integer.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>chars</code> or "this.buffer"
+ is null.

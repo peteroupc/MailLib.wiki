@@ -5,27 +5,53 @@
 Represents an email address.
 ## Methods
 
-* `Address(String addressValue)`<br>
+* `Address(String addressValue)`<br>
+ Initializes a new instance of the Address class.
 * `String getDomain()`<br>
-  Gets a value not documented yet.
+ Gets the domain of this email address (the part after the "@" sign).
 * `String getLocalPart()`<br>
-  Gets a value not documented yet.
+ Gets the local part of this email address (the part before the "@" sign).
 * `String toString()`<br>
-  Converts this object to a text string.
+ Converts this object to a text string.
 
 ## Constructors
 
-* `Address(String addressValue)`<br>
+* `Address(String addressValue)`<br>
+ Initializes a new instance of the Address class.
 
 ## Method Details
 
+### Address
+    public Address(String addressValue)
+Initializes a new instance of the Address class.
+
+**Parameters:**
+
+* <code>addressValue</code> - An email address.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>addressValue</code> is null.
+
+### Address
+    public Address(String addressValue)
+Initializes a new instance of the Address class.
+
+**Parameters:**
+
+* <code>addressValue</code> - An email address.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>addressValue</code> is null.
+
 ### getLocalPart
-    public String getLocalPart()
-Gets a value not documented yet.
+    public final String getLocalPart()
+Gets the local part of this email address (the part before the "@" sign).
 
 **Returns:**
 
-* A value not documented yet.
+* The local part of this email address (the part before the "@" sign).
 
 ### toString
     public String toString()
@@ -40,9 +66,9 @@ Converts this object to a text string.
 * A string representation of this object.
 
 ### getDomain
-    public String getDomain()
-Gets a value not documented yet.
+    public final String getDomain()
+Gets the domain of this email address (the part after the "@" sign).
 
 **Returns:**
 
-* A value not documented yet.
+* The domain of this email address (the part after the "@" sign).
