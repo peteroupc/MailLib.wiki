@@ -12,7 +12,7 @@ Represents an email address.
 * `String getLocalPart()`<br>
  Gets the local part of this email address (the part before the "@" sign).
 * `String toString()`<br>
- Converts this object to a text string.
+ Converts this address object to a text string.
 
 ## Constructors
 
@@ -55,7 +55,7 @@ Gets the local part of this email address (the part before the "@" sign).
 
 ### toString
     public String toString()
-Converts this object to a text string.
+Converts this address object to a text string.
 
 **Overrides:**
 

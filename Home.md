@@ -51,7 +51,7 @@ Use NormalizingCharacterInput instead; that class is much more flexible than
 * [com.upokecenter.text.NormalizingCharacterInput](wiki/com.upokecenter.text.NormalizingCharacterInput) -
 A character input class that implements the Unicode normalization
  algorithm and contains methods and functionality to test and convert
- Unicode strings for Unicode normalization.
+ text strings for normalization.
 
 * [com.upokecenter.text.Normalization](wiki/com.upokecenter.text.Normalization) -
 Represents a Unicode normalization form.

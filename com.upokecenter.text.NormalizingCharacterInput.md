@@ -4,16 +4,16 @@
 
 <p>A character input class that implements the Unicode normalization
  algorithm and contains methods and functionality to test and convert
- Unicode strings for Unicode normalization. This is similar to the
- Normalizer class, except it implements the ICharacterInput
- interface.</p> <p>NOTICE: While this class's source code is in the
- public domain, the class uses an class, called
- NormalizationData, that includes data derived from the Unicode
- Character Database. In case doing so is required, the permission
- notice for the Unicode Character Database is given here:</p>
- <p>COPYRIGHT AND PERMISSION NOTICE</p> <p>Copyright (c) 1991-2014
- Unicode, Inc. All rights reserved. Distributed under the Terms of Use
- in http://www.unicode.org/copyright.html.</p> <p>Permission is hereby
+ text strings for normalization. This is similar to the Normalizer
+ class, except it implements the ICharacterInput interface.</p>
+ <p>NOTICE: While this class's source code is in the public domain,
+ the class uses an class, called NormalizationData, that
+ includes data derived from the Unicode Character Database. In case
+ doing so is required, the permission notice for the Unicode Character
+ Database is given here:</p> <p>COPYRIGHT AND PERMISSION NOTICE</p>
+ <p>Copyright (c) 1991-2014 Unicode, Inc. All rights reserved.
+ Distributed under the Terms of Use in
+ http://www.unicode.org/copyright.html.</p> <p>Permission is hereby
  granted, free of charge, to any person obtaining a copy of the
  Unicode data files and any associated documentation (the "Data
  Files") or Unicode software and any associated documentation (the
