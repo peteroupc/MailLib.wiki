@@ -32,7 +32,7 @@
  <li>(a) The preamble and epilogue of multipart messages, which will
  be ignored.</li> <li>(b) If the charset is declared to be
  <code>utf-8</code> .</li> <li>(c) If the content type is "text/html" and
- the charset is declared to be <code>ascii</code> , <code>us-ascii</code> ,
+ the charset is declared to be <code>ascii</code> , <code>us-ascii</code>,
  "windows-1252", "windows-1251", or "iso-8859-*" (all single byte
  encodings).</li> <li>(d) In non-MIME message bodies and in text/plain
  message bodies. Any 8-bit bytes are replaced with the ASCII
@@ -56,6 +56,8 @@
 * `Message()`<br>
  Initializes a new instance of the Message class The message will be plain
  text and have an artificial From address.
+* `Message(byte[] bytes)`<br>
+ Initializes a new instance of the Message class.
 * `Message(InputStream stream)`<br>
  Initializes a new instance of the Message class.
 * `Message AddHeader(Map.Entry<String,String> header)`<br>
@@ -134,6 +136,8 @@
 * `Message()`<br>
  Initializes a new instance of the Message class The message will be plain
  text and have an artificial From address.
+* `Message(byte[] bytes)`<br>
+ Initializes a new instance of the Message class.
 * `Message(InputStream stream)`<br>
  Initializes a new instance of the Message class.
 
@@ -151,6 +155,19 @@ Initializes a new instance of the Message class. Reads from the given InputStrea
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>stream</code> is null.
+
+### Message
+    public Message(byte[] bytes)
+Initializes a new instance of the Message class. Reads from the given byte
+ array to initialize the message.
+
+**Parameters:**
+
+* <code>bytes</code> - A readable data stream.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### Message
     public Message()

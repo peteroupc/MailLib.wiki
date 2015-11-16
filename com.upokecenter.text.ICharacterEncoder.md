@@ -7,14 +7,14 @@ Defines a method that can be implemented by classes that convert Unicode
 ## Methods
 
 * `int Encode(int c,
-      OutputStream output)`<br>
+      IWriter output)`<br>
  Converts a Unicode code point to bytes and writes the bytes to an output
  stream.
 
 ## Method Details
 
 ### Encode
-    int Encode(int c, OutputStream output) throws IOException
+    int Encode(int c, IWriter output)
 Converts a Unicode code point to bytes and writes the bytes to an output
  stream.
 
@@ -35,13 +35,9 @@ Converts a Unicode code point to bytes and writes the bytes to an output
  stream), or -2 if an encoding error occurs. (Note that it's possible
  for this method to return 0 if, for example, it can't generate new
  bytes yet based on the current input.).
-
-**Throws:**
-
-* <code>IOException</code>
 
 ### Encode
-    int Encode(int c, OutputStream output) throws IOException
+    int Encode(int c, IWriter output)
 Converts a Unicode code point to bytes and writes the bytes to an output
  stream.
 
@@ -62,7 +58,3 @@ Converts a Unicode code point to bytes and writes the bytes to an output
  stream), or -2 if an encoding error occurs. (Note that it's possible
  for this method to return 0 if, for example, it can't generate new
  bytes yet based on the current input.).
-
-**Throws:**
-
-* <code>IOException</code>
