@@ -38,8 +38,7 @@ Defines a method that can be implemented by classes that convert Unicode
 An interface for reading Unicode characters from a data source.
 
 * [com.upokecenter.text.Encodings](wiki/com.upokecenter.text.Encodings) -
-Contains methods for converting text from one character encoding to
- another.
+Contains methods for converting text from one character encoding to another.
 
 * [com.upokecenter.text.Idna](wiki/com.upokecenter.text.Idna) -
 Contains methods that implement Internationalized Domain Names in

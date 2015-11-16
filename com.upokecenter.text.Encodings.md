@@ -2,9 +2,10 @@
 
     public final class Encodings extends Object
 
-Contains methods for converting text from one character encoding to
- another.<p> A character encoding is a mapping from characters to a
- sequence of bytes.</p>
+Contains methods for converting text from one character encoding to another.
+ This class also contains convenience methods for converting strings
+ and other character inputs to bytes.<p> A character encoding is a
+ mapping from characters to a sequence of bytes.</p>
 ## Fields
 
 * `static ICharacterEncoding UTF8`<br>
@@ -16,19 +17,38 @@ Contains methods for converting text from one character encoding to
               ITransform transform)`<br>
  Reads bytes from a data source and converts the bytes from a given encoding
  to a text string.
+* `static byte[] EncodeToBytes(ICharacterInput input,
+             ICharacterEncoder encoder)`<br>
+ Reads Unicode characters from a character input and writes them to a byte
+ array encoded in a given character encoding.
+* `static byte[] EncodeToBytes(ICharacterInput input,
+             ICharacterEncoding encoding)`<br>
+ Reads Unicode characters from a character input and writes them to a byte
+ array encoded using the given character encoder.
 * `static ICharacterInput GetDecoderInput(ICharacterEncoding encoding,
                ITransform stream)`<br>
- Converts a character encoding into a character input stream.
+ Converts a character encoding into a character input stream, given a
+ streamable source of bytes.
 * `static ICharacterEncoding GetEncoding(String name)`<br>
- Not documented yet.
+ Returns a character encoding from the given name.
 * `static ICharacterEncoding GetEncoding(String name,
            boolean forEmail)`<br>
  Returns a character encoding from the given name.
+* `static String InputToString(ICharacterInput reader)`<br>
+ Reads Unicode characters from a character input and converts them to a text
+ string.
 * `static String ResolveAlias(String name)`<br>
  Resolves a character encoding's name to a standard form.
 * `static String ResolveAliasForEmail(String name)`<br>
  Resolves a character encoding's name to a canonical form, using rules more
  suitable for email.
+* `static byte[] StringToBytes(ICharacterEncoder encoder,
+             String str)`<br>
+ Converts a text string to a byte array using the given character encoder.
+* `static byte[] StringToBytes(ICharacterEncoding encoding,
+             String str)`<br>
+ Converts a text string to a byte array encoded in a given character
+ encoding.
 
 ## Field Details
 
@@ -112,14 +132,46 @@ Reads bytes from a data source and converts the bytes from a given encoding
 
 * <code>NullPointerException</code> - The parameter <code>encoding</code> or <code>transform</code> is null.
 
+### StringToBytes
+    public static byte[] StringToBytes(ICharacterEncoding encoding, String str)
+Converts a text string to a byte array encoded in a given character
+ encoding. When reading the string, any unpaired surrogate
+ characters are replaced with the replacement character (U +
+ FFFD), and when writing to the byte array, any characters that
+ can't be encoded are replaced with the byte 0x3f (the question
+ mark character).
+### EncodeToBytes
+    public static byte[] EncodeToBytes(ICharacterInput input, ICharacterEncoding encoding)
+Reads Unicode characters from a character input and writes them to a byte
+ array encoded using the given character encoder. When writing to the
+ byte array, any characters that can't be encoded are replaced with
+ the byte 0x3f (the question mark character).
+### EncodeToBytes
+    public static byte[] EncodeToBytes(ICharacterInput input, ICharacterEncoder encoder)
+Reads Unicode characters from a character input and writes them to a byte
+ array encoded in a given character encoding. When writing to the byte
+ array, any characters that can't be encoded are replaced with the
+ byte 0x3f (the question mark character).
+### StringToBytes
+    public static byte[] StringToBytes(ICharacterEncoder encoder, String str)
+Converts a text string to a byte array using the given character encoder.
+ When reading the string, any unpaired surrogate characters are
+ replaced with the replacement character (U + FFFD), and when writing
+ to the byte array, any characters that can't be encoded are replaced
+ with the byte 0x3f (the question mark character).
+### InputToString
+    public static String InputToString(ICharacterInput reader)
+Reads Unicode characters from a character input and converts them to a text
+ string.
 ### GetDecoderInput
     public static ICharacterInput GetDecoderInput(ICharacterEncoding encoding, ITransform stream)
-Converts a character encoding into a character input stream. <p>In the .NET
- implementation, this method is implemented as an extension method to
- any object implementing ICharacterEncoding and can be called as
- follows: "encoding.GetDecoderInput(transform)". If the object's class
- already has a GetDecoderInput method with the same parameters, that
- method takes precedence over this extension method.</p>
+Converts a character encoding into a character input stream, given a
+ streamable source of bytes.<p>In the .NET implementation, this method
+ is implemented as an extension method to any object implementing
+ ICharacterEncoding and can be called as follows:
+ "encoding.GetDecoderInput(transform)". If the object's class already
+ has a GetDecoderInput method with the same parameters, that method
+ takes precedence over this extension method.</p>
 
 **Parameters:**
 
@@ -136,11 +188,12 @@ Converts a character encoding into a character input stream. <p>In the .NET
 
 ### GetEncoding
     public static ICharacterEncoding GetEncoding(String name)
-Not documented yet.
+Returns a character encoding from the given name.
 
 **Parameters:**
 
-* <code>name</code> - A string naming a character encoding.
+* <code>name</code> - A string naming a character encoding. See the ResolveAlias
+ method.
 
 **Returns:**
 
