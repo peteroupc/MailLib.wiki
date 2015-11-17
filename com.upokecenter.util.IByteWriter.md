@@ -13,6 +13,17 @@ A generic interface for writing bytes of data.
 ### write
     void write(int b)
 Writes an 8-bit byte to a data source.
+
+**Parameters:**
+
+* <code>b</code> - Byte to write to the data source. Only the lower 8 bits of this
+ value are used.
+
 ### write
     void write(int b)
 Writes an 8-bit byte to a data source.
+
+**Parameters:**
+
+* <code>b</code> - Byte to write to the data source. Only the lower 8 bits of this
+ value are used.
