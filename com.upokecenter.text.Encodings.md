@@ -176,7 +176,28 @@ Reads bytes from a data source and converts the bytes from a given encoding
 
 ### DecodeToString
     public static String DecodeToString(ICharacterEncoding encoding, byte[] bytes)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing
+ ICharacterEncoding and can be called as follows:
+ <code>encoding.DecodeToString(bytes)</code> . If the object's class already
+ has a DecodeToString method with the same parameters, that method
+ takes precedence over this extension method.</p>
+
+**Parameters:**
+
+* <code>encoding</code> - Not documented yet.
+
+* <code>bytes</code> - Not documented yet.
+
+**Returns:**
+
+* A string object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>encoding</code> or
+ <code>bytes</code> is null.
+
 ### StringToBytes
     public static byte[] StringToBytes(ICharacterEncoding encoding, String str)
 Converts a text string to a byte array encoded in a given character
@@ -283,22 +304,126 @@ Converts a text string to a byte array using the given character encoder.
 
 ### CreateStringInput
     public static ICharacterInput CreateStringInput(String str)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing string
+ and can be called as follows: <code>str.CreateStringInput()</code> . If the
+ object's class already has a CreateStringInput method with the same
+ parameters, that method takes precedence over this extension
+ method.</p>
+
+**Parameters:**
+
+* <code>str</code> - Not documented yet.
+
+**Returns:**
+
+* An ICharacterInput object.
+
 ### CreateStringInput
     public static ICharacterInput CreateStringInput(String str, int index, int length)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing string
+ and can be called as follows: <code>str.CreateStringInput(index,
+ length)</code> . If the object's class already has a CreateStringInput
+ method with the same parameters, that method takes precedence over
+ this extension method.</p>
+
+**Parameters:**
+
+* <code>str</code> - Not documented yet.
+
+* <code>index</code> - Not documented yet.
+
+* <code>length</code> - Not documented yet. (3).
+
+**Returns:**
+
+* An ICharacterInput object.
+
 ### EncodeToBytes
     public static byte[] EncodeToBytes(String str, ICharacterEncoding encoding)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing string
+ and can be called as follows: <code>str.EncodeToBytes(encoding)</code> . If
+ the object's class already has a EncodeToBytes method with the same
+ parameters, that method takes precedence over this extension
+ method.</p>
+
+**Parameters:**
+
+* <code>str</code> - Not documented yet.
+
+* <code>encoding</code> - Not documented yet.
+
+**Returns:**
+
+* A byte array.
+
 ### EncodeToBytes
     public static byte[] EncodeToBytes(String str, ICharacterEncoder encoder)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing string
+ and can be called as follows: <code>str.EncodeToBytes(encoder)</code> . If
+ the object's class already has a EncodeToBytes method with the same
+ parameters, that method takes precedence over this extension
+ method.</p>
+
+**Parameters:**
+
+* <code>str</code> - Not documented yet.
+
+* <code>encoder</code> - Not documented yet.
+
+**Returns:**
+
+* A byte array.
+
 ### EncodeToBytes
     public static byte[] EncodeToBytes(String str, int index, int length, ICharacterEncoding encoding)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing string
+ and can be called as follows: <code>str.EncodeToBytes(index, length,
+ encoding)</code> . If the object's class already has a EncodeToBytes
+ method with the same parameters, that method takes precedence over
+ this extension method.</p>
+
+**Parameters:**
+
+* <code>str</code> - Not documented yet.
+
+* <code>index</code> - Not documented yet.
+
+* <code>length</code> - Not documented yet. (3).
+
+* <code>encoding</code> - Not documented yet. (4).
+
+**Returns:**
+
+* A byte array.
+
 ### EncodeToBytes
     public static byte[] EncodeToBytes(String str, int index, int length, ICharacterEncoder encoder)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing string
+ and can be called as follows: <code>str.EncodeToBytes(index, length,
+ encoder)</code> . If the object's class already has a EncodeToBytes
+ method with the same parameters, that method takes precedence over
+ this extension method.</p>
+
+**Parameters:**
+
+* <code>str</code> - Not documented yet.
+
+* <code>index</code> - Not documented yet.
+
+* <code>length</code> - Not documented yet. (3).
+
+* <code>encoder</code> - Not documented yet. (4).
+
+**Returns:**
+
+* A byte array.
+
 ### InputToString
     public static String InputToString(ICharacterInput reader)
 Reads Unicode characters from a character input and converts them to a text
