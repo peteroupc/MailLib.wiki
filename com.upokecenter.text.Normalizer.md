@@ -110,5 +110,4 @@
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>chars</code> or "this.buffer"
- is null.
+* <code>NullPointerException</code> - The parameter <code>chars</code> is null.

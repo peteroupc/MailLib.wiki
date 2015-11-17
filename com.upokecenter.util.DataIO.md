@@ -24,7 +24,7 @@ Not documented yet.
     public static ITransform ToTransform(byte[] bytes)
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing byte[]
- and can be called as follows: <code>bytes.ToTransform()</code> . If the
+ and can be called as follows: <code>bytes.ToTransform()</code>. If the
  object's class already has a ToTransform method with the same
  parameters, that method takes precedence over this extension
  method.</p>
@@ -46,7 +46,7 @@ Not documented yet. <p>In the .NET implementation, this method is
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing byte[]
  and can be called as follows: <code>bytes.ToTransform(offset,
- length)</code> . If the object's class already has a ToTransform method
+ length)</code>. If the object's class already has a ToTransform method
  with the same parameters, that method takes precedence over this
  extension method.</p>
 
@@ -70,7 +70,7 @@ Not documented yet. <p>In the .NET implementation, this method is
     public static ITransform ToTransform(InputStream input)
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing InputStream
- and can be called as follows: <code>input.ToTransform()</code> . If the
+ and can be called as follows: <code>input.ToTransform()</code>. If the
  object's class already has a ToTransform method with the same
  parameters, that method takes precedence over this extension
  method.</p>
@@ -91,7 +91,7 @@ Not documented yet. <p>In the .NET implementation, this method is
     public static IWriter ToWriter(OutputStream output) throws IOException
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing InputStream
- and can be called as follows: <code>output.ToWriter()</code> . If the
+ and can be called as follows: <code>output.ToWriter()</code>. If the
  object's class already has a ToWriter method with the same
  parameters, that method takes precedence over this extension
  method.</p>
@@ -114,7 +114,7 @@ Not documented yet. <p>In the .NET implementation, this method is
     public static IWriter ToWriter(IByteWriter output) throws IOException
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing
- IByteWriter and can be called as follows: <code>output.ToWriter()</code> .
+ IByteWriter and can be called as follows: <code>output.ToWriter()</code>.
  If the object's class already has a ToWriter method with the same
  parameters, that method takes precedence over this extension
  method.</p>

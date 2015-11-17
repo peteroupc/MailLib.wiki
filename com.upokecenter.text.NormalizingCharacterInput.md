@@ -306,7 +306,7 @@ Determines whether the given list of characters is in the given Unicode
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter "chars" is null.
+* <code>NullPointerException</code> - The parameter "charList" is null.
 
 ### ReadChar
     public int ReadChar()

@@ -3,9 +3,9 @@
     public final class Encodings extends Object
 
 Contains methods for converting text from one character encoding to another.
- This class also contains convenience methods for converting strings
- and other character inputs to bytes. <p>A character encoding is a
- mapping from characters to a sequence of bytes.</p>
+ This class also contains convenience methods for converting strings and
+ other character inputs to bytes. <p>A character encoding is a mapping
+ from characters to a sequence of bytes.</p>
 ## Fields
 
 * `static ICharacterEncoding UTF8`<br>
@@ -13,15 +13,12 @@ Contains methods for converting text from one character encoding to another.
 
 ## Methods
 
-* `static ICharacterInput CreateStringInput(String str)`<br>
- Not documented yet.
-* `static ICharacterInput CreateStringInput(String str,
-                 int index,
-                 int length)`<br>
- Not documented yet.
-* `static String DecodeToString(ICharacterEncoding encoding,
+* `static String DecodeToString(ICharacterEncoding enc,
               byte[] bytes)`<br>
- Not documented yet.
+* `static String DecodeToString(ICharacterEncoding enc,
+              byte[] bytes,
+              int offset,
+              int length)`<br>
 * `static String DecodeToString(ICharacterEncoding encoding,
               ITransform transform)`<br>
  Reads bytes from a data source and converts the bytes from a given encoding
@@ -35,21 +32,7 @@ Contains methods for converting text from one character encoding to another.
  Reads Unicode characters from a character input and writes them to a byte
  array encoded using the given character encoder.
 * `static byte[] EncodeToBytes(String str,
-             ICharacterEncoder encoder)`<br>
- Not documented yet.
-* `static byte[] EncodeToBytes(String str,
-             ICharacterEncoding encoding)`<br>
- Not documented yet.
-* `static byte[] EncodeToBytes(String str,
-             int index,
-             int length,
-             ICharacterEncoder encoder)`<br>
- Not documented yet.
-* `static byte[] EncodeToBytes(String str,
-             int index,
-             int length,
-             ICharacterEncoding encoding)`<br>
- Not documented yet.
+             ICharacterEncoding enc)`<br>
 * `static ICharacterInput GetDecoderInput(ICharacterEncoding encoding,
                ITransform stream)`<br>
  Converts a character encoding into a character input stream, given a
@@ -74,6 +57,9 @@ Contains methods for converting text from one character encoding to another.
              String str)`<br>
  Converts a text string to a byte array encoded in a given character
  encoding.
+* `static ICharacterInput StringToInput(String str,
+             int offset,
+             int length)`<br>
 
 ## Field Details
 
@@ -90,40 +76,39 @@ Resolves a character encoding's name to a standard form.
 
 * <code>name</code> - A string that names a given character encoding. Any leading and
  trailing whitespace is removed and the name converted to lowercase
- before resolving the encoding&#x27;s name. The Encoding Standard
- supports only the following encodings (and defines aliases for most
- of them):. <ul> <li><code>utf-8</code> - UTF-8 (8-bit universal character
- set, the encoding recommended by the Encoding Standard for new data
+ before resolving the encoding's name. The Encoding Standard supports
+ only the following encodings (and defines aliases for most of
+ them):<ul> <li><code>utf-8</code> - UTF-8 (8-bit universal character set,
+ the encoding recommended by the Encoding Standard for new data
  formats)</li> <li><code>utf-16le</code> - UTF-16 little-endian (16-bit
  UCS)</li> <li><code>utf-16be</code> - UTF-16 big-endian (16-bit UCS)</li>
  <li>Two special purpose encodings: <code>x-user-defined</code> and
- <code>replacement</code></li> <li>28 legacy single-byte encodings: <ul>
- <li><code>windows-1252</code> - Western Europe</li> <li><code>iso-8859-2</code> ,
+ <code>replacement</code></li> <li>28 legacy single-byte encodings:<ul>
+ <li><code>windows-1252</code> - Western Europe</li> <li><code>iso-8859-2</code>,
  <code>windows-1250</code> - Central Europe</li> <li><code>iso-8859-10</code> -
- Northern Europe</li> <li><code>iso-8859-4</code> , <code>windows-1257</code> -
+ Northern Europe</li> <li><code>iso-8859-4</code>, <code>windows-1257</code> -
  Baltic</li> <li><code>iso-8859-13</code> - Estonian</li>
  <li><code>iso-8859-14</code> - Celtic</li> <li><code>iso-8859-16</code> -
- Romanian</li> <li><code>iso-8859-5</code> , <code>ibm866</code> , <code>koi8-r</code> ,
- <code>windows-1251</code> , <code>x-mac-cyrillic</code> - Cyrillic</li>
- <li><code>koi8-u</code> - Ukrainian</li> <li><code>iso-8859-7</code> ,
- <code>windows-1253</code> - Greek</li> <li><code>iso-8859-6</code> ,
- <code>windows-1256</code> - Arabic</li> <li><code>iso-8859-8</code> ,
- <code>iso-8859-8-i</code> , <code>windows-1255</code> - Hebrew</li>
+ Romanian</li> <li><code>iso-8859-5</code>, <code>ibm866</code>, <code>koi8-r</code>,
+ <code>windows-1251</code>, <code>x-mac-cyrillic</code> - Cyrillic</li>
+ <li><code>koi8-u</code> - Ukrainian</li> <li><code>iso-8859-7</code>,
+ <code>windows-1253</code> - Greek</li> <li><code>iso-8859-6</code>,
+ <code>windows-1256</code> - Arabic</li> <li><code>iso-8859-8</code>,
+ <code>iso-8859-8-i</code>, <code>windows-1255</code> - Hebrew</li>
  <li><code>iso-8859-3</code> - Latin 3</li> <li><code>iso-8859-15</code> - Latin
  9</li> <li><code>windows-1254</code> - Turkish</li> <li><code>windows-874</code>
  - Thai</li> <li><code>windows-1258</code> - Vietnamese</li>
- <li><code>macintosh</code> - Mac Roman</li></ul></li> <li>Three legacy
- Japanese encodings: <code>shift_jis</code> , <code>euc-jp</code> ,
+ <li><code>macintosh</code> - Mac Roman</li></ul> </li> <li>Three legacy
+ Japanese encodings: <code>shift_jis</code>, <code>euc-jp</code>,
  <code>iso-2022-jp</code></li> <li>Two legacy simplified Chinese encodings:
  <code>gbk</code> and <code>gb18030</code></li> <li><code>big5</code> - legacy
  traditional Chinese encoding</li> <li><code>euc-kr</code> - legacy Korean
- encoding</li></ul>
+ encoding</li> </ul>
 
 **Returns:**
 
 * A standardized name for the encoding. Returns the empty string if
- <code>name</code> is null or empty, or if the encoding name is
- unsupported.
+ "name" is null or empty, or if the encoding name is unsupported.
 
 ### ResolveAliasForEmail
     public static String ResolveAliasForEmail(String name)
@@ -137,9 +122,9 @@ Resolves a character encoding's name to a canonical form, using rules more
  to email standards like MIME. In addition to the encodings mentioned
  in ResolveAlias, the following additional encodings are supported:.
  <ul> <li><code>us-ascii</code> - ASCII 7-bit encoding, rather than an alias
- to <code>windows-1252</code> , as specified in the Encoding Standard</li>
+ to <code>windows-1252</code>, as specified in the Encoding Standard</li>
  <li><code>iso-8859-1</code> - Latin-1 8-bit encoding, rather than an alias
- to <code>windows-1252</code> , as specified in the Encoding Standard</li>
+ to <code>windows-1252</code>, as specified in the Encoding Standard</li>
  <li><code>utf-7</code> - UTF-7 (7-bit universal character set)</li></ul>
 
 **Returns:**
@@ -174,30 +159,6 @@ Reads bytes from a data source and converts the bytes from a given encoding
 
 * <code>NullPointerException</code> - The parameter <code>encoding</code> or <code>transform</code> is null.
 
-### DecodeToString
-    public static String DecodeToString(ICharacterEncoding encoding, byte[] bytes)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing
- ICharacterEncoding and can be called as follows:
- <code>encoding.DecodeToString(bytes)</code> . If the object's class already
- has a DecodeToString method with the same parameters, that method
- takes precedence over this extension method.</p>
-
-**Parameters:**
-
-* <code>encoding</code> - Not documented yet.
-
-* <code>bytes</code> - Not documented yet.
-
-**Returns:**
-
-* A string object.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>encoding</code> or
- <code>bytes</code> is null.
-
 ### StringToBytes
     public static byte[] StringToBytes(ICharacterEncoding encoding, String str)
 Converts a text string to a byte array encoded in a given character
@@ -207,7 +168,7 @@ Converts a text string to a byte array encoded in a given character
  replaced with the byte 0x3f (the question mark character). <p>In the
  .NET implementation, this method is implemented as an extension
  method to any object implementing ICharacterEncoding and can be
- called as follows: <code>encoding.StringToBytes(str)</code> . If the
+ called as follows: <code>encoding.StringToBytes(str)</code>. If the
  object's class already has a StringToBytes method with the same
  parameters, that method takes precedence over this extension
  method.</p>
@@ -234,7 +195,7 @@ Reads Unicode characters from a character input and writes them to a byte
  the byte 0x3f (the question mark character). <p>In the .NET
  implementation, this method is implemented as an extension method to
  any object implementing ICharacterInput and can be called as follows:
- <code>input.EncodeToBytes(encoding)</code> . If the object's class already
+ <code>input.EncodeToBytes(encoding)</code>. If the object's class already
  has a EncodeToBytes method with the same parameters, that method
  takes precedence over this extension method.</p>
 
@@ -260,7 +221,7 @@ Reads Unicode characters from a character input and writes them to a byte
  byte 0x3f (the question mark character). <p>In the .NET
  implementation, this method is implemented as an extension method to
  any object implementing ICharacterInput and can be called as follows:
- <code>input.EncodeToBytes(encoder)</code> . If the object's class already
+ <code>input.EncodeToBytes(encoder)</code>. If the object's class already
  has a EncodeToBytes method with the same parameters, that method
  takes precedence over this extension method.</p>
 
@@ -288,7 +249,7 @@ Converts a text string to a byte array using the given character encoder.
  with the byte 0x3f (the question mark character). <p>In the .NET
  implementation, this method is implemented as an extension method to
  any object implementing ICharacterEncoder and can be called as
- follows: <code>encoder.StringToBytes(str)</code> . If the object's class
+ follows: <code>encoder.StringToBytes(str)</code>. If the object's class
  already has a StringToBytes method with the same parameters, that
  method takes precedence over this extension method.</p>
 
@@ -302,134 +263,20 @@ Converts a text string to a byte array using the given character encoder.
 
 * A byte array.
 
-### CreateStringInput
-    public static ICharacterInput CreateStringInput(String str)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing string
- and can be called as follows: <code>str.CreateStringInput()</code> . If the
- object's class already has a CreateStringInput method with the same
- parameters, that method takes precedence over this extension
- method.</p>
-
-**Parameters:**
-
-* <code>str</code> - Not documented yet.
-
-**Returns:**
-
-* An ICharacterInput object.
-
-### CreateStringInput
-    public static ICharacterInput CreateStringInput(String str, int index, int length)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing string
- and can be called as follows: <code>str.CreateStringInput(index,
- length)</code> . If the object's class already has a CreateStringInput
- method with the same parameters, that method takes precedence over
- this extension method.</p>
-
-**Parameters:**
-
-* <code>str</code> - Not documented yet.
-
-* <code>index</code> - Not documented yet.
-
-* <code>length</code> - Not documented yet. (3).
-
-**Returns:**
-
-* An ICharacterInput object.
-
+### DecodeToString
+    public static String DecodeToString(ICharacterEncoding enc, byte[] bytes)
+### DecodeToString
+    public static String DecodeToString(ICharacterEncoding enc, byte[] bytes, int offset, int length)
 ### EncodeToBytes
-    public static byte[] EncodeToBytes(String str, ICharacterEncoding encoding)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing string
- and can be called as follows: <code>str.EncodeToBytes(encoding)</code> . If
- the object's class already has a EncodeToBytes method with the same
- parameters, that method takes precedence over this extension
- method.</p>
-
-**Parameters:**
-
-* <code>str</code> - Not documented yet.
-
-* <code>encoding</code> - Not documented yet.
-
-**Returns:**
-
-* A byte array.
-
-### EncodeToBytes
-    public static byte[] EncodeToBytes(String str, ICharacterEncoder encoder)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing string
- and can be called as follows: <code>str.EncodeToBytes(encoder)</code> . If
- the object's class already has a EncodeToBytes method with the same
- parameters, that method takes precedence over this extension
- method.</p>
-
-**Parameters:**
-
-* <code>str</code> - Not documented yet.
-
-* <code>encoder</code> - Not documented yet.
-
-**Returns:**
-
-* A byte array.
-
-### EncodeToBytes
-    public static byte[] EncodeToBytes(String str, int index, int length, ICharacterEncoding encoding)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing string
- and can be called as follows: <code>str.EncodeToBytes(index, length,
- encoding)</code> . If the object's class already has a EncodeToBytes
- method with the same parameters, that method takes precedence over
- this extension method.</p>
-
-**Parameters:**
-
-* <code>str</code> - Not documented yet.
-
-* <code>index</code> - Not documented yet.
-
-* <code>length</code> - Not documented yet. (3).
-
-* <code>encoding</code> - Not documented yet. (4).
-
-**Returns:**
-
-* A byte array.
-
-### EncodeToBytes
-    public static byte[] EncodeToBytes(String str, int index, int length, ICharacterEncoder encoder)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing string
- and can be called as follows: <code>str.EncodeToBytes(index, length,
- encoder)</code> . If the object's class already has a EncodeToBytes
- method with the same parameters, that method takes precedence over
- this extension method.</p>
-
-**Parameters:**
-
-* <code>str</code> - Not documented yet.
-
-* <code>index</code> - Not documented yet.
-
-* <code>length</code> - Not documented yet. (3).
-
-* <code>encoder</code> - Not documented yet. (4).
-
-**Returns:**
-
-* A byte array.
-
+    public static byte[] EncodeToBytes(String str, ICharacterEncoding enc)
+### StringToInput
+    public static ICharacterInput StringToInput(String str, int offset, int length)
 ### InputToString
     public static String InputToString(ICharacterInput reader)
 Reads Unicode characters from a character input and converts them to a text
  string. <p>In the .NET implementation, this method is implemented as
  an extension method to any object implementing ICharacterInput and
- can be called as follows: <code>reader.InputToString()</code> . If the
+ can be called as follows: <code>reader.InputToString()</code>. If the
  object's class already has a InputToString method with the same
  parameters, that method takes precedence over this extension
  method.</p>
@@ -498,8 +345,5 @@ Returns a character encoding from the given name.
 **Returns:**
 
 * An object that enables encoding and decoding text in the given
- character encoding.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>name</code> is null.
+ character encoding. Returns null if the name is null or empty, or if
+ it names an unrecognized or unsupported encoding.

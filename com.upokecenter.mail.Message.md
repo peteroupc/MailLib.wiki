@@ -31,15 +31,15 @@
  absent or ((declared instanceof 7bit) ? (7bit)declared : null), 8-bit
  bytes are still allowed:</li> <li>(a) The preamble and epilogue of
  multipart messages, which will be ignored.</li> <li>(b) If the
- charset is declared to be <code>utf-8</code> .</li> <li>(c) If the content
- type is "text/html" and the charset is declared to be <code>ascii</code> ,
- <code>us-ascii</code> , "windows-1252", "windows-1251", or "iso-8859-*"
- (all single byte encodings).</li> <li>(d) In non-MIME message bodies
- and in text/plain message bodies. Any 8-bit bytes are replaced with
- the ASCII substitute character (0x1a).</li> <li>If the first line of
- the message starts with the word "From" followed by a space, it is
+ charset is declared to be <code>utf-8</code>.</li> <li>(c) If the content
+ type is "text/html" and the charset is declared to be <code>ascii</code>,
+ <code>us-ascii</code>, "windows-1252", "windows-1251", or "iso-8859-*" (all
+ single byte encodings).</li> <li>(d) In non-MIME message bodies and
+ in text/plain message bodies. Any 8-bit bytes are replaced with the
+ ASCII substitute character (0x1a).</li> <li>If the first line of the
+ message starts with the word "From" followed by a space, it is
  skipped.</li> <li>The name <code>ascii</code> is treated as a synonym for
- <code>us-ascii</code> , despite being a reserved name under RFC 2046. The
+ <code>us-ascii</code>, despite being a reserved name under RFC 2046. The
  name <code>cp1252</code> is treated as a synonym for <code>windows-1252</code> ,
  even though it's not an IANA registered alias.</li> <li>The following
  deviations involve encoded words under RFC 2047:</li> <li>(a) If a
