@@ -26,7 +26,9 @@ Represents an email address and a name for that address.
 * [com.upokecenter.mail.MessageDataException](wiki/com.upokecenter.mail.MessageDataException) -
 Exception thrown when a message has invalid syntax.
 
-* [com.upokecenter.text.ICharacterDecoder](wiki/com.upokecenter.text.ICharacterDecoder) - &nbsp;
+* [com.upokecenter.text.ICharacterDecoder](wiki/com.upokecenter.text.ICharacterDecoder) -
+Defines a method that can be implemented by classes that convert a stream of
+ bytes to Unicode code points.
 
 * [com.upokecenter.text.ICharacterEncoder](wiki/com.upokecenter.text.ICharacterEncoder) -
 Defines a method that can be implemented by classes that convert Unicode

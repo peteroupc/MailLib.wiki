@@ -22,48 +22,113 @@ Not documented yet.
 
 ### ToTransform
     public static ITransform ToTransform(byte[] bytes)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing byte[]
+ and can be called as follows: <code>bytes.ToTransform()</code> . If the
+ object's class already has a ToTransform method with the same
+ parameters, that method takes precedence over this extension
+ method.</p>
+
+**Parameters:**
+
+* <code>bytes</code> - Not documented yet.
 
 **Returns:**
 
-* Not documented yet.
+* An ITransform object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### ToTransform
     public static ITransform ToTransform(byte[] bytes, int offset, int length)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing byte[]
+ and can be called as follows: <code>bytes.ToTransform(offset,
+ length)</code> . If the object's class already has a ToTransform method
+ with the same parameters, that method takes precedence over this
+ extension method.</p>
+
+**Parameters:**
+
+* <code>bytes</code> - Not documented yet.
+
+* <code>offset</code> - Not documented yet.
+
+* <code>length</code> - Not documented yet. (3).
 
 **Returns:**
 
-* Not documented yet.
+* An ITransform object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### ToTransform
     public static ITransform ToTransform(InputStream input)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing InputStream
+ and can be called as follows: <code>input.ToTransform()</code> . If the
+ object's class already has a ToTransform method with the same
+ parameters, that method takes precedence over this extension
+ method.</p>
+
+**Parameters:**
+
+* <code>input</code> - Not documented yet.
 
 **Returns:**
 
-* Not documented yet.
+* An ITransform object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>input</code> is null.
 
 ### ToWriter
     public static IWriter ToWriter(OutputStream output) throws IOException
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing InputStream
+ and can be called as follows: <code>output.ToWriter()</code> . If the
+ object's class already has a ToWriter method with the same
+ parameters, that method takes precedence over this extension
+ method.</p>
+
+**Parameters:**
+
+* <code>output</code> - Not documented yet.
 
 **Returns:**
 
-* Not documented yet.
+* An IWriter object.
 
 **Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>output</code> is null.
 
 * <code>IOException</code>
 
 ### ToWriter
     public static IWriter ToWriter(IByteWriter output) throws IOException
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing
+ IByteWriter and can be called as follows: <code>output.ToWriter()</code> .
+ If the object's class already has a ToWriter method with the same
+ parameters, that method takes precedence over this extension
+ method.</p>
+
+**Parameters:**
+
+* <code>output</code> - Not documented yet.
 
 **Returns:**
 
-* Not documented yet.
+* An IWriter object.
 
 **Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>output</code> is null.
 
 * <code>IOException</code>
