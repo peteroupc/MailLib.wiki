@@ -64,9 +64,6 @@ A generic interface for reading data one byte at a time.
 * [com.upokecenter.util.IByteWriter](wiki/com.upokecenter.util.IByteWriter) -
 A generic interface for writing bytes of data.
 
-* [com.upokecenter.util.ITransform](wiki/com.upokecenter.util.ITransform) -
-A generic interface for reading data one byte at a time.
-
 * [com.upokecenter.util.IWriter](wiki/com.upokecenter.util.IWriter) -
 A generic interface for writing bytes of data.
 
@@ -74,7 +71,8 @@ A generic interface for writing bytes of data.
 A growable array of bytes.
 
 * [com.upokecenter.util.DataIO](wiki/com.upokecenter.util.DataIO) -
-Not documented yet.
+Contains static methods for converting byte arrays and data streams to byte
+ readers and byte writers.
 
 * [com.upokecenter.util.DataUtilities](wiki/com.upokecenter.util.DataUtilities) -
 Contains methods useful for reading and writing strings.

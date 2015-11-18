@@ -2,7 +2,8 @@
 
     public final class DataIO extends Object
 
-Not documented yet.
+Contains static methods for converting byte arrays and data streams to byte
+ readers and byte writers.
 ## Methods
 
 * `static IByteReader ToTransform(byte[] bytes)`<br>
@@ -10,7 +11,7 @@ Not documented yet.
 * `static IByteReader ToTransform(byte[] bytes,
            int offset,
            int length)`<br>
- Not documented yet.
+ Wraps a portion of a byte array into a byte reader.
 * `static IByteReader ToTransform(InputStream input)`<br>
  Not documented yet.
 * `static IWriter ToWriter(IByteWriter output)`<br>
@@ -43,20 +44,21 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 ### ToTransform
     public static IByteReader ToTransform(byte[] bytes, int offset, int length)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing byte[]
- and can be called as follows: <code>bytes.ToTransform(offset,
- length)</code>. If the object's class already has a ToTransform method
- with the same parameters, that method takes precedence over this
- extension method.</p>
+Wraps a portion of a byte array into a byte reader. <p>In the .NET
+ implementation, this method is implemented as an extension method to
+ any object implementing byte[] and can be called as follows:
+ <code>bytes.ToTransform(offset, length)</code>. If the object's class
+ already has a ToTransform method with the same parameters, that
+ method takes precedence over this extension method.</p>
 
 **Parameters:**
 
-* <code>bytes</code> - Not documented yet.
+* <code>bytes</code> - A byte array.
 
-* <code>offset</code> - Not documented yet.
+* <code>offset</code> - Zero-based index to the start of the portion of the byte array
+ to read.
 
-* <code>length</code> - Not documented yet. (3).
+* <code>length</code> - Length of the portion of the byte array to read.
 
 **Returns:**
 
@@ -65,6 +67,10 @@ Not documented yet. <p>In the .NET implementation, this method is
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
+
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+ than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
+ length minus <code>offset</code> is less than <code>length</code>.
 
 ### ToTransform
     public static IByteReader ToTransform(InputStream input)

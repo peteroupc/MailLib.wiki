@@ -4,8 +4,60 @@
 
 Contains methods for converting text from one character encoding to another.
  This class also contains convenience methods for converting strings
- and other character inputs to bytes. <p>A character encoding is a
- mapping from characters to a sequence of bytes.</p>
+ and other character inputs to bytes. <p>The Encoding Standard, which
+ is a Candidate Recommendation as of early November 2015, defines
+ algorithms for the most common character encodings used on Web pages
+ and recommends the UTF-8 encoding for new specifications and Web
+ pages. Calling the <code>GetEncoding(name)</code> method returns one of the
+ character encodings with the given name under the Encoding
+ Standard.</p> <p>Now let's define some terms:</p> <ul> <li>A <b>code
+ point</b> is a number that identifies a single text character, such
+ as a letter, digit, or symbol.</li> <li>An <b>encoder</b> is a class
+ that converts a sequence of bytes to a sequence of code points in the
+ universal character set (otherwise ((known instanceof Unicode) ?
+ (Unicode)known : null)). An encoder implements the
+ <b>ICharacterEncoder</b> interface.</li> <li>A <b>decoder</b> is a
+ class that converts a sequence of Unicode code points to a sequence
+ of bytes. An encoder implements the <b>ICharacterEncoder</b>
+ interface.</li> <li>An <b>encoding</b> is a mapping from bytes to
+ universal code points and from universal code points to bytes. An
+ encoding allows access to both an encoder and a decoder and
+ implements the <code>ICharacterEncoder</code> interface.</li></ul> <li>A
+ <b>character set</b> is a set of code points which are each assigned
+ to a single text character. (This may also be called a <i>coded
+ character set</i>.)</li> <p>There are several kinds of encodings:</p>
+ <ul> <li><b>Single-byte encodings</b> define a character set that
+ assigns one code point to one byte. For example, the ISO 8859
+ encodings and Windows-1252 are single-byte encodings. ASCII is also a
+ single-byte encoding, although its character set only uses the lower
+ 7 bits of an eight-bit byte. In the Encoding Standard, all
+ single-byte encodings use the ASCII characters as the first 128 code
+ points of their character sets. (Here, ASCII is the same as the
+ International Reference Version of the ISO 646 standard.)</li>
+ <li><b>Multi-byte encodings</b> define a character set that assigns
+ some or all code points to several bytes. For example, most legacy
+ East Asian encodings, such as <code>shift_jis</code>, <code>gbk</code> , and
+ <code>big5</code> are multi-byte encodings, as well as <code>utf-8</code> and
+ <code>utf-16</code>, which both encode the Unicode character set.</li>
+ <li><b>Escape-based encodings</b> use escape sequences to encode one
+ or more character sets in the same sequence of bytes. The best
+ example of an escape-based encoding supported in the Encoding
+ Standard is <code>iso-2022-jp</code>, which defines a Katakana, a Kanji,
+ and an ASCII character set.</li> <li>The Encoding Standard also
+ defines a <b>replacement encoding</b>, which causes a decoding error
+ and is used to alias a few problematic or unsupported encoding names,
+ such as <code>hz-gb-2312</code>.</li></ul> <p><b>Getting an
+ Encoding</b></p> <p>The Encoding Standard includes UTF-8, UTF-16 and
+ many legacy encodings, and gives each one of them a name. The
+ <code>GetEncoding(name)</code> method takes a name string and returns an
+ ICharacterEncoding object that implements that encoding, or
+ <code>null</code> if the name is unrecognized.</p> <p>However, the Encoding
+ Standard is designed to include only encodings commonly used on Web
+ pages, not in other protocols such as email. For email, the Encoding
+ class includes an alternate function <code>GetEncoding(name,
+ forEmail)</code>. Setting <code>forEmail</code> to <code>true</code> will use
+ modified rules from the Encoding Standard to better suit encoding and
+ decoding text from email messages.</p>
 ## Fields
 
 * `static ICharacterEncoding UTF8`<br>
@@ -35,11 +87,13 @@ Contains methods for converting text from one character encoding to another.
  array encoded using the given character encoder.
 * `static byte[] EncodeToBytes(String str,
              ICharacterEncoding enc)`<br>
- Not documented yet.
+ Reads Unicode characters from a text string and writes them to a byte array
+ encoded in a given character encoding.
 * `static void EncodeToBytes(String str,
              ICharacterEncoding enc,
              IWriter writer)`<br>
- Not documented yet.
+ Converts a text string to bytes and writes the bytes to an output byte
+ writer.
 * `static void EncodeToWriter(ICharacterInput input,
               ICharacterEncoder encoder,
               IWriter writer)`<br>
@@ -77,7 +131,7 @@ Contains methods for converting text from one character encoding to another.
 * `static ICharacterInput StringToInput(String str,
              int offset,
              int length)`<br>
- Not documented yet.
+ Converts a portion of a text string to a character input.
 
 ## Field Details
 
@@ -92,36 +146,41 @@ Resolves a character encoding's name to a standard form.
 
 **Parameters:**
 
-* <code>name</code> - A string that names a given character encoding. Any leading and
- trailing whitespace is removed and the name converted to lowercase
- before resolving the encoding&#x27;s name. The Encoding Standard
- supports only the following encodings (and defines aliases for most
- of them):. <ul> <li><code>utf-8</code> - UTF-8 (8-bit universal character
- set, the encoding recommended by the Encoding Standard for new data
- formats)</li> <li><code>utf-16le</code> - UTF-16 little-endian (16-bit
- UCS)</li> <li><code>utf-16be</code> - UTF-16 big-endian (16-bit UCS)</li>
- <li>Two special purpose encodings: <code>x-user-defined</code> and
- <code>replacement</code></li> <li>28 legacy single-byte encodings: <ul>
- <li><code>windows-1252</code> - Western Europe</li> <li><code>iso-8859-2</code>,
- <code>windows-1250</code> - Central Europe</li> <li><code>iso-8859-10</code> -
- Northern Europe</li> <li><code>iso-8859-4</code>, <code>windows-1257</code> -
- Baltic</li> <li><code>iso-8859-13</code> - Estonian</li>
- <li><code>iso-8859-14</code> - Celtic</li> <li><code>iso-8859-16</code> -
- Romanian</li> <li><code>iso-8859-5</code>, <code>ibm866</code>, <code>koi8-r</code>,
- <code>windows-1251</code>, <code>x-mac-cyrillic</code> - Cyrillic</li>
- <li><code>koi8-u</code> - Ukrainian</li> <li><code>iso-8859-7</code>,
- <code>windows-1253</code> - Greek</li> <li><code>iso-8859-6</code>,
- <code>windows-1256</code> - Arabic</li> <li><code>iso-8859-8</code>,
- <code>iso-8859-8-i</code>, <code>windows-1255</code> - Hebrew</li>
- <li><code>iso-8859-3</code> - Latin 3</li> <li><code>iso-8859-15</code> - Latin
- 9</li> <li><code>windows-1254</code> - Turkish</li> <li><code>windows-874</code>
- - Thai</li> <li><code>windows-1258</code> - Vietnamese</li>
- <li><code>macintosh</code> - Mac Roman</li></ul></li> <li>Three legacy
- Japanese encodings: <code>shift_jis</code>, <code>euc-jp</code>,
- <code>iso-2022-jp</code></li> <li>Two legacy simplified Chinese encodings:
- <code>gbk</code> and <code>gb18030</code></li> <li><code>big5</code> - legacy
- traditional Chinese encoding</li> <li><code>euc-kr</code> - legacy Korean
- encoding</li></ul>
+* <code>name</code> - A string that names a given character encoding. Can be null. Any
+ leading and trailing whitespace is removed and the name converted to
+ lowercase before resolving the encoding&#x27;s name. The Encoding
+ Standard supports only the following encodings (and defines aliases
+ for most of them):. <ul> <li><code>utf-8</code> - UTF-8 (8-bit universal
+ character set, the encoding recommended by the Encoding Standard for
+ new data formats)</li> <li><code>utf-16le</code> - UTF-16 little-endian
+ (16-bit UCS)</li> <li><code>utf-16be</code> - UTF-16 big-endian (16-bit
+ UCS)</li> <li>Two special purpose encodings: <code>x-user-defined</code>
+ and <code>replacement</code></li> <li>28 legacy single-byte encodings: <ul>
+ <li><code>windows-1252</code> - Western Europe (Note: The Encoding Standard
+ aliases the names <code>us-ascii</code> and <code>iso-8859-1</code> to
+ <code>windows-1252</code>, which specifies a different character set from
+ either; it differs from <code>iso-8859-1</code> by assigning different
+ characters to some bytes from 0x80 to 0x9F. The Encoding Standard
+ does this for compatibility with existing Web pages.)</li>
+ <li><code>iso-8859-2</code>, <code>windows-1250</code> : Central Europe</li>
+ <li><code>iso-8859-10</code> : Northern Europe</li> <li><code>iso-8859-4</code>,
+ <code>windows-1257</code> : Baltic</li> <li><code>iso-8859-13</code> :
+ Estonian</li> <li><code>iso-8859-14</code> : Celtic</li>
+ <li><code>iso-8859-16</code> : Romanian</li> <li><code>iso-8859-5</code>,
+ <code>ibm866</code>, <code>koi8-r</code>, <code>windows-1251</code>,
+ <code>x-mac-cyrillic</code> : Cyrillic</li> <li><code>koi8-u</code> :
+ Ukrainian</li> <li><code>iso-8859-7</code>, <code>windows-1253</code> :
+ Greek</li> <li><code>iso-8859-6</code>, <code>windows-1256</code> : Arabic</li>
+ <li><code>iso-8859-8</code>, <code>iso-8859-8-i</code>, <code>windows-1255</code> :
+ Hebrew</li> <li><code>iso-8859-3</code> : Latin 3</li>
+ <li><code>iso-8859-15</code> : Latin 9</li> <li><code>windows-1254</code> :
+ Turkish</li> <li><code>windows-874</code> : Thai</li>
+ <li><code>windows-1258</code> : Vietnamese</li> <li><code>macintosh</code> : Mac
+ Roman</li></ul></li> <li>Three legacy Japanese encodings:
+ <code>shift_jis</code>, <code>euc-jp</code>, <code>iso-2022-jp</code></li> <li>Two
+ legacy simplified Chinese encodings: <code>gbk</code> and
+ <code>gb18030</code></li> <li><code>big5</code> : legacy traditional Chinese
+ encoding</li> <li><code>euc-kr</code> : legacy Korean encoding</li></ul>
 
 **Returns:**
 
@@ -136,15 +195,16 @@ Resolves a character encoding's name to a canonical form, using rules more
 
 **Parameters:**
 
-* <code>name</code> - A string naming a character encoding. Uses a modified version of
- the rules in the Encoding Standard to better conform, in some cases,
- to email standards like MIME. In addition to the encodings mentioned
- in ResolveAlias, the following additional encodings are supported:.
- <ul> <li><code>us-ascii</code> - ASCII 7-bit encoding, rather than an alias
- to <code>windows-1252</code>, as specified in the Encoding Standard</li>
- <li><code>iso-8859-1</code> - Latin-1 8-bit encoding, rather than an alias
- to <code>windows-1252</code>, as specified in the Encoding Standard</li>
- <li><code>utf-7</code> - UTF-7 (7-bit universal character set)</li></ul>
+* <code>name</code> - A string naming a character encoding. Can be null. Uses a
+ modified version of the rules in the Encoding Standard to better
+ conform, in some cases, to email standards like MIME. In addition to
+ the encodings mentioned in ResolveAlias, the following additional
+ encodings are supported:. <ul> <li><code>us-ascii</code> - ASCII 7-bit
+ encoding, rather than an alias to <code>windows-1252</code>, as specified
+ in the Encoding Standard</li> <li><code>iso-8859-1</code> - Latin-1 8-bit
+ encoding, rather than an alias to <code>windows-1252</code>, as specified
+ in the Encoding Standard</li> <li><code>utf-7</code> - UTF-7 (7-bit
+ universal character set)</li></ul>
 
 **Returns:**
 
@@ -194,13 +254,14 @@ Converts a text string to a byte array encoded in a given character
 
 **Parameters:**
 
-* <code>encoding</code> - Not documented yet.
+* <code>encoding</code> - An object that implements a character encoding.
 
 * <code>str</code> - Not documented yet.
 
 **Returns:**
 
-* A byte array.
+* A byte array containing the string encoded in the given text
+ encoding.
 
 **Throws:**
 
@@ -385,11 +446,16 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 ### EncodeToBytes
     public static byte[] EncodeToBytes(String str, ICharacterEncoding enc)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing string
- and can be called as follows: <code>str.EncodeToBytes(enc)</code>. If the
- object's class already has a EncodeToBytes method with the same
- parameters, that method takes precedence over this extension
+Reads Unicode characters from a text string and writes them to a byte array
+ encoded in a given character encoding. When reading the string, any
+ unpaired surrogate characters are replaced with the replacement
+ character (U + FFFD), and when writing to the byte array, any
+ characters that can't be encoded are replaced with the byte 0x3f (the
+ question mark character). <p>In the .NET implementation, this method
+ is implemented as an extension method to any object implementing
+ string and can be called as follows: <code>str.EncodeToBytes(enc)</code>.
+ If the object's class already has a EncodeToBytes method with the
+ same parameters, that method takes precedence over this extension
  method.</p>
 
 **Parameters:**
@@ -409,12 +475,16 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 ### EncodeToBytes
     public static void EncodeToBytes(String str, ICharacterEncoding enc, IWriter writer)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing string
- and can be called as follows: <code>str.EncodeToBytes(enc, writer)</code>.
- If the object's class already has a EncodeToBytes method with the
- same parameters, that method takes precedence over this extension
- method.</p>
+Converts a text string to bytes and writes the bytes to an output byte
+ writer. When reading the string, any unpaired surrogate characters
+ are replaced with the replacement character (U + FFFD), and when
+ writing to the byte stream, any characters that can't be encoded are
+ replaced with the byte 0x3f (the question mark character). <p>In the
+ .NET implementation, this method is implemented as an extension
+ method to any object implementing string and can be called as
+ follows: <code>str.EncodeToBytes(enc, writer)</code>. If the object's class
+ already has a EncodeToBytes method with the same parameters, that
+ method takes precedence over this extension method.</p>
 
 **Parameters:**
 
@@ -426,16 +496,19 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is
+ null.
 
 ### StringToInput
     public static ICharacterInput StringToInput(String str, int offset, int length)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing string
- and can be called as follows: <code>str.StringToInput(offset,
- length)</code>. If the object's class already has a StringToInput method
- with the same parameters, that method takes precedence over this
- extension method.</p>
+Converts a portion of a text string to a character input. The resulting
+ input can then be used to encode the text to bytes, or to read the
+ string code point by code point, among other things. <p>In the .NET
+ implementation, this method is implemented as an extension method to
+ any object implementing string and can be called as follows:
+ <code>str.StringToInput(offset, length)</code>. If the object's class
+ already has a StringToInput method with the same parameters, that
+ method takes precedence over this extension method.</p>
 
 **Parameters:**
 
@@ -452,6 +525,10 @@ Not documented yet. <p>In the .NET implementation, this method is
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+ than 0 or greater than <code>str</code> 's length, or <code>str</code> 's
+ length minus <code>offset</code> is less than <code>length</code>.
 
 ### InputToString
     public static String InputToString(ICharacterInput reader)
@@ -501,15 +578,11 @@ Returns a character encoding from the given name.
 **Parameters:**
 
 * <code>name</code> - A string naming a character encoding. See the ResolveAlias
- method.
+ method. Can be null.
 
 **Returns:**
 
 * An ICharacterEncoding object.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>name</code> is null.
 
 ### GetEncoding
     public static ICharacterEncoding GetEncoding(String name, boolean forEmail)
@@ -518,7 +591,7 @@ Returns a character encoding from the given name.
 **Parameters:**
 
 * <code>name</code> - A string naming a character encoding. See the ResolveAlias
- method.
+ method. Can be null.
 
 * <code>forEmail</code> - If false, uses the encoding resolution rules in the Encoding
  Standard. If true, uses modified rules as described in the

@@ -19,7 +19,7 @@ Creates an encoder for this character encoding with initial state. If the
 
 **Returns:**
 
-* Not documented yet.
+* A character encoder object.
 
 ### GetDecoder
     ICharacterDecoder GetDecoder()
@@ -29,4 +29,4 @@ Creates a decoder for this character encoding with initial state. If the
 
 **Returns:**
 
-* Not documented yet.
+* A character decoder object.
