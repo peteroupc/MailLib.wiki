@@ -58,6 +58,9 @@ A character input class that implements the Unicode normalization
 * [com.upokecenter.text.Normalization](wiki/com.upokecenter.text.Normalization) -
 Represents a Unicode normalization form.
 
+* [com.upokecenter.util.IByteReader](wiki/com.upokecenter.util.IByteReader) -
+A generic interface for reading data one byte at a time.
+
 * [com.upokecenter.util.IByteWriter](wiki/com.upokecenter.util.IByteWriter) -
 A generic interface for writing bytes of data.
 

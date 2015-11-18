@@ -6,14 +6,14 @@ Defines a method that can be implemented by classes that convert a stream of
  bytes to Unicode code points.
 ## Methods
 
-* `int ReadChar(ITransform input)`<br>
+* `int ReadChar(IByteReader input)`<br>
  Reads bytes from an input transform until a Unicode character is decoded or
  until the end of the stream is reached.
 
 ## Method Details
 
 ### ReadChar
-    int ReadChar(ITransform input)
+    int ReadChar(IByteReader input)
 Reads bytes from an input transform until a Unicode character is decoded or
  until the end of the stream is reached.
 
@@ -31,7 +31,7 @@ Reads bytes from an input transform until a Unicode character is decoded or
  decoder error occurs.
 
 ### ReadChar
-    int ReadChar(ITransform input)
+    int ReadChar(IByteReader input)
 Reads bytes from an input transform until a Unicode character is decoded or
  until the end of the stream is reached.
 

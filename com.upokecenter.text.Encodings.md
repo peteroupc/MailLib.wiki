@@ -22,7 +22,7 @@ Contains methods for converting text from one character encoding to another.
               int length)`<br>
  Not documented yet.
 * `static String DecodeToString(ICharacterEncoding encoding,
-              ITransform transform)`<br>
+              IByteReader transform)`<br>
  Reads bytes from a data source and converts the bytes from a given encoding
  to a text string.
 * `static byte[] EncodeToBytes(ICharacterInput input,
@@ -39,6 +39,7 @@ Contains methods for converting text from one character encoding to another.
 * `static void EncodeToBytes(String str,
              ICharacterEncoding enc,
              IWriter writer)`<br>
+ Not documented yet.
 * `static void EncodeToWriter(ICharacterInput input,
               ICharacterEncoder encoder,
               IWriter writer)`<br>
@@ -50,7 +51,7 @@ Contains methods for converting text from one character encoding to another.
  Reads Unicode characters from a character input and writes them to a byte
  array encoded using the given character encoder.
 * `static ICharacterInput GetDecoderInput(ICharacterEncoding encoding,
-               ITransform stream)`<br>
+               IByteReader stream)`<br>
  Converts a character encoding into a character input stream, given a
  streamable source of bytes.
 * `static ICharacterEncoding GetEncoding(String name)`<br>
@@ -152,7 +153,7 @@ Resolves a character encoding's name to a canonical form, using rules more
  unsupported.
 
 ### DecodeToString
-    public static String DecodeToString(ICharacterEncoding encoding, ITransform transform)
+    public static String DecodeToString(ICharacterEncoding encoding, IByteReader transform)
 Reads bytes from a data source and converts the bytes from a given encoding
  to a text string. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing
@@ -408,6 +409,7 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 ### EncodeToBytes
     public static void EncodeToBytes(String str, ICharacterEncoding enc, IWriter writer)
+Not documented yet.
 ### StringToInput
     public static ICharacterInput StringToInput(String str, int offset, int length)
 Not documented yet. <p>In the .NET implementation, this method is
@@ -452,7 +454,7 @@ Reads Unicode characters from a character input and converts them to a text
 * A string object.
 
 ### GetDecoderInput
-    public static ICharacterInput GetDecoderInput(ICharacterEncoding encoding, ITransform stream)
+    public static ICharacterInput GetDecoderInput(ICharacterEncoding encoding, IByteReader stream)
 Converts a character encoding into a character input stream, given a
  streamable source of bytes. <p>In the .NET implementation, this
  method is implemented as an extension method to any object

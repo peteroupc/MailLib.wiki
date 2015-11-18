@@ -5,13 +5,13 @@
 Not documented yet.
 ## Methods
 
-* `static ITransform ToTransform(byte[] bytes)`<br>
+* `static IByteReader ToTransform(byte[] bytes)`<br>
  Not documented yet.
-* `static ITransform ToTransform(byte[] bytes,
+* `static IByteReader ToTransform(byte[] bytes,
            int offset,
            int length)`<br>
  Not documented yet.
-* `static ITransform ToTransform(InputStream input)`<br>
+* `static IByteReader ToTransform(InputStream input)`<br>
  Not documented yet.
 * `static IWriter ToWriter(IByteWriter output)`<br>
  Not documented yet.
@@ -21,7 +21,7 @@ Not documented yet.
 ## Method Details
 
 ### ToTransform
-    public static ITransform ToTransform(byte[] bytes)
+    public static IByteReader ToTransform(byte[] bytes)
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing byte[]
  and can be called as follows: <code>bytes.ToTransform()</code>. If the
@@ -42,7 +42,7 @@ Not documented yet. <p>In the .NET implementation, this method is
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### ToTransform
-    public static ITransform ToTransform(byte[] bytes, int offset, int length)
+    public static IByteReader ToTransform(byte[] bytes, int offset, int length)
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing byte[]
  and can be called as follows: <code>bytes.ToTransform(offset,
@@ -67,7 +67,7 @@ Not documented yet. <p>In the .NET implementation, this method is
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### ToTransform
-    public static ITransform ToTransform(InputStream input)
+    public static IByteReader ToTransform(InputStream input)
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing InputStream
  and can be called as follows: <code>input.ToTransform()</code>. If the

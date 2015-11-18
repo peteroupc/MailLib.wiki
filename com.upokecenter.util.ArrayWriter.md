@@ -10,6 +10,7 @@ A growable array of bytes.
 * `ArrayWriter(int initialSize)`<br>
  Initializes a new instance of the ArrayWriter class.
 * `byte[] ToArray()`<br>
+ Not documented yet.
 * `void write(byte[] src,
      int offset,
      int length)`<br>
@@ -39,6 +40,7 @@ Initializes a new instance of the ArrayWriter class.
 
 ### ToArray
     public byte[] ToArray()
+Not documented yet.
 ### write
     public void write(int byteValue)
 <span class='descfrmTypeLabel'>Description copied from interface:&nbsp;<code>IByteWriter</code></span>
