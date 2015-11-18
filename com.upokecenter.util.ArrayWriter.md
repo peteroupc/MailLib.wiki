@@ -1,6 +1,6 @@
 # com.upokecenter.util.ArrayWriter
 
-    public final class ArrayWriter extends Object implements IWriter
+    public final class ArrayWriter extends java.lang.Object implements IWriter
 
 A growable array of bytes.
 ## Methods

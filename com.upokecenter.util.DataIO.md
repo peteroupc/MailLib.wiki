@@ -1,6 +1,6 @@
 # com.upokecenter.util.DataIO
 
-    public final class DataIO extends Object
+    public final class DataIO extends java.lang.Object
 
 Not documented yet.
 ## Methods
@@ -11,11 +11,11 @@ Not documented yet.
            int offset,
            int length)`<br>
  Not documented yet.
-* `static ITransform ToTransform(InputStream input)`<br>
+* `static ITransform ToTransform(java.io.InputStream input)`<br>
  Not documented yet.
 * `static IWriter ToWriter(IByteWriter output)`<br>
  Not documented yet.
-* `static IWriter ToWriter(OutputStream output)`<br>
+* `static IWriter ToWriter(java.io.OutputStream output)`<br>
  Not documented yet.
 
 ## Method Details
@@ -39,7 +39,7 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### ToTransform
     public static ITransform ToTransform(byte[] bytes, int offset, int length)
@@ -64,10 +64,10 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### ToTransform
-    public static ITransform ToTransform(InputStream input)
+    public static ITransform ToTransform(java.io.InputStream input)
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing InputStream
  and can be called as follows: <code>input.ToTransform()</code>. If the
@@ -85,10 +85,10 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>input</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>input</code> is null.
 
 ### ToWriter
-    public static IWriter ToWriter(OutputStream output) throws IOException
+    public static IWriter ToWriter(java.io.OutputStream output) throws java.io.IOException
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing InputStream
  and can be called as follows: <code>output.ToWriter()</code>. If the
@@ -106,12 +106,12 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>output</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>output</code> is null.
 
-* <code>IOException</code>
+* <code>java.io.IOException</code>
 
 ### ToWriter
-    public static IWriter ToWriter(IByteWriter output) throws IOException
+    public static IWriter ToWriter(IByteWriter output) throws java.io.IOException
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing
  IByteWriter and can be called as follows: <code>output.ToWriter()</code>.
@@ -129,6 +129,6 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>output</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>output</code> is null.
 
-* <code>IOException</code>
+* <code>java.io.IOException</code>
