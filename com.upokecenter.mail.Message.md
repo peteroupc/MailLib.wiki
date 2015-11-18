@@ -305,7 +305,7 @@ Sets the body of this message to the given byte array.
 
 **Throws:**
 
-* <code>NullPointerException</code> - Bytes is null.
+* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### SetTextBody
     public Message SetTextBody(String str)

@@ -67,6 +67,9 @@ A generic interface for reading data one byte at a time.
 * [com.upokecenter.util.IWriter](wiki/com.upokecenter.util.IWriter) -
 A generic interface for writing bytes of data.
 
+* [com.upokecenter.util.ArrayWriter](wiki/com.upokecenter.util.ArrayWriter) -
+A growable array of bytes.
+
 * [com.upokecenter.util.DataIO](wiki/com.upokecenter.util.DataIO) -
 Not documented yet.
 

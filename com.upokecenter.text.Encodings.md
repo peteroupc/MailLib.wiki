@@ -36,6 +36,19 @@ Contains methods for converting text from one character encoding to another.
 * `static byte[] EncodeToBytes(String str,
              ICharacterEncoding enc)`<br>
  Not documented yet.
+* `static void EncodeToBytes(String str,
+             ICharacterEncoding enc,
+             IWriter writer)`<br>
+* `static void EncodeToWriter(ICharacterInput input,
+              ICharacterEncoder encoder,
+              IWriter writer)`<br>
+ Reads Unicode characters from a character input and writes them to a byte
+ array encoded in a given character encoding.
+* `static void EncodeToWriter(ICharacterInput input,
+              ICharacterEncoding encoding,
+              IWriter writer)`<br>
+ Reads Unicode characters from a character input and writes them to a byte
+ array encoded using the given character encoder.
 * `static ICharacterInput GetDecoderInput(ICharacterEncoding encoding,
                ITransform stream)`<br>
  Converts a character encoding into a character input stream, given a
@@ -245,6 +258,55 @@ Reads Unicode characters from a character input and writes them to a byte
 * <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code>
  is null.
 
+### EncodeToWriter
+    public static void EncodeToWriter(ICharacterInput input, ICharacterEncoding encoding, IWriter writer)
+Reads Unicode characters from a character input and writes them to a byte
+ array encoded using the given character encoder. When writing to the
+ byte array, any characters that can't be encoded are replaced with
+ the byte 0x3f (the question mark character). <p>In the .NET
+ implementation, this method is implemented as an extension method to
+ any object implementing ICharacterInput and can be called as follows:
+ <code>input.EncodeToBytes(encoding)</code>. If the object's class already
+ has a EncodeToBytes method with the same parameters, that method
+ takes precedence over this extension method.</p>
+
+**Parameters:**
+
+* <code>input</code> - Not documented yet.
+
+* <code>encoding</code> - Not documented yet.
+
+* <code>writer</code> - An IWriter object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>encoding</code> is null.
+
+### EncodeToWriter
+    public static void EncodeToWriter(ICharacterInput input, ICharacterEncoder encoder, IWriter writer)
+Reads Unicode characters from a character input and writes them to a byte
+ array encoded in a given character encoding. When writing to the byte
+ array, any characters that can't be encoded are replaced with the
+ byte 0x3f (the question mark character). <p>In the .NET
+ implementation, this method is implemented as an extension method to
+ any object implementing ICharacterInput and can be called as follows:
+ <code>input.EncodeToBytes(encoder)</code>. If the object's class already
+ has a EncodeToBytes method with the same parameters, that method
+ takes precedence over this extension method.</p>
+
+**Parameters:**
+
+* <code>input</code> - Not documented yet.
+
+* <code>encoder</code> - Not documented yet.
+
+* <code>writer</code> - An IWriter object.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code>
+ is null.
+
 ### StringToBytes
     public static byte[] StringToBytes(ICharacterEncoder encoder, String str)
 Converts a text string to a byte array using the given character encoder.
@@ -289,7 +351,8 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is null.
+* <code>NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is
+ null.
 
 ### DecodeToString
     public static String DecodeToString(ICharacterEncoding enc, byte[] bytes, int offset, int length)
@@ -316,7 +379,8 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is null.
+* <code>NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is
+ null.
 
 ### EncodeToBytes
     public static byte[] EncodeToBytes(String str, ICharacterEncoding enc)
@@ -339,8 +403,11 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is
+ null.
 
+### EncodeToBytes
+    public static void EncodeToBytes(String str, ICharacterEncoding enc, IWriter writer)
 ### StringToInput
     public static ICharacterInput StringToInput(String str, int offset, int length)
 Not documented yet. <p>In the .NET implementation, this method is
