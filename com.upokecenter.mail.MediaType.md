@@ -1,6 +1,6 @@
 # com.upokecenter.mail.MediaType
 
-    public final class MediaType extends java.lang.Object
+    public final class MediaType extends Object
 
 <p>Specifies what kind of data a message body is.</p> <p>A media type
  consists of a top-level type (the general category of the data), a
@@ -28,21 +28,21 @@
 
 ## Methods
 
-* `boolean equals(java.lang.Object obj)`<br>
+* `boolean equals(Object obj)`<br>
  Determines whether this object and another object are equal.
-* `java.lang.String GetCharset() "us-ascii"`<br>
+* `String GetCharset() "us-ascii"`<br>
  Returns the charset parameter, converted to ASCII lower-case, if it exists,
  or "us-ascii" if the media type is ill-formed (RFC2045 sec.
-* `java.lang.String GetParameter(java.lang.String name)`<br>
+* `String GetParameter(String name)`<br>
  Gets the value of a parameter in this media type, such as "charset".
-* `java.util.Map<java.lang.String,java.lang.String> getParameters()`<br>
+* `Map<String,String> getParameters()`<br>
  Gets a sorted list of the parameters contained in this media type object.
-* `java.lang.String getSubType()`<br>
+* `String getSubType()`<br>
  Gets this media type's subtype.
-* `java.lang.String getTopLevelType()`<br>
+* `String getTopLevelType()`<br>
  Gets the name of this media type's top-level type (such as "text" or
  "audio".
-* `java.lang.String getTypeAndSubType()`<br>
+* `String getTypeAndSubType()`<br>
  Gets the top level type and subtype of this media type, separated by a
  slash; for example, "text/plain".
 * `int hashCode()`<br>
@@ -51,13 +51,13 @@
  Gets a value indicating whether this is a multipart media type.
 * `boolean isText()`<br>
  Gets a value indicating whether this is a text media type ("text/*").
-* `static MediaType Parse(java.lang.String mediaTypeValue)`<br>
+* `static MediaType Parse(String mediaTypeValue)`<br>
  Parses a media type string and returns a media type object.
-* `static MediaType Parse(java.lang.String str,
+* `static MediaType Parse(String str,
      MediaType defaultValue)`<br>
  Parses a media type string and returns a media type object, or the default
  value if the string is invalid.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
  Converts this object to a text string.
 
 ## Field Details
@@ -80,7 +80,7 @@ Specifies the media type "application/octet-stream", used for arbitrary
 ## Method Details
 
 ### getTopLevelType
-    public final java.lang.String getTopLevelType()
+    public final String getTopLevelType()
 Gets the name of this media type's top-level type (such as "text" or
  "audio".
 
@@ -90,12 +90,12 @@ Gets the name of this media type's top-level type (such as "text" or
  "audio".
 
 ### equals
-    public boolean equals(java.lang.Object obj)
+    public boolean equals(Object obj)
 Determines whether this object and another object are equal.
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Parameters:**
 
@@ -111,14 +111,14 @@ Returns the hash code for this instance.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
 * A 32-bit signed integer.
 
 ### getSubType
-    public final java.lang.String getSubType()
+    public final String getSubType()
 Gets this media type's subtype.
 
 **Returns:**
@@ -142,7 +142,7 @@ Gets a value indicating whether this is a multipart media type.
 * True if this is a multipart media type; otherwise, false.
 
 ### getParameters
-    public final java.util.Map<java.lang.String,java.lang.String> getParameters()
+    public final Map<String,String> getParameters()
 Gets a sorted list of the parameters contained in this media type object.
 
 **Returns:**
@@ -151,19 +151,19 @@ Gets a sorted list of the parameters contained in this media type object.
  by name.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
 * A string representation of this object.
 
 ### GetCharset
-    public java.lang.String GetCharset()
+    public String GetCharset()
 Returns the charset parameter, converted to ASCII lower-case, if it exists,
  or <code>"us-ascii"</code> if the media type is ill-formed (RFC2045 sec.
  5.2), or if the media type is "text/plain" and doesn't have a charset
@@ -176,7 +176,7 @@ Returns the charset parameter, converted to ASCII lower-case, if it exists,
 * Not documented yet.
 
 ### GetParameter
-    public java.lang.String GetParameter(java.lang.String name)
+    public String GetParameter(String name)
 Gets the value of a parameter in this media type, such as "charset".
 
 **Parameters:**
@@ -191,10 +191,10 @@ Gets the value of a parameter in this media type, such as "charset".
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>name</code> is null.
+* <code>NullPointerException</code> - The parameter <code>name</code> is null.
 
 ### getTypeAndSubType
-    public final java.lang.String getTypeAndSubType()
+    public final String getTypeAndSubType()
 Gets the top level type and subtype of this media type, separated by a
  slash; for example, "text/plain".
 
@@ -204,7 +204,7 @@ Gets the top level type and subtype of this media type, separated by a
  slash; for example, "text/plain".
 
 ### Parse
-    public static MediaType Parse(java.lang.String mediaTypeValue)
+    public static MediaType Parse(String mediaTypeValue)
 Parses a media type string and returns a media type object.
 
 **Parameters:**
@@ -217,7 +217,7 @@ Parses a media type string and returns a media type object.
  empty or syntactically invalid.
 
 ### Parse
-    public static MediaType Parse(java.lang.String str, MediaType defaultValue)
+    public static MediaType Parse(String str, MediaType defaultValue)
 Parses a media type string and returns a media type object, or the default
  value if the string is invalid.
 
@@ -234,4 +234,4 @@ Parses a media type string and returns a media type object, or the default
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.

@@ -1,6 +1,6 @@
 # com.upokecenter.text.Encodings
 
-    public final class Encodings extends java.lang.Object
+    public final class Encodings extends Object
 
 Contains methods for converting text from one character encoding to another.
  This class also contains convenience methods for converting strings
@@ -13,15 +13,15 @@ Contains methods for converting text from one character encoding to another.
 
 ## Methods
 
-* `static java.lang.String DecodeToString(ICharacterEncoding enc,
+* `static String DecodeToString(ICharacterEncoding enc,
               byte[] bytes)`<br>
  Not documented yet.
-* `static java.lang.String DecodeToString(ICharacterEncoding enc,
+* `static String DecodeToString(ICharacterEncoding enc,
               byte[] bytes,
               int offset,
               int length)`<br>
  Not documented yet.
-* `static java.lang.String DecodeToString(ICharacterEncoding encoding,
+* `static String DecodeToString(ICharacterEncoding encoding,
               ITransform transform)`<br>
  Reads bytes from a data source and converts the bytes from a given encoding
  to a text string.
@@ -33,10 +33,10 @@ Contains methods for converting text from one character encoding to another.
              ICharacterEncoding encoding)`<br>
  Reads Unicode characters from a character input and writes them to a byte
  array encoded using the given character encoder.
-* `static byte[] EncodeToBytes(java.lang.String str,
+* `static byte[] EncodeToBytes(String str,
              ICharacterEncoding enc)`<br>
  Not documented yet.
-* `static void EncodeToBytes(java.lang.String str,
+* `static void EncodeToBytes(String str,
              ICharacterEncoding enc,
              IWriter writer)`<br>
 * `static void EncodeToWriter(ICharacterInput input,
@@ -53,27 +53,27 @@ Contains methods for converting text from one character encoding to another.
                ITransform stream)`<br>
  Converts a character encoding into a character input stream, given a
  streamable source of bytes.
-* `static ICharacterEncoding GetEncoding(java.lang.String name)`<br>
+* `static ICharacterEncoding GetEncoding(String name)`<br>
  Returns a character encoding from the given name.
-* `static ICharacterEncoding GetEncoding(java.lang.String name,
+* `static ICharacterEncoding GetEncoding(String name,
            boolean forEmail)`<br>
  Returns a character encoding from the given name.
-* `static java.lang.String InputToString(ICharacterInput reader)`<br>
+* `static String InputToString(ICharacterInput reader)`<br>
  Reads Unicode characters from a character input and converts them to a text
  string.
-* `static java.lang.String ResolveAlias(java.lang.String name)`<br>
+* `static String ResolveAlias(String name)`<br>
  Resolves a character encoding's name to a standard form.
-* `static java.lang.String ResolveAliasForEmail(java.lang.String name)`<br>
+* `static String ResolveAliasForEmail(String name)`<br>
  Resolves a character encoding's name to a canonical form, using rules more
  suitable for email.
 * `static byte[] StringToBytes(ICharacterEncoder encoder,
-             java.lang.String str)`<br>
+             String str)`<br>
  Converts a text string to a byte array using the given character encoder.
 * `static byte[] StringToBytes(ICharacterEncoding encoding,
-             java.lang.String str)`<br>
+             String str)`<br>
  Converts a text string to a byte array encoded in a given character
  encoding.
-* `static ICharacterInput StringToInput(java.lang.String str,
+* `static ICharacterInput StringToInput(String str,
              int offset,
              int length)`<br>
  Not documented yet.
@@ -86,7 +86,7 @@ Character encoding object for the UTF-8 character encoding.
 ## Method Details
 
 ### ResolveAlias
-    public static java.lang.String ResolveAlias(java.lang.String name)
+    public static String ResolveAlias(String name)
 Resolves a character encoding's name to a standard form.
 
 **Parameters:**
@@ -129,7 +129,7 @@ Resolves a character encoding's name to a standard form.
  unsupported.
 
 ### ResolveAliasForEmail
-    public static java.lang.String ResolveAliasForEmail(java.lang.String name)
+    public static String ResolveAliasForEmail(String name)
 Resolves a character encoding's name to a canonical form, using rules more
  suitable for email.
 
@@ -152,7 +152,7 @@ Resolves a character encoding's name to a canonical form, using rules more
  unsupported.
 
 ### DecodeToString
-    public static java.lang.String DecodeToString(ICharacterEncoding encoding, ITransform transform)
+    public static String DecodeToString(ICharacterEncoding encoding, ITransform transform)
 Reads bytes from a data source and converts the bytes from a given encoding
  to a text string. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing
@@ -175,10 +175,10 @@ Reads bytes from a data source and converts the bytes from a given encoding
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>encoding</code> or <code>transform</code> is null.
+* <code>NullPointerException</code> - The parameter <code>encoding</code> or <code>transform</code> is null.
 
 ### StringToBytes
-    public static byte[] StringToBytes(ICharacterEncoding encoding, java.lang.String str)
+    public static byte[] StringToBytes(ICharacterEncoding encoding, String str)
 Converts a text string to a byte array encoded in a given character
  encoding. When reading the string, any unpaired surrogate characters
  are replaced with the replacement character (U + FFFD), and when
@@ -203,7 +203,7 @@ Converts a text string to a byte array encoded in a given character
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>encoding</code> is null.
+* <code>NullPointerException</code> - The parameter <code>encoding</code> is null.
 
 ### EncodeToBytes
     public static byte[] EncodeToBytes(ICharacterInput input, ICharacterEncoding encoding)
@@ -229,7 +229,7 @@ Reads Unicode characters from a character input and writes them to a byte
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>encoding</code> is null.
+* <code>NullPointerException</code> - The parameter <code>encoding</code> is null.
 
 ### EncodeToBytes
     public static byte[] EncodeToBytes(ICharacterInput input, ICharacterEncoder encoder)
@@ -255,7 +255,7 @@ Reads Unicode characters from a character input and writes them to a byte
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code>
+* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code>
  is null.
 
 ### EncodeToWriter
@@ -280,7 +280,7 @@ Reads Unicode characters from a character input and writes them to a byte
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>encoding</code> is null.
+* <code>NullPointerException</code> - The parameter <code>encoding</code> is null.
 
 ### EncodeToWriter
     public static void EncodeToWriter(ICharacterInput input, ICharacterEncoder encoder, IWriter writer)
@@ -304,11 +304,11 @@ Reads Unicode characters from a character input and writes them to a byte
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code>
+* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>input</code>
  is null.
 
 ### StringToBytes
-    public static byte[] StringToBytes(ICharacterEncoder encoder, java.lang.String str)
+    public static byte[] StringToBytes(ICharacterEncoder encoder, String str)
 Converts a text string to a byte array using the given character encoder.
  When reading the string, any unpaired surrogate characters are
  replaced with the replacement character (U + FFFD), and when writing
@@ -331,7 +331,7 @@ Converts a text string to a byte array using the given character encoder.
 * A byte array.
 
 ### DecodeToString
-    public static java.lang.String DecodeToString(ICharacterEncoding enc, byte[] bytes)
+    public static String DecodeToString(ICharacterEncoding enc, byte[] bytes)
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing
  ICharacterEncoding and can be called as follows:
@@ -351,11 +351,11 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is
+* <code>NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is
  null.
 
 ### DecodeToString
-    public static java.lang.String DecodeToString(ICharacterEncoding enc, byte[] bytes, int offset, int length)
+    public static String DecodeToString(ICharacterEncoding enc, byte[] bytes, int offset, int length)
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing
  ICharacterEncoding and can be called as follows:
@@ -379,11 +379,11 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is
+* <code>NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is
  null.
 
 ### EncodeToBytes
-    public static byte[] EncodeToBytes(java.lang.String str, ICharacterEncoding enc)
+    public static byte[] EncodeToBytes(String str, ICharacterEncoding enc)
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing string
  and can be called as follows: <code>str.EncodeToBytes(enc)</code>. If the
@@ -403,13 +403,13 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is
+* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is
  null.
 
 ### EncodeToBytes
-    public static void EncodeToBytes(java.lang.String str, ICharacterEncoding enc, IWriter writer)
+    public static void EncodeToBytes(String str, ICharacterEncoding enc, IWriter writer)
 ### StringToInput
-    public static ICharacterInput StringToInput(java.lang.String str, int offset, int length)
+    public static ICharacterInput StringToInput(String str, int offset, int length)
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing string
  and can be called as follows: <code>str.StringToInput(offset,
@@ -431,10 +431,10 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### InputToString
-    public static java.lang.String InputToString(ICharacterInput reader)
+    public static String InputToString(ICharacterInput reader)
 Reads Unicode characters from a character input and converts them to a text
  string. <p>In the .NET implementation, this method is implemented as
  an extension method to any object implementing ICharacterInput and
@@ -475,7 +475,7 @@ Converts a character encoding into a character input stream, given a
 * An ICharacterInput object.
 
 ### GetEncoding
-    public static ICharacterEncoding GetEncoding(java.lang.String name)
+    public static ICharacterEncoding GetEncoding(String name)
 Returns a character encoding from the given name.
 
 **Parameters:**
@@ -489,10 +489,10 @@ Returns a character encoding from the given name.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>name</code> is null.
+* <code>NullPointerException</code> - The parameter <code>name</code> is null.
 
 ### GetEncoding
-    public static ICharacterEncoding GetEncoding(java.lang.String name, boolean forEmail)
+    public static ICharacterEncoding GetEncoding(String name, boolean forEmail)
 Returns a character encoding from the given name.
 
 **Parameters:**

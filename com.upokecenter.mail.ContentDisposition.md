@@ -1,6 +1,6 @@
 # com.upokecenter.mail.ContentDisposition
 
-    public class ContentDisposition extends java.lang.Object
+    public class ContentDisposition extends Object
 
 Specifies how a message body should be displayed or handled by a mail user
  agent. This type is immutable; its contents can't be changed after
@@ -15,14 +15,14 @@ Specifies how a message body should be displayed or handled by a mail user
 
 ## Methods
 
-* `boolean equals(java.lang.Object obj)`<br>
+* `boolean equals(Object obj)`<br>
  Determines whether this object and another object are equal.
-* `java.lang.String getDispositionType()`<br>
+* `String getDispositionType()`<br>
  Gets a string containing this object's disposition type, such as "inline" or
  "attachment".
-* `java.lang.String GetParameter(java.lang.String name)`<br>
+* `String GetParameter(String name)`<br>
  Gets a parameter from this disposition object.
-* `java.util.Map<java.lang.String,java.lang.String> getParameters()`<br>
+* `Map<String,String> getParameters()`<br>
  Gets a list of parameter names associated with this object and their values.
 * `int hashCode()`<br>
  Returns the hash code for this instance.
@@ -30,17 +30,17 @@ Specifies how a message body should be displayed or handled by a mail user
  Gets a value indicating whether the disposition type is attachment.
 * `boolean isInline()`<br>
  Gets a value indicating whether the disposition type is inline.
-* `static java.lang.String MakeFilename(java.lang.String str)`<br>
+* `static String MakeFilename(String str)`<br>
  Converts a filename from the Content-Disposition header to a suitable name
  for saving data to a file.
-* `static ContentDisposition Parse(java.lang.String dispoValue)`<br>
+* `static ContentDisposition Parse(String dispoValue)`<br>
  Parses a content disposition string and returns a content disposition
  object.
-* `static ContentDisposition Parse(java.lang.String dispositionValue,
+* `static ContentDisposition Parse(String dispositionValue,
      ContentDisposition defaultValue)`<br>
  Creates a new content disposition object from the value of a
  Content-Disposition header field.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
  Converts this object to a text string.
 
 ## Field Details
@@ -54,7 +54,7 @@ The content disposition value "inline".
 ## Method Details
 
 ### getDispositionType
-    public final java.lang.String getDispositionType()
+    public final String getDispositionType()
 Gets a string containing this object's disposition type, such as "inline" or
  "attachment".
 
@@ -64,12 +64,12 @@ Gets a string containing this object's disposition type, such as "inline" or
  or "attachment".
 
 ### equals
-    public boolean equals(java.lang.Object obj)
+    public boolean equals(Object obj)
 Determines whether this object and another object are equal.
 
 **Overrides:**
 
-* <code>equals</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>equals</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Parameters:**
 
@@ -85,7 +85,7 @@ Returns the hash code for this instance.
 
 **Overrides:**
 
-* <code>hashCode</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>hashCode</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
@@ -108,7 +108,7 @@ Gets a value indicating whether the disposition type is attachment.
 * True if the disposition type is attachment; otherwise, false.
 
 ### getParameters
-    public final java.util.Map<java.lang.String,java.lang.String> getParameters()
+    public final Map<String,String> getParameters()
 Gets a list of parameter names associated with this object and their values.
 
 **Returns:**
@@ -117,19 +117,19 @@ Gets a list of parameter names associated with this object and their values.
  their values. The names will be sorted.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
 * A string representation of this object.
 
 ### MakeFilename
-    public static java.lang.String MakeFilename(java.lang.String str)
+    public static String MakeFilename(String str)
 Converts a filename from the Content-Disposition header to a suitable name
  for saving data to a file. <p>Examples:</p>
  <p>"=?utf-8?q?hello=2Etxt?=" -&gt; "hello.txt" (RFC 2047
@@ -155,7 +155,7 @@ Converts a filename from the Content-Disposition header to a suitable name
  null.
 
 ### GetParameter
-    public java.lang.String GetParameter(java.lang.String name)
+    public String GetParameter(String name)
 Gets a parameter from this disposition object.
 
 **Parameters:**
@@ -169,12 +169,12 @@ Gets a parameter from this disposition object.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>name</code> is null.
+* <code>NullPointerException</code> - The parameter <code>name</code> is null.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>name</code> is empty.
+* <code>IllegalArgumentException</code> - The parameter <code>name</code> is empty.
 
 ### Parse
-    public static ContentDisposition Parse(java.lang.String dispoValue)
+    public static ContentDisposition Parse(String dispoValue)
 Parses a content disposition string and returns a content disposition
  object.
 
@@ -188,7 +188,7 @@ Parses a content disposition string and returns a content disposition
  is empty or syntactically invalid.
 
 ### Parse
-    public static ContentDisposition Parse(java.lang.String dispositionValue, ContentDisposition defaultValue)
+    public static ContentDisposition Parse(String dispositionValue, ContentDisposition defaultValue)
 Creates a new content disposition object from the value of a
  Content-Disposition header field.
 
@@ -206,5 +206,5 @@ Creates a new content disposition object from the value of a
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>dispositionValue</code> is
+* <code>NullPointerException</code> - The parameter <code>dispositionValue</code> is
  null.

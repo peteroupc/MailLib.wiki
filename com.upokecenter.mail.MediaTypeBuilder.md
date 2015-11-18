@@ -1,6 +1,6 @@
 # com.upokecenter.mail.MediaTypeBuilder
 
-    public final class MediaTypeBuilder extends java.lang.Object
+    public final class MediaTypeBuilder extends Object
 
 A mutable media type object.
 ## Methods
@@ -9,31 +9,31 @@ A mutable media type object.
  Initializes a new instance of the MediaTypeBuilder class.
 * `MediaTypeBuilder(MediaType mt)`<br>
  Initializes a new instance of the MediaTypeBuilder class.
-* `MediaTypeBuilder(java.lang.String type,
-                java.lang.String subtype)`<br>
+* `MediaTypeBuilder(String type,
+                String subtype)`<br>
  Initializes a new instance of the MediaTypeBuilder class.
-* `java.lang.String getSubType()`<br>
+* `String getSubType()`<br>
  Gets this value's subtype.
-* `java.lang.String getTopLevelType()`<br>
+* `String getTopLevelType()`<br>
  Gets this value's top-level type.
 * `boolean isMultipart()`<br>
  Gets a value indicating whether this is a multipart media type.
 * `boolean isText()`<br>
  Gets a value indicating whether this is a text media type.
-* `MediaTypeBuilder RemoveParameter(java.lang.String name)`<br>
+* `MediaTypeBuilder RemoveParameter(String name)`<br>
  Removes a parameter from this builder object.
-* `MediaTypeBuilder SetParameter(java.lang.String name,
-            java.lang.String value)`<br>
+* `MediaTypeBuilder SetParameter(String name,
+            String value)`<br>
  Not documented yet.
-* `void setSubType(java.lang.String value)`<br>
-* `MediaTypeBuilder SetSubType(java.lang.String str)`<br>
+* `void setSubType(String value)`<br>
+* `MediaTypeBuilder SetSubType(String str)`<br>
  Not documented yet.
-* `void setTopLevelType(java.lang.String value)`<br>
-* `MediaTypeBuilder SetTopLevelType(java.lang.String str)`<br>
+* `void setTopLevelType(String value)`<br>
+* `MediaTypeBuilder SetTopLevelType(String str)`<br>
  Not documented yet.
 * `MediaType ToMediaType()`<br>
  Converts this builder to an immutable media type object.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
  Converts this object to a text string.
 
 ## Constructors
@@ -42,8 +42,8 @@ A mutable media type object.
  Initializes a new instance of the MediaTypeBuilder class.
 * `MediaTypeBuilder(MediaType mt)`<br>
  Initializes a new instance of the MediaTypeBuilder class.
-* `MediaTypeBuilder(java.lang.String type,
-                java.lang.String subtype)`<br>
+* `MediaTypeBuilder(String type,
+                String subtype)`<br>
  Initializes a new instance of the MediaTypeBuilder class.
 
 ## Method Details
@@ -61,10 +61,10 @@ Initializes a new instance of the MediaTypeBuilder class.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>mt</code> is null.
+* <code>NullPointerException</code> - The parameter <code>mt</code> is null.
 
 ### MediaTypeBuilder
-    public MediaTypeBuilder(java.lang.String type, java.lang.String subtype)
+    public MediaTypeBuilder(String type, String subtype)
 Initializes a new instance of the MediaTypeBuilder class.
 
 **Parameters:**
@@ -74,7 +74,7 @@ Initializes a new instance of the MediaTypeBuilder class.
 * <code>subtype</code> - Another string object.
 
 ### getTopLevelType
-    public final java.lang.String getTopLevelType()
+    public final String getTopLevelType()
 Gets this value's top-level type.
 
 **Returns:**
@@ -82,9 +82,9 @@ Gets this value's top-level type.
 * This value's top-level type.
 
 ### setTopLevelType
-    public final void setTopLevelType(java.lang.String value)
+    public final void setTopLevelType(String value)
 ### getSubType
-    public final java.lang.String getSubType()
+    public final String getSubType()
 Gets this value's subtype.
 
 **Returns:**
@@ -92,7 +92,7 @@ Gets this value's subtype.
 * This value's subtype.
 
 ### setSubType
-    public final void setSubType(java.lang.String value)
+    public final void setSubType(String value)
 ### isText
     public final boolean isText()
 Gets a value indicating whether this is a text media type.
@@ -118,7 +118,7 @@ Converts this builder to an immutable media type object.
 * A MediaType object.
 
 ### SetTopLevelType
-    public MediaTypeBuilder SetTopLevelType(java.lang.String str)
+    public MediaTypeBuilder SetTopLevelType(String str)
 Not documented yet.
 
 **Parameters:**
@@ -131,10 +131,10 @@ Not documented yet.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### RemoveParameter
-    public MediaTypeBuilder RemoveParameter(java.lang.String name)
+    public MediaTypeBuilder RemoveParameter(String name)
 Removes a parameter from this builder object.
 
 **Parameters:**
@@ -148,10 +148,10 @@ Removes a parameter from this builder object.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>name</code> is null.
+* <code>NullPointerException</code> - The parameter <code>name</code> is null.
 
 ### SetParameter
-    public MediaTypeBuilder SetParameter(java.lang.String name, java.lang.String value)
+    public MediaTypeBuilder SetParameter(String name, String value)
 Not documented yet.
 
 **Parameters:**
@@ -167,11 +167,11 @@ Not documented yet.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>value</code> or <code>name</code> is
+* <code>NullPointerException</code> - The parameter <code>value</code> or <code>name</code> is
  null.
 
 ### SetSubType
-    public MediaTypeBuilder SetSubType(java.lang.String str)
+    public MediaTypeBuilder SetSubType(String str)
 Not documented yet.
 
 **Parameters:**
@@ -184,15 +184,15 @@ Not documented yet.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 

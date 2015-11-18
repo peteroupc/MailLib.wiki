@@ -1,6 +1,6 @@
 # com.upokecenter.text.Normalizer
 
-    @Deprecated public final class Normalizer extends java.lang.Object
+    @Deprecated public final class Normalizer extends Object
 
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 <div class='block'><span class='deprecationComment'>Use NormalizingCharacterInput instead; that class is much more flexible than
@@ -8,13 +8,13 @@
 
 ## Methods
 
-* `Normalizer(java.lang.String str,
+* `Normalizer(String str,
           Normalization form)`<br>
  Deprecated.  Initializes a new instance of the Normalizer class.
-* `static boolean IsNormalized(java.lang.String str,
+* `static boolean IsNormalized(String str,
             Normalization form)`<br>
  Deprecated.  Not documented yet.
-* `static java.lang.String Normalize(java.lang.String str,
+* `static String Normalize(String str,
          Normalization form)`<br>
  Deprecated.  Converts a string to the given Unicode normalization form.
 * `int Read(int[] chars,
@@ -26,14 +26,14 @@
 
 ## Constructors
 
-* `Normalizer(java.lang.String str,
+* `Normalizer(String str,
           Normalization form)`<br>
  Deprecated.  Initializes a new instance of the Normalizer class.
 
 ## Method Details
 
 ### Normalizer
-    public Normalizer(java.lang.String str, Normalization form)
+    public Normalizer(String str, Normalization form)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
@@ -43,7 +43,7 @@
 * <code>form</code> - A Normalization object.
 
 ### Normalizer
-    public Normalizer(java.lang.String str, Normalization form)
+    public Normalizer(String str, Normalization form)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
@@ -53,7 +53,7 @@
 * <code>form</code> - A Normalization object.
 
 ### Normalize
-    public static java.lang.String Normalize(java.lang.String str, Normalization form)
+    public static String Normalize(String str, Normalization form)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
@@ -68,10 +68,10 @@
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### IsNormalized
-    public static boolean IsNormalized(java.lang.String str, Normalization form)
+    public static boolean IsNormalized(String str, Normalization form)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
@@ -110,4 +110,4 @@
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>chars</code> is null.
+* <code>NullPointerException</code> - The parameter <code>chars</code> is null.
