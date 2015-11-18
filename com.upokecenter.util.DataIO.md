@@ -2,8 +2,7 @@
 
     public final class DataIO extends Object
 
-Contains static methods for converting byte arrays and data streams to byte
- readers and byte writers.
+Not documented yet.
 ## Methods
 
 * `static IByteReader ToTransform(byte[] bytes)`<br>
@@ -11,7 +10,7 @@ Contains static methods for converting byte arrays and data streams to byte
 * `static IByteReader ToTransform(byte[] bytes,
            int offset,
            int length)`<br>
- Wraps a portion of a byte array into a byte reader.
+ Not documented yet.
 * `static IByteReader ToTransform(InputStream input)`<br>
  Not documented yet.
 * `static IWriter ToWriter(IByteWriter output)`<br>
@@ -44,21 +43,20 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 ### ToTransform
     public static IByteReader ToTransform(byte[] bytes, int offset, int length)
-Wraps a portion of a byte array into a byte reader. <p>In the .NET
- implementation, this method is implemented as an extension method to
- any object implementing byte[] and can be called as follows:
- <code>bytes.ToTransform(offset, length)</code>. If the object's class
- already has a ToTransform method with the same parameters, that
- method takes precedence over this extension method.</p>
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing byte[]
+ and can be called as follows: <code>bytes.ToTransform(offset,
+ length)</code>. If the object's class already has a ToTransform method
+ with the same parameters, that method takes precedence over this
+ extension method.</p>
 
 **Parameters:**
 
-* <code>bytes</code> - A byte array.
+* <code>bytes</code> - Not documented yet.
 
-* <code>offset</code> - Zero-based index to the start of the portion of the byte array
- to read.
+* <code>offset</code> - Not documented yet.
 
-* <code>length</code> - Length of the portion of the byte array to read.
+* <code>length</code> - Not documented yet. (3).
 
 **Returns:**
 
@@ -68,9 +66,9 @@ Wraps a portion of a byte array into a byte reader. <p>In the .NET
 
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
- than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
- length minus <code>offset</code> is less than <code>length</code>.
+* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0
+ or greater than "bytes"'s length, or "bytes"'s length minus "offset"
+ is less than "length".
 
 ### ToTransform
     public static IByteReader ToTransform(InputStream input)
