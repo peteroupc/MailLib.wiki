@@ -409,7 +409,25 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 ### EncodeToBytes
     public static void EncodeToBytes(String str, ICharacterEncoding enc, IWriter writer)
-Not documented yet.
+Not documented yet. <p>In the .NET implementation, this method is
+ implemented as an extension method to any object implementing string
+ and can be called as follows: <code>str.EncodeToBytes(enc, writer)</code>.
+ If the object's class already has a EncodeToBytes method with the
+ same parameters, that method takes precedence over this extension
+ method.</p>
+
+**Parameters:**
+
+* <code>str</code> - Not documented yet.
+
+* <code>enc</code> - Not documented yet.
+
+* <code>writer</code> - Not documented yet. (3).
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> or <code>enc</code> is null.
+
 ### StringToInput
     public static ICharacterInput StringToInput(String str, int offset, int length)
 Not documented yet. <p>In the .NET implementation, this method is
