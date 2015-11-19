@@ -15,7 +15,7 @@ Not documented yet.
  Not documented yet.
 * `static IWriter ToWriter(IByteWriter output)`<br>
  Not documented yet.
-* `static IWriter ToWriter(OutputStream output)`<br>
+* `static IWriter ToWriter(InputStream output)`<br>
  Not documented yet.
 
 ## Method Details
@@ -54,9 +54,11 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 * <code>bytes</code> - Not documented yet.
 
-* <code>offset</code> - Not documented yet.
+* <code>offset</code> - A zero-based index showing where the desired portion of.
+ <paramref name='bytes'/> begins.
 
-* <code>length</code> - Not documented yet. (3).
+* <code>length</code> - The length, in bytes, of the desired portion of. <paramref name='bytes'/> (but not more than <paramref name='bytes'/> 's
+ length).
 
 **Returns:**
 
@@ -66,9 +68,9 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
-* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0
- or greater than "bytes"'s length, or "bytes"'s length minus "offset"
- is less than "length".
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+ than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
+ length minus <code>offset</code> is less than <code>length</code>.
 
 ### ToTransform
     public static IByteReader ToTransform(InputStream input)
@@ -92,7 +94,7 @@ Not documented yet. <p>In the .NET implementation, this method is
 * <code>NullPointerException</code> - The parameter <code>input</code> is null.
 
 ### ToWriter
-    public static IWriter ToWriter(OutputStream output) throws IOException
+    public static IWriter ToWriter(InputStream output) throws IOException
 Not documented yet. <p>In the .NET implementation, this method is
  implemented as an extension method to any object implementing InputStream
  and can be called as follows: <code>output.ToWriter()</code>. If the
