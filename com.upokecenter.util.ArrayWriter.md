@@ -70,14 +70,15 @@ Not documented yet.
 
 * <code>src</code> - Byte array containing the data to write.
 
-* <code>offset</code> - A 32-bit signed integer.
+* <code>offset</code> - A zero-based index showing where the desired portion of <code>src</code> begins.
 
-* <code>length</code> - Another 32-bit signed integer.
+* <code>length</code> - The number of elements in the desired portion of <code>src</code>
+ (but not more than <code>src</code> 's length).
 
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>src</code> is null.
 
-* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0
- or greater than "src"'s length, or "src"'s length minus "offset" is
- less than "length".
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+ than 0 or greater than <code>src</code> 's length, or <code>src</code> 's
+ length minus <code>offset</code> is less than <code>length</code>.

@@ -257,13 +257,23 @@ Not documented yet.
 
 * A Message object.
 
+**Throws:**
+
+* <code>IllegalArgumentException</code> - "Value" is 0 or at least the
+ number of header fields.
+
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
+ number of header fields.
+
+* <code>NullPointerException</code> - The key or value of <code>header</code> is null.
+
 ### SetHeader
     public Message SetHeader(int index, String name, String value)
 Not documented yet.
 
 **Parameters:**
 
-* <code>index</code> - A 32-bit signed integer.
+* <code>index</code> - Zero-based index of the header to set.
 
 * <code>name</code> - A string object.
 
@@ -272,6 +282,14 @@ Not documented yet.
 **Returns:**
 
 * A Message object.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
+ number of header fields.
+
+* <code>NullPointerException</code> - The parameter <code>name</code> or <code>value</code> is
+ null.
 
 ### SetHeader
     public Message SetHeader(int index, String value)
@@ -286,6 +304,13 @@ Not documented yet.
 **Returns:**
 
 * A Message object.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
+ number of header fields.
+
+* <code>NullPointerException</code> - The parameter <code>value</code> is null.
 
 ### GetBody
     public byte[] GetBody()

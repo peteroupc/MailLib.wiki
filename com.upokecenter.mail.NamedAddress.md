@@ -23,7 +23,7 @@ Represents an email address and a name for that address.
  Initializes a new instance of the NamedAddress class using the given name
  and an email address made up of its local part and domain.
 * `Address getAddress()`<br>
- Gets a value not documented yet.
+ Gets the email address associated with this object.
 * `List<NamedAddress> getGroupAddresses()`<br>
  Gets a read-only list of addresses that make up the group, if this object
  represents a group, or an empty list otherwise.
@@ -139,11 +139,11 @@ Gets the display name for this email address.
 
 ### getAddress
     public final Address getAddress()
-Gets a value not documented yet.
+Gets the email address associated with this object.
 
 **Returns:**
 
-* A value not documented yet.
+* The email address associated with this object.
 
 ### isGroup
     public final boolean isGroup()
