@@ -112,8 +112,8 @@
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - Either "index" or "length" is less than 0
- or greater than "chars"'s length, or "chars"'s length minus "index"
- is less than "length".
+* <code>IllegalArgumentException</code> - Either <code>index</code> or <code>length</code> is less
+ than 0 or greater than <code>chars</code> 's length, or <code>chars</code> 's
+ length minus <code>index</code> is less than <code>length</code>.
 
-* <code>NullPointerException</code> - The parameter "chars" is null.
+* <code>NullPointerException</code> - The parameter <code>chars</code> is null.

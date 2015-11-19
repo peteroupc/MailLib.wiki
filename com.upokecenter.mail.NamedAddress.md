@@ -2,7 +2,8 @@
 
     public class NamedAddress extends Object
 
-Represents an email address and a name for that address.
+Represents an email address and a name for that address. Can represent a
+ group of email addresses instead.
 ## Methods
 
 * `NamedAddress(String address)`<br>
@@ -59,7 +60,8 @@ Represents an email address and a name for that address.
 
 ### NamedAddress
     public NamedAddress(String address)
-Initializes a new instance of the NamedAddress class.
+Initializes a new instance of the NamedAddress class. Examples:<ul>
+ <li><code>"John" &lt;john@example.com&gt;</code></li> </ul>
 
 **Parameters:**
 
@@ -117,7 +119,9 @@ Initializes a new instance of the NamedAddress class using the given name
 
 ### NamedAddress
     public NamedAddress(String groupName, List<NamedAddress> mailboxes)
-Initializes a new instance of the NamedAddress class.
+Initializes a new instance of the NamedAddress class. Takes a group name and
+ several named email ((addresses instanceof parameters) ?
+ (parameters)addresses : null), and forms a group with them.
 
 **Parameters:**
 
@@ -128,6 +132,9 @@ Initializes a new instance of the NamedAddress class.
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>groupName</code> or <code>mailboxes</code> is null.
+
+* <code>IllegalArgumentException</code> - The parameter <code>groupName</code> is empty, or an
+ item in the list is itself a group.
 
 ### getName
     public final String getName()
@@ -173,5 +180,5 @@ Gets a read-only list of addresses that make up the group, if this object
 
 **Returns:**
 
-* A list of address that make up the group, if this object represents
- a group, or an empty list otherwise.
+* A list of addresses that make up the group, if this object
+ represents a group, or an empty list otherwise.

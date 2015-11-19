@@ -98,7 +98,7 @@ Wraps an input stream into a reader object. If an IOException is thrown by
 * <code>NullPointerException</code> - The parameter <code>input</code> is null.
 
 ### ToWriter
-    public static IWriter ToWriter(OutputStream output) throws IOException
+    public static IWriter ToWriter(OutputStream output)
 Wraps an output stream into a writer object. If an IOException is thrown by
  the input stream, the writer object throws IllegalStateException
  instead. <p>In the .NET implementation, this method is implemented as
@@ -119,10 +119,8 @@ Wraps an output stream into a writer object. If an IOException is thrown by
 
 * <code>NullPointerException</code> - The parameter <code>output</code> is null.
 
-* <code>IOException</code>
-
 ### ToWriter
-    public static IWriter ToWriter(IByteWriter output) throws IOException
+    public static IWriter ToWriter(IByteWriter output)
 Wraps a byte writer (one that only implements a ReadByte method) to a writer
  (one that also implements a three-parameter Read method.) <p>In the
  .NET implementation, this method is implemented as an extension
@@ -142,5 +140,3 @@ Wraps a byte writer (one that only implements a ReadByte method) to a writer
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>output</code> is null.
-
-* <code>IOException</code>

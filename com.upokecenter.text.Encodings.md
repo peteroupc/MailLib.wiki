@@ -274,7 +274,7 @@ Reads Unicode characters from a character input and writes them to a byte
 
 * <code>input</code> - An object that implements a stream of universal code points.
 
-* <code>encoding</code> - An ICharacterEncoding object.
+* <code>encoding</code> - An object that implements a given character encoding.
 
 **Returns:**
 
@@ -325,11 +325,11 @@ Reads Unicode characters from a character input and writes them to a byte
 
 **Parameters:**
 
-* <code>input</code> - Not documented yet.
+* <code>input</code> - An object that implements a stream of universal code points.
 
-* <code>encoding</code> - Not documented yet.
+* <code>encoding</code> - An object that implements a character encoding.
 
-* <code>writer</code> - Not documented yet. (3).
+* <code>writer</code> - A byte writer to write the encoded bytes to.
 
 **Throws:**
 
@@ -385,7 +385,8 @@ Converts a text string to a byte array using the given character encoder.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>encoder</code> or <code>str</code>
+ is null.
 
 ### DecodeToString
     public static String DecodeToString(ICharacterEncoding enc, byte[] bytes)

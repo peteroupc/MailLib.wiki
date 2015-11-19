@@ -343,9 +343,10 @@ Reads a sequence of Unicode code points from a data source.
 
 * <code>chars</code> - Output buffer.
 
-* <code>index</code> - A 32-bit signed integer.
+* <code>index</code> - A zero-based index showing where the desired portion of <code>chars</code> begins.
 
-* <code>length</code> - Another 32-bit signed integer.
+* <code>length</code> - The number of elements in the desired portion of <code>chars</code>
+ (but not more than <code>chars</code> 's length).
 
 **Returns:**
 
@@ -354,9 +355,8 @@ Reads a sequence of Unicode code points from a data source.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>chars</code> or
- "this.buffer" is null.
+* <code>NullPointerException</code> - The parameter <code>chars</code> is null.
 
-* <code>IllegalArgumentException</code> - Either "index" or "length" is less than 0
- or greater than "chars"'s length, or "chars"'s length minus "index"
- is less than "length".
+* <code>IllegalArgumentException</code> - Either <code>index</code> or <code>length</code> is less
+ than 0 or greater than <code>chars</code> 's length, or <code>chars</code> 's
+ length minus <code>index</code> is less than <code>length</code>.
