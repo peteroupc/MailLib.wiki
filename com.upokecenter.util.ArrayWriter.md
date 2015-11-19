@@ -1,6 +1,6 @@
 # com.upokecenter.util.ArrayWriter
 
-    public final class ArrayWriter extends Object implements IWriter
+    public final class ArrayWriter extends java.lang.Object implements IWriter
 
 A growable array of bytes.
 ## Methods
@@ -77,8 +77,8 @@ Not documented yet.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>src</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>src</code> is null.
 
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+* <code>java.lang.IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
  than 0 or greater than <code>src</code> 's length, or <code>src</code> 's
  length minus <code>offset</code> is less than <code>length</code>.

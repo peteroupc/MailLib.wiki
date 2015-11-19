@@ -1,64 +1,64 @@
 # com.upokecenter.mail.NamedAddress
 
-    public class NamedAddress extends Object
+    public class NamedAddress extends java.lang.Object
 
 Represents an email address and a name for that address.
 ## Methods
 
-* `NamedAddress(String address)`<br>
+* `NamedAddress(java.lang.String address)`<br>
  Initializes a new instance of the NamedAddress class.
-* `NamedAddress(String displayName,
+* `NamedAddress(java.lang.String displayName,
             Address address)`<br>
  Initializes a new instance of the NamedAddress class.
-* `NamedAddress(String groupName,
-            List<NamedAddress> mailboxes)`<br>
+* `NamedAddress(java.lang.String groupName,
+            java.util.List<NamedAddress> mailboxes)`<br>
  Initializes a new instance of the NamedAddress class.
-* `NamedAddress(String displayName,
-            String address)`<br>
+* `NamedAddress(java.lang.String displayName,
+            java.lang.String address)`<br>
  Initializes a new instance of the NamedAddress class using the given display
  name and email address.
-* `NamedAddress(String displayName,
-            String localPart,
-            String domain)`<br>
+* `NamedAddress(java.lang.String displayName,
+            java.lang.String localPart,
+            java.lang.String domain)`<br>
  Initializes a new instance of the NamedAddress class using the given name
  and an email address made up of its local part and domain.
 * `Address getAddress()`<br>
  Gets the email address associated with this object.
-* `List<NamedAddress> getGroupAddresses()`<br>
+* `java.util.List<NamedAddress> getGroupAddresses()`<br>
  Gets a read-only list of addresses that make up the group, if this object
  represents a group, or an empty list otherwise.
-* `String getName()`<br>
+* `java.lang.String getName()`<br>
  Gets the display name for this email address.
 * `boolean isGroup()`<br>
  Gets a value indicating whether this represents a group of addresses rather
  than a single address.
-* `String toString()`<br>
+* `java.lang.String toString()`<br>
  Converts this object to a text string.
 
 ## Constructors
 
-* `NamedAddress(String address)`<br>
+* `NamedAddress(java.lang.String address)`<br>
  Initializes a new instance of the NamedAddress class.
-* `NamedAddress(String displayName,
+* `NamedAddress(java.lang.String displayName,
             Address address)`<br>
  Initializes a new instance of the NamedAddress class.
-* `NamedAddress(String groupName,
-            List<NamedAddress> mailboxes)`<br>
+* `NamedAddress(java.lang.String groupName,
+            java.util.List<NamedAddress> mailboxes)`<br>
  Initializes a new instance of the NamedAddress class.
-* `NamedAddress(String displayName,
-            String address)`<br>
+* `NamedAddress(java.lang.String displayName,
+            java.lang.String address)`<br>
  Initializes a new instance of the NamedAddress class using the given display
  name and email address.
-* `NamedAddress(String displayName,
-            String localPart,
-            String domain)`<br>
+* `NamedAddress(java.lang.String displayName,
+            java.lang.String localPart,
+            java.lang.String domain)`<br>
  Initializes a new instance of the NamedAddress class using the given name
  and an email address made up of its local part and domain.
 
 ## Method Details
 
 ### NamedAddress
-    public NamedAddress(String address)
+    public NamedAddress(java.lang.String address)
 Initializes a new instance of the NamedAddress class.
 
 **Parameters:**
@@ -67,10 +67,10 @@ Initializes a new instance of the NamedAddress class.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>address</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>address</code> is null.
 
 ### NamedAddress
-    public NamedAddress(String displayName, String address)
+    public NamedAddress(java.lang.String displayName, java.lang.String address)
 Initializes a new instance of the NamedAddress class using the given display
  name and email address.
 
@@ -82,10 +82,10 @@ Initializes a new instance of the NamedAddress class using the given display
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>address</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>address</code> is null.
 
 ### NamedAddress
-    public NamedAddress(String displayName, Address address)
+    public NamedAddress(java.lang.String displayName, Address address)
 Initializes a new instance of the NamedAddress class.
 
 **Parameters:**
@@ -96,10 +96,10 @@ Initializes a new instance of the NamedAddress class.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>address</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>address</code> is null.
 
 ### NamedAddress
-    public NamedAddress(String displayName, String localPart, String domain)
+    public NamedAddress(java.lang.String displayName, java.lang.String localPart, java.lang.String domain)
 Initializes a new instance of the NamedAddress class using the given name
  and an email address made up of its local part and domain.
 
@@ -113,10 +113,10 @@ Initializes a new instance of the NamedAddress class using the given name
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>localPart</code> or <code>domain</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>localPart</code> or <code>domain</code> is null.
 
 ### NamedAddress
-    public NamedAddress(String groupName, List<NamedAddress> mailboxes)
+    public NamedAddress(java.lang.String groupName, java.util.List<NamedAddress> mailboxes)
 Initializes a new instance of the NamedAddress class.
 
 **Parameters:**
@@ -127,10 +127,10 @@ Initializes a new instance of the NamedAddress class.
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>groupName</code> or <code>mailboxes</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>groupName</code> or <code>mailboxes</code> is null.
 
 ### getName
-    public final String getName()
+    public final java.lang.String getName()
 Gets the display name for this email address.
 
 **Returns:**
@@ -155,19 +155,19 @@ Gets a value indicating whether this represents a group of addresses rather
 * True if this represents a group of addresses; otherwise, false.
 
 ### toString
-    public String toString()
+    public java.lang.String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
 
 **Returns:**
 
 * A string representation of this object.
 
 ### getGroupAddresses
-    public final List<NamedAddress> getGroupAddresses()
+    public final java.util.List<NamedAddress> getGroupAddresses()
 Gets a read-only list of addresses that make up the group, if this object
  represents a group, or an empty list otherwise.
 

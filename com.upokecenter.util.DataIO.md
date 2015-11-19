@@ -1,6 +1,6 @@
 # com.upokecenter.util.DataIO
 
-    public final class DataIO extends Object
+    public final class DataIO extends java.lang.Object
 
 Convenience class that contains static methods for wrapping byte arrays and
  streams into byte readers and byte writers.
@@ -12,12 +12,12 @@ Convenience class that contains static methods for wrapping byte arrays and
            int offset,
            int length)`<br>
  Wraps a portion of a byte array into a byte reader object.
-* `static IByteReader ToTransform(InputStream input)`<br>
+* `static IByteReader ToTransform(java.io.InputStream input)`<br>
  Wraps an input stream into a reader object.
 * `static IWriter ToWriter(IByteWriter output)`<br>
  Wraps a byte writer (one that only implements a ReadByte method) to a writer
  (one that also implements a three-parameter Read method.)
-* `static IWriter ToWriter(OutputStream output)`<br>
+* `static IWriter ToWriter(java.io.OutputStream output)`<br>
  Wraps an output stream into a writer object.
 
 ## Method Details
@@ -41,7 +41,7 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### ToTransform
     public static IByteReader ToTransform(byte[] bytes, int offset, int length)
@@ -68,14 +68,14 @@ Wraps a portion of a byte array into a byte reader object. <p>In the .NET
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>bytes</code> is null.
 
-* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+* <code>java.lang.IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
  than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
  length minus <code>offset</code> is less than <code>length</code>.
 
 ### ToTransform
-    public static IByteReader ToTransform(InputStream input)
+    public static IByteReader ToTransform(java.io.InputStream input)
 Wraps an input stream into a reader object. If an IOException is thrown by
  the input stream, the reader object throws IllegalStateException
  instead. <p>In the .NET implementation, this method is implemented as
@@ -94,10 +94,10 @@ Wraps an input stream into a reader object. If an IOException is thrown by
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>input</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>input</code> is null.
 
 ### ToWriter
-    public static IWriter ToWriter(OutputStream output) throws IOException
+    public static IWriter ToWriter(java.io.OutputStream output) throws java.io.IOException
 Wraps an output stream into a writer object. If an IOException is thrown by
  the input stream, the writer object throws IllegalStateException
  instead. <p>In the .NET implementation, this method is implemented as
@@ -116,12 +116,12 @@ Wraps an output stream into a writer object. If an IOException is thrown by
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>output</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>output</code> is null.
 
-* <code>IOException</code>
+* <code>java.io.IOException</code>
 
 ### ToWriter
-    public static IWriter ToWriter(IByteWriter output) throws IOException
+    public static IWriter ToWriter(IByteWriter output) throws java.io.IOException
 Wraps a byte writer (one that only implements a ReadByte method) to a writer
  (one that also implements a three-parameter Read method.) <p>In the
  .NET implementation, this method is implemented as an extension
@@ -140,6 +140,6 @@ Wraps a byte writer (one that only implements a ReadByte method) to a writer
 
 **Throws:**
 
-* <code>NullPointerException</code> - The parameter <code>output</code> is null.
+* <code>java.lang.NullPointerException</code> - The parameter <code>output</code> is null.
 
-* <code>IOException</code>
+* <code>java.io.IOException</code>
