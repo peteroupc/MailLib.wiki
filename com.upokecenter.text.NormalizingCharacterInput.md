@@ -1,6 +1,6 @@
 # com.upokecenter.text.NormalizingCharacterInput
 
-    public final class NormalizingCharacterInput extends java.lang.Object implements ICharacterInput
+    public final class NormalizingCharacterInput extends Object implements ICharacterInput
 
 <p>A character input class that implements the Unicode normalization
  algorithm and contains methods and functionality to test and convert
@@ -49,50 +49,50 @@
 * `NormalizingCharacterInput(ICharacterInput stream,
                          Normalization form)`<br>
  Initializes a new instance of the NormalizingCharacterInput class.
-* `NormalizingCharacterInput(java.util.List<java.lang.Integer> characterList)`<br>
+* `NormalizingCharacterInput(List<Integer> characterList)`<br>
  Initializes a new instance of the NormalizingCharacterInput class using
  Normalization Form C.
-* `NormalizingCharacterInput(java.util.List<java.lang.Integer> characterList,
+* `NormalizingCharacterInput(List<Integer> characterList,
                          Normalization form)`<br>
  Initializes a new instance of the NormalizingCharacterInput class using the
  given normalization form.
-* `NormalizingCharacterInput(java.lang.String str)`<br>
+* `NormalizingCharacterInput(String str)`<br>
  Initializes a new instance of the NormalizingCharacterInput class using
  Normalization Form C.
-* `NormalizingCharacterInput(java.lang.String str,
+* `NormalizingCharacterInput(String str,
                          int index,
                          int length,
                          Normalization form)`<br>
  Initializes a new instance of the NormalizingCharacterInput class.
-* `NormalizingCharacterInput(java.lang.String str,
+* `NormalizingCharacterInput(String str,
                          Normalization form)`<br>
  Initializes a new instance of the NormalizingCharacterInput class.
-* `static java.util.List<java.lang.Integer> GetChars(ICharacterInput str,
+* `static List<Integer> GetChars(ICharacterInput str,
         Normalization form)`<br>
- Not documented yet.
-* `static java.util.List<java.lang.Integer> GetChars(java.lang.String str,
+ Gets a list of normalized code points after reading from a character stream.
+* `static List<Integer> GetChars(String str,
         Normalization form)`<br>
- Not documented yet.
+ Gets a list of normalized code points after reading from a string.
 * `static boolean IsNormalized(ICharacterInput chars,
             Normalization form)`<br>
- Not documented yet.
-* `static boolean IsNormalized(java.util.List<java.lang.Integer> charList,
+ Determines whether the text provided by a character input is normalized.
+* `static boolean IsNormalized(List<Integer> charList,
             Normalization form)`<br>
  Determines whether the given list of characters is in the given Unicode
  normalization form.
-* `static boolean IsNormalized(java.lang.String str,
+* `static boolean IsNormalized(String str,
             Normalization form)`<br>
  Determines whether the given string is in the given Unicode normalization
  form.
-* `static java.lang.String Normalize(java.lang.String str,
+* `static String Normalize(String str,
          Normalization form)`<br>
  Converts a string to the given Unicode normalization form.
 * `int Read(int[] chars,
     int index,
     int length)`<br>
- Not documented yet.
+ Reads a sequence of Unicode code points from a data source.
 * `int ReadChar()`<br>
- Not documented yet.
+ Reads a Unicode character from a data source.
 
 ## Constructors
 
@@ -102,44 +102,45 @@
 * `NormalizingCharacterInput(ICharacterInput stream,
                          Normalization form)`<br>
  Initializes a new instance of the NormalizingCharacterInput class.
-* `NormalizingCharacterInput(java.util.List<java.lang.Integer> characterList)`<br>
+* `NormalizingCharacterInput(List<Integer> characterList)`<br>
  Initializes a new instance of the NormalizingCharacterInput class using
  Normalization Form C.
-* `NormalizingCharacterInput(java.util.List<java.lang.Integer> characterList,
+* `NormalizingCharacterInput(List<Integer> characterList,
                          Normalization form)`<br>
  Initializes a new instance of the NormalizingCharacterInput class using the
  given normalization form.
-* `NormalizingCharacterInput(java.lang.String str)`<br>
+* `NormalizingCharacterInput(String str)`<br>
  Initializes a new instance of the NormalizingCharacterInput class using
  Normalization Form C.
-* `NormalizingCharacterInput(java.lang.String str,
+* `NormalizingCharacterInput(String str,
                          int index,
                          int length,
                          Normalization form)`<br>
  Initializes a new instance of the NormalizingCharacterInput class.
-* `NormalizingCharacterInput(java.lang.String str,
+* `NormalizingCharacterInput(String str,
                          Normalization form)`<br>
  Initializes a new instance of the NormalizingCharacterInput class.
 
 ## Method Details
 
 ### NormalizingCharacterInput
-    public NormalizingCharacterInput(java.util.List<java.lang.Integer> characterList)
+    public NormalizingCharacterInput(List<Integer> characterList)
 Initializes a new instance of the NormalizingCharacterInput class using
  Normalization Form C.
 
 **Parameters:**
 
-* <code>characterList</code> - An List object.
+* <code>characterList</code> - A list of Unicode code points specifying the text to
+ normalize.
 
 ### NormalizingCharacterInput
-    public NormalizingCharacterInput(java.lang.String str)
+    public NormalizingCharacterInput(String str)
 Initializes a new instance of the NormalizingCharacterInput class using
  Normalization Form C.
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A string specifying the text to normalize.
 
 ### NormalizingCharacterInput
     public NormalizingCharacterInput(ICharacterInput input)
@@ -151,7 +152,7 @@ Initializes a new instance of the NormalizingCharacterInput class using
 * <code>input</code> - An ICharacterInput object.
 
 ### NormalizingCharacterInput
-    public NormalizingCharacterInput(java.util.List<java.lang.Integer> characterList, Normalization form)
+    public NormalizingCharacterInput(List<Integer> characterList, Normalization form)
 Initializes a new instance of the NormalizingCharacterInput class using the
  given normalization form.
 
@@ -159,14 +160,15 @@ Initializes a new instance of the NormalizingCharacterInput class using the
 
 * <code>characterList</code> - An List object.
 
-* <code>form</code> - A Normalization object.
+* <code>form</code> - Specifies the normalization form to use when normalizing the
+ text.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>characterList</code> is null.
+* <code>NullPointerException</code> - The parameter <code>characterList</code> is null.
 
 ### NormalizingCharacterInput
-    public NormalizingCharacterInput(java.lang.String str, int index, int length, Normalization form)
+    public NormalizingCharacterInput(String str, int index, int length, Normalization form)
 Initializes a new instance of the NormalizingCharacterInput class. Uses a
  portion of a string as the input.
 
@@ -178,17 +180,19 @@ Initializes a new instance of the NormalizingCharacterInput class. Uses a
 
 * <code>length</code> - A 32-bit signed integer. (2).
 
-* <code>form</code> - A Normalization object.
+* <code>form</code> - Specifies the normalization form to use when normalizing the
+ text.
 
 ### NormalizingCharacterInput
-    public NormalizingCharacterInput(java.lang.String str, Normalization form)
+    public NormalizingCharacterInput(String str, Normalization form)
 Initializes a new instance of the NormalizingCharacterInput class.
 
 **Parameters:**
 
 * <code>str</code> - A string object.
 
-* <code>form</code> - A Normalization object.
+* <code>form</code> - Specifies the normalization form to use when normalizing the
+ text.
 
 ### NormalizingCharacterInput
     public NormalizingCharacterInput(ICharacterInput stream, Normalization form)
@@ -198,64 +202,68 @@ Initializes a new instance of the NormalizingCharacterInput class.
 
 * <code>stream</code> - An ICharacterInput object.
 
-* <code>form</code> - A Normalization object.
+* <code>form</code> - Specifies the normalization form to use when normalizing the
+ text.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
 ### GetChars
-    public static java.util.List<java.lang.Integer> GetChars(java.lang.String str, Normalization form)
-Not documented yet.
+    public static List<Integer> GetChars(String str, Normalization form)
+Gets a list of normalized code points after reading from a string.
 
 **Parameters:**
 
 * <code>str</code> - A string object.
 
-* <code>form</code> - A Normalization object.
+* <code>form</code> - Specifies the normalization form to use when normalizing the
+ text.
 
 **Returns:**
 
-* A list of Unicode characters.
+* A list of the normalized Unicode characters.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### GetChars
-    public static java.util.List<java.lang.Integer> GetChars(ICharacterInput str, Normalization form)
-Not documented yet.
+    public static List<Integer> GetChars(ICharacterInput str, Normalization form)
+Gets a list of normalized code points after reading from a character stream.
 
 **Parameters:**
 
-* <code>str</code> - An ICharacterInput object.
+* <code>str</code> - An object that implements a stream of Unicode characters.
 
-* <code>form</code> - A Normalization object.
+* <code>form</code> - Specifies the normalization form to use when normalizing the
+ text.
 
 **Returns:**
 
-* A list of Unicode characters.
+* A list of the normalized Unicode characters.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### IsNormalized
     public static boolean IsNormalized(ICharacterInput chars, Normalization form)
-Not documented yet.
+Determines whether the text provided by a character input is normalized.
 
 **Parameters:**
 
-* <code>chars</code> - An ICharacterInput object.
+* <code>chars</code> - A object that implements a streamable character input.
 
-* <code>form</code> - A Normalization object.
+* <code>form</code> - Specifies the normalization form to use when normalizing the
+ text.
 
 **Returns:**
 
-* A Boolean object.
+* True if the text is normalized; otherwise, false.
 
 ### Normalize
-    public static java.lang.String Normalize(java.lang.String str, Normalization form)
+    public static String Normalize(String str, Normalization form)
 Converts a string to the given Unicode normalization form.
 
 **Parameters:**
@@ -270,10 +278,10 @@ Converts a string to the given Unicode normalization form.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### IsNormalized
-    public static boolean IsNormalized(java.lang.String str, Normalization form)
+    public static boolean IsNormalized(String str, Normalization form)
 Determines whether the given string is in the given Unicode normalization
  form.
 
@@ -281,7 +289,8 @@ Determines whether the given string is in the given Unicode normalization
 
 * <code>str</code> - An arbitrary string.
 
-* <code>form</code> - A Normalization object.
+* <code>form</code> - Specifies the normalization form to use when normalizing the
+ text.
 
 **Returns:**
 
@@ -289,15 +298,16 @@ Determines whether the given string is in the given Unicode normalization
  otherwise, false.
 
 ### IsNormalized
-    public static boolean IsNormalized(java.util.List<java.lang.Integer> charList, Normalization form)
+    public static boolean IsNormalized(List<Integer> charList, Normalization form)
 Determines whether the given list of characters is in the given Unicode
  normalization form.
 
 **Parameters:**
 
-* <code>charList</code> - An List object.
+* <code>charList</code> - A list of Unicode code points.
 
-* <code>form</code> - A Normalization object.
+* <code>form</code> - Specifies the normalization form to use when normalizing the
+ text.
 
 **Returns:**
 
@@ -306,11 +316,11 @@ Determines whether the given list of characters is in the given Unicode
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>charList</code> is null.
+* <code>NullPointerException</code> - The parameter <code>charList</code> is null.
 
 ### ReadChar
     public int ReadChar()
-Not documented yet.
+Reads a Unicode character from a data source.
 
 **Specified by:**
 
@@ -318,11 +328,12 @@ Not documented yet.
 
 **Returns:**
 
-* A 32-bit signed integer.
+* Either a Unicode code point (from 0-0xd7ff or from 0xe000 to
+ 0x10ffff), or the value -1 indicating the end of the source.
 
 ### Read
     public int Read(int[] chars, int index, int length)
-Not documented yet.
+Reads a sequence of Unicode code points from a data source.
 
 **Specified by:**
 
@@ -330,17 +341,22 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>chars</code> - An array of 32-bit unsigned integers.
+* <code>chars</code> - Output buffer.
 
-* <code>index</code> - A 32-bit signed integer. (2).
+* <code>index</code> - A 32-bit signed integer.
 
-* <code>length</code> - A 32-bit signed integer. (3).
+* <code>length</code> - Another 32-bit signed integer.
 
 **Returns:**
 
-* A 32-bit signed integer.
+* The number of Unicode code points read, or 0 if the end of the
+ source is reached.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>chars</code> or "this.buffer"
- is null.
+* <code>NullPointerException</code> - The parameter <code>chars</code> or
+ "this.buffer" is null.
+
+* <code>IllegalArgumentException</code> - Either "index" or "length" is less than 0
+ or greater than "chars"'s length, or "chars"'s length minus "index"
+ is less than "length".

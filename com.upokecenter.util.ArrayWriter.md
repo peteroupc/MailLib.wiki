@@ -1,6 +1,6 @@
 # com.upokecenter.util.ArrayWriter
 
-    public final class ArrayWriter extends java.lang.Object implements IWriter
+    public final class ArrayWriter extends Object implements IWriter
 
 A growable array of bytes.
 ## Methods
@@ -14,9 +14,9 @@ A growable array of bytes.
 * `void write(byte[] src,
      int offset,
      int length)`<br>
- Not documented yet.
+ Writes a series of bytes to the array.
 * `void write(int byteValue)`<br>
- Not documented yet.
+ Writes an 8-bit byte to the array.
 
 ## Constructors
 
@@ -48,7 +48,7 @@ Generates an array of all bytes written so far to it.
 
 ### write
     public void write(int byteValue)
-Not documented yet.
+Writes an 8-bit byte to the array.
 
 **Specified by:**
 
@@ -60,7 +60,7 @@ Not documented yet.
 
 ### write
     public void write(byte[] src, int offset, int length)
-Not documented yet.
+Writes a series of bytes to the array.
 
 **Specified by:**
 
@@ -77,8 +77,8 @@ Not documented yet.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>src</code> is null.
+* <code>NullPointerException</code> - The parameter <code>src</code> is null.
 
-* <code>java.lang.IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
  than 0 or greater than <code>src</code> 's length, or <code>src</code> 's
  length minus <code>offset</code> is less than <code>length</code>.

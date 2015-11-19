@@ -1,6 +1,6 @@
 # com.upokecenter.text.Normalizer
 
-    @Deprecated public final class Normalizer extends java.lang.Object
+    @Deprecated public final class Normalizer extends Object
 
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 <div class='block'><span class='deprecationComment'>Use NormalizingCharacterInput instead; that class is much more flexible than
@@ -8,32 +8,32 @@
 
 ## Methods
 
-* `Normalizer(java.lang.String str,
+* `Normalizer(String str,
           Normalization form)`<br>
  Deprecated.  Initializes a new instance of the Normalizer class.
-* `static boolean IsNormalized(java.lang.String str,
+* `static boolean IsNormalized(String str,
             Normalization form)`<br>
- Deprecated.  Not documented yet.
-* `static java.lang.String Normalize(java.lang.String str,
+ Deprecated.  Returns whether this string is normalized.
+* `static String Normalize(String str,
          Normalization form)`<br>
  Deprecated.  Converts a string to the given Unicode normalization form.
 * `int Read(int[] chars,
     int index,
     int length)`<br>
- Deprecated.  Not documented yet.
+ Deprecated.  Reads a sequence of Unicode code points from a data source.
 * `int ReadChar()`<br>
- Deprecated.  Not documented yet.
+ Deprecated.  Reads a Unicode character from a data source.
 
 ## Constructors
 
-* `Normalizer(java.lang.String str,
+* `Normalizer(String str,
           Normalization form)`<br>
  Deprecated.  Initializes a new instance of the Normalizer class.
 
 ## Method Details
 
 ### Normalizer
-    public Normalizer(java.lang.String str, Normalization form)
+    public Normalizer(String str, Normalization form)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
@@ -43,7 +43,7 @@
 * <code>form</code> - A Normalization object.
 
 ### Normalizer
-    public Normalizer(java.lang.String str, Normalization form)
+    public Normalizer(String str, Normalization form)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
@@ -53,7 +53,7 @@
 * <code>form</code> - A Normalization object.
 
 ### Normalize
-    public static java.lang.String Normalize(java.lang.String str, Normalization form)
+    public static String Normalize(String str, Normalization form)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
@@ -68,21 +68,21 @@
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### IsNormalized
-    public static boolean IsNormalized(java.lang.String str, Normalization form)
+    public static boolean IsNormalized(String str, Normalization form)
 <span class='deprecatedLabel'>Deprecated.</span>&nbsp;
 
 **Parameters:**
 
-* <code>str</code> - Not documented yet.
+* <code>str</code> - The string to check.
 
 * <code>form</code> - A Normalization object.
 
 **Returns:**
 
-* A Boolean object.
+* True if this string is normalized; otherwise, false.
 
 ### ReadChar
     public int ReadChar()
@@ -90,7 +90,8 @@
 
 **Returns:**
 
-* A 32-bit signed integer.
+* Either a Unicode code point (from 0-0xd7ff or from 0xe000 to
+ 0x10ffff), or the value -1 indicating the end of the source.
 
 ### Read
     public int Read(int[] chars, int index, int length)
@@ -98,16 +99,21 @@
 
 **Parameters:**
 
-* <code>chars</code> - An array of 32-bit unsigned integers.
+* <code>chars</code> - Output buffer.
 
-* <code>index</code> - A 32-bit signed integer. (2).
+* <code>index</code> - Index in the output buffer to start writing to.
 
-* <code>length</code> - A 32-bit signed integer. (3).
+* <code>length</code> - Maximum number of code points to write.
 
 **Returns:**
 
-* A 32-bit signed integer.
+* The number of Unicode code points read, or 0 if the end of the
+ source is reached.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>chars</code> is null.
+* <code>IllegalArgumentException</code> - Either "index" or "length" is less than 0
+ or greater than "chars"'s length, or "chars"'s length minus "index"
+ is less than "length".
+
+* <code>NullPointerException</code> - The parameter "chars" is null.

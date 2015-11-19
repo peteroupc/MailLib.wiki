@@ -1,6 +1,6 @@
 # com.upokecenter.mail.Message
 
-    public final class Message extends java.lang.Object
+    public final class Message extends Object
 
 <p>Represents an email message, and contains methods and properties for
  accessing and modifying email message data. This class implements the
@@ -58,77 +58,77 @@
  text and have an artificial From address.
 * `Message(byte[] bytes)`<br>
  Initializes a new instance of the Message class.
-* `Message(java.io.InputStream stream)`<br>
+* `Message(InputStream stream)`<br>
  Initializes a new instance of the Message class.
-* `Message AddHeader(java.util.Map.Entry<java.lang.String,java.lang.String> header)`<br>
- Not documented yet.
-* `Message AddHeader(java.lang.String name,
-         java.lang.String value)`<br>
- Not documented yet.
-* `java.lang.String Generate()`<br>
+* `Message AddHeader(Map.Entry<String,String> header)`<br>
+ Adds a header field to the end of the message's header.
+* `Message AddHeader(String name,
+         String value)`<br>
+ Adds a header field to the end of the message's header.
+* `String Generate()`<br>
  Generates this message's data in text form.
-* `java.util.List<NamedAddress> getBccAddresses()`<br>
+* `List<NamedAddress> getBccAddresses()`<br>
  Gets a list of addresses found in the BCC header field or fields.
 * `byte[] GetBody()`<br>
  Gets the byte array for this message's body.
 * `Message GetBodyMessage()`<br>
  Returns the mail message contained in this message's body.
-* `java.lang.String getBodyString()`<br>
+* `String getBodyString()`<br>
  Gets the body of this message as a Unicode string.
-* `java.util.List<NamedAddress> getCCAddresses()`<br>
+* `List<NamedAddress> getCCAddresses()`<br>
  Gets a list of addresses found in the CC header field or fields.
 * `ContentDisposition getContentDisposition()`<br>
  Gets this message's content disposition.
 * `MediaType getContentType()`<br>
  Gets this message's media type.
-* `java.lang.String getFileName()`<br>
+* `String getFileName()`<br>
  Gets a filename suggested by this message for saving the message's body to a
  file.
-* `java.util.List<NamedAddress> getFromAddresses()`<br>
+* `List<NamedAddress> getFromAddresses()`<br>
  Gets a list of addresses found in the From header field or fields.
-* `java.util.Map.Entry<java.lang.String,java.lang.String> GetHeader(int index)`<br>
- Not documented yet.
-* `java.lang.String GetHeader(java.lang.String name)`<br>
+* `Map.Entry<String,String> GetHeader(int index)`<br>
+ Gets the name and value of a header field by index.
+* `String GetHeader(String name)`<br>
  Gets the first instance of the header field with the specified name,
  comparing the field name in an ASCII case-insensitive manner.
-* `java.util.List<java.util.Map.Entry<java.lang.String,java.lang.String>> getHeaderFields()`<br>
+* `List<Map.Entry<String,String>> getHeaderFields()`<br>
  Gets a snapshot of the header fields of this message, in the order they were
  added.
-* `java.util.List<Message> getParts()`<br>
+* `List<Message> getParts()`<br>
  Gets a list of all the parts of this message.
-* `java.lang.String getSubject()`<br>
+* `String getSubject()`<br>
  Gets this message's subject.
-* `java.util.List<NamedAddress> getToAddresses()`<br>
+* `List<NamedAddress> getToAddresses()`<br>
  Gets a list of addresses found in the To header field or fields.
 * `Message RemoveHeader(int index)`<br>
- Not documented yet.
-* `Message RemoveHeader(java.lang.String name)`<br>
+ Removes a header field by index.
+* `Message RemoveHeader(String name)`<br>
  Removes all instances of the given header field from this message.
 * `void SetBody(byte[] bytes)`<br>
  Sets the body of this message to the given byte array.
 * `void setContentDisposition(ContentDisposition value)`<br>
 * `void setContentType(MediaType value)`<br>
 * `Message SetHeader(int index,
-         java.util.Map.Entry<java.lang.String,java.lang.String> header)`<br>
- Not documented yet.
+         Map.Entry<String,String> header)`<br>
+ Sets the name and value of a header field by index.
 * `Message SetHeader(int index,
-         java.lang.String value)`<br>
- Not documented yet.
+         String value)`<br>
+ Sets the value of a header field by index without changing its name.
 * `Message SetHeader(int index,
-         java.lang.String name,
-         java.lang.String value)`<br>
- Not documented yet.
-* `Message SetHeader(java.lang.String name,
-         java.lang.String value)`<br>
+         String name,
+         String value)`<br>
+ Sets the name and value of a header field by index.
+* `Message SetHeader(String name,
+         String value)`<br>
  Sets the value of this message's header field.
-* `Message SetHtmlBody(java.lang.String str)`<br>
+* `Message SetHtmlBody(String str)`<br>
  Sets the body of this message to the specified string in HTML format.
-* `void setSubject(java.lang.String value)`<br>
-* `Message SetTextAndHtml(java.lang.String text,
-              java.lang.String html)`<br>
+* `void setSubject(String value)`<br>
+* `Message SetTextAndHtml(String text,
+              String html)`<br>
  Sets the body of this message to a multipart body with plain text and HTML
  versions of the same message.
-* `Message SetTextBody(java.lang.String str)`<br>
+* `Message SetTextBody(String str)`<br>
  Sets the body of this message to the specified plain text string.
 
 ## Constructors
@@ -138,13 +138,13 @@
  text and have an artificial From address.
 * `Message(byte[] bytes)`<br>
  Initializes a new instance of the Message class.
-* `Message(java.io.InputStream stream)`<br>
+* `Message(InputStream stream)`<br>
  Initializes a new instance of the Message class.
 
 ## Method Details
 
 ### Message
-    public Message(java.io.InputStream stream)
+    public Message(InputStream stream)
 Initializes a new instance of the Message class. Reads from the given InputStream
  object to initialize the message.
 
@@ -154,7 +154,7 @@ Initializes a new instance of the Message class. Reads from the given InputStrea
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>stream</code> is null.
+* <code>NullPointerException</code> - The parameter <code>stream</code> is null.
 
 ### Message
     public Message(byte[] bytes)
@@ -167,14 +167,14 @@ Initializes a new instance of the Message class. Reads from the given byte
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bytes</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### Message
     public Message()
 Initializes a new instance of the Message class The message will be plain
  text and have an artificial From address.
 ### getParts
-    public final java.util.List<Message> getParts()
+    public final List<Message> getParts()
 Gets a list of all the parts of this message. This list is editable. This
  will only be used if the message is a multipart message.
 
@@ -184,7 +184,7 @@ Gets a list of all the parts of this message. This list is editable. This
  will only be used if the message is a multipart message.
 
 ### getHeaderFields
-    public final java.util.List<java.util.Map.Entry<java.lang.String,java.lang.String>> getHeaderFields()
+    public final List<Map.Entry<String,String>> getHeaderFields()
 Gets a snapshot of the header fields of this message, in the order they were
  added. For each item in the list, the key is the header field's name
  and the value is its value.
@@ -194,112 +194,88 @@ Gets a snapshot of the header fields of this message, in the order they were
 * A snapshot of the header fields of this message.
 
 ### GetHeader
-    public java.util.Map.Entry<java.lang.String,java.lang.String> GetHeader(int index)
-Not documented yet.
+    public Map.Entry<String,String> GetHeader(int index)
+Gets the name and value of a header field by index.
 
 **Parameters:**
 
-* <code>index</code> - A 32-bit signed integer.
+* <code>index</code> - Zero-based index of the header field to get.
 
 **Returns:**
 
-* A Map.Entry(string, string) object.
+* A Map.Entry object. The key is the name of the header field, such
+ as "From" or "Content-ID". The value is the header field's value.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
+ number of header fields.
 
 ### RemoveHeader
     public Message RemoveHeader(int index)
-Not documented yet.
+Removes a header field by index.
 
 **Parameters:**
 
-* <code>index</code> - A 32-bit signed integer.
+* <code>index</code> - Zero-based index of the header field to set.
 
 **Returns:**
 
-* A Message object.
-
-### AddHeader
-    public Message AddHeader(java.util.Map.Entry<java.lang.String,java.lang.String> header)
-Not documented yet.
-
-**Parameters:**
-
-* <code>header</code> - A Map.Entry object.
-
-**Returns:**
-
-* A Message object.
-
-### AddHeader
-    public Message AddHeader(java.lang.String name, java.lang.String value)
-Not documented yet.
-
-**Parameters:**
-
-* <code>name</code> - A string object.
-
-* <code>value</code> - Another string object.
-
-**Returns:**
-
-* A Message object.
-
-### SetHeader
-    public Message SetHeader(int index, java.util.Map.Entry<java.lang.String,java.lang.String> header)
-Not documented yet.
-
-**Parameters:**
-
-* <code>index</code> - A 32-bit signed integer.
-
-* <code>header</code> - A Map.Entry object.
-
-**Returns:**
-
-* A Message object.
+* This instance.
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - "Value" is 0 or at least the
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
  number of header fields.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
- number of header fields.
-
-* <code>java.lang.NullPointerException</code> - The key or value of <code>header</code> is null.
-
-### SetHeader
-    public Message SetHeader(int index, java.lang.String name, java.lang.String value)
-Not documented yet.
+### AddHeader
+    public Message AddHeader(Map.Entry<String,String> header)
+Adds a header field to the end of the message's header.
 
 **Parameters:**
 
-* <code>index</code> - Zero-based index of the header to set.
-
-* <code>name</code> - A string object.
-
-* <code>value</code> - Another string object.
+* <code>header</code> - A Map.Entry object. The key is the name of the header
+ field, such as "From" or "Content-ID". The value is the header
+ field's value.
 
 **Returns:**
 
-* A Message object.
+* This instance.
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
- number of header fields.
+* <code>NullPointerException</code> - The key or value of <code>header</code> is null.
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>name</code> or <code>value</code> is
+### AddHeader
+    public Message AddHeader(String name, String value)
+Adds a header field to the end of the message's header.
+
+**Parameters:**
+
+* <code>name</code> - Name of a header field, such as "From" or "Content-ID".
+
+* <code>value</code> - Value of the header field.
+
+**Returns:**
+
+* This instance.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>name</code> or <code>value</code> is
  null.
 
 ### SetHeader
-    public Message SetHeader(int index, java.lang.String value)
-Not documented yet.
+    public Message SetHeader(int index, Map.Entry<String,String> header)
+Sets the name and value of a header field by index.
 
 **Parameters:**
 
-* <code>index</code> - A 32-bit signed integer.
+* <code>index</code> - Zero-based index of the header field to set.
 
-* <code>value</code> - A string object.
+* <code>header</code> - A Map.Entry object. The key is the name of the header
+ field, such as "From" or "Content-ID". The value is the header
+ field's value.
 
 **Returns:**
 
@@ -307,10 +283,58 @@ Not documented yet.
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
  number of header fields.
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>value</code> is null.
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
+ number of header fields.
+
+* <code>NullPointerException</code> - The key or value of <code>header</code> is null.
+
+### SetHeader
+    public Message SetHeader(int index, String name, String value)
+Sets the name and value of a header field by index.
+
+**Parameters:**
+
+* <code>index</code> - Zero-based index of the header field to set.
+
+* <code>name</code> - Name of a header field, such as "From" or "Content-ID".
+
+* <code>value</code> - Value of the header field.
+
+**Returns:**
+
+* This instance.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
+ number of header fields.
+
+* <code>NullPointerException</code> - The parameter <code>name</code> or <code>value</code> is
+ null.
+
+### SetHeader
+    public Message SetHeader(int index, String value)
+Sets the value of a header field by index without changing its name.
+
+**Parameters:**
+
+* <code>index</code> - Zero-based index of the header field to set.
+
+* <code>value</code> - Value of the header field.
+
+**Returns:**
+
+* This instance.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
+ number of header fields.
+
+* <code>NullPointerException</code> - The parameter <code>value</code> is null.
 
 ### GetBody
     public byte[] GetBody()
@@ -330,10 +354,10 @@ Sets the body of this message to the given byte array.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>bytes</code> is null.
+* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
 ### SetTextBody
-    public Message SetTextBody(java.lang.String str)
+    public Message SetTextBody(String str)
 Sets the body of this message to the specified plain text string. The
  character sequences CR, LF, and CR/LF will be converted to CR/LF line
  breaks. Unpaired surrogate code points will be replaced with
@@ -349,10 +373,10 @@ Sets the body of this message to the specified plain text string. The
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### SetHtmlBody
-    public Message SetHtmlBody(java.lang.String str)
+    public Message SetHtmlBody(String str)
 Sets the body of this message to the specified string in HTML format. The
  character sequences CR, LF, and CR/LF will be converted to CR/LF line
  breaks. Unpaired surrogate code points will be replaced with
@@ -368,10 +392,10 @@ Sets the body of this message to the specified string in HTML format. The
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### SetTextAndHtml
-    public Message SetTextAndHtml(java.lang.String text, java.lang.String html)
+    public Message SetTextAndHtml(String text, String html)
 Sets the body of this message to a multipart body with plain text and HTML
  versions of the same message. The character sequences CR, LF, and
  CR/LF will be converted to CR/LF line breaks. Unpaired surrogate code
@@ -389,11 +413,11 @@ Sets the body of this message to a multipart body with plain text and HTML
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>text</code> or <code>html</code> is
+* <code>NullPointerException</code> - The parameter <code>text</code> or <code>html</code> is
  null.
 
 ### getFromAddresses
-    public final java.util.List<NamedAddress> getFromAddresses()
+    public final List<NamedAddress> getFromAddresses()
 Gets a list of addresses found in the From header field or fields.
 
 **Returns:**
@@ -401,7 +425,7 @@ Gets a list of addresses found in the From header field or fields.
 * A list of addresses found in the From header field or fields.
 
 ### getToAddresses
-    public final java.util.List<NamedAddress> getToAddresses()
+    public final List<NamedAddress> getToAddresses()
 Gets a list of addresses found in the To header field or fields.
 
 **Returns:**
@@ -409,7 +433,7 @@ Gets a list of addresses found in the To header field or fields.
 * A list of addresses found in the To header field or fields.
 
 ### getCCAddresses
-    public final java.util.List<NamedAddress> getCCAddresses()
+    public final List<NamedAddress> getCCAddresses()
 Gets a list of addresses found in the CC header field or fields.
 
 **Returns:**
@@ -417,7 +441,7 @@ Gets a list of addresses found in the CC header field or fields.
 * A list of addresses found in the CC header field or fields.
 
 ### getBccAddresses
-    public final java.util.List<NamedAddress> getBccAddresses()
+    public final List<NamedAddress> getBccAddresses()
 Gets a list of addresses found in the BCC header field or fields.
 
 **Returns:**
@@ -425,7 +449,7 @@ Gets a list of addresses found in the BCC header field or fields.
 * A list of addresses found in the BCC header field or fields.
 
 ### getSubject
-    public final java.lang.String getSubject()
+    public final String getSubject()
 Gets this message's subject.
 
 **Returns:**
@@ -433,9 +457,9 @@ Gets this message's subject.
 * This message's subject.
 
 ### setSubject
-    public final void setSubject(java.lang.String value)
+    public final void setSubject(String value)
 ### getBodyString
-    public final java.lang.String getBodyString()
+    public final String getBodyString()
 Gets the body of this message as a Unicode string.
 
 **Returns:**
@@ -444,7 +468,7 @@ Gets the body of this message as a Unicode string.
 
 **Throws:**
 
-* <code>java.lang.UnsupportedOperationException</code> - This message has no character encoding
+* <code>UnsupportedOperationException</code> - This message has no character encoding
  declared on it, or the character encoding is not supported.
 
 ### GetBodyMessage
@@ -466,7 +490,7 @@ Gets this message's media type.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - This value is being set and "value" is null.
+* <code>NullPointerException</code> - This value is being set and "value" is null.
 
 ### setContentType
     public final void setContentType(MediaType value)
@@ -482,7 +506,7 @@ Gets this message's content disposition. The content disposition specifies
 ### setContentDisposition
     public final void setContentDisposition(ContentDisposition value)
 ### getFileName
-    public final java.lang.String getFileName()
+    public final String getFileName()
 Gets a filename suggested by this message for saving the message's body to a
  file. For more information on the algorithm, see
  ContentDisposition.MakeFilename.
@@ -493,7 +517,7 @@ Gets a filename suggested by this message for saving the message's body to a
  filename suggested by the content type or content disposition.
 
 ### GetHeader
-    public java.lang.String GetHeader(java.lang.String name)
+    public String GetHeader(String name)
 Gets the first instance of the header field with the specified name,
  comparing the field name in an ASCII case-insensitive manner.
 
@@ -508,10 +532,10 @@ Gets the first instance of the header field with the specified name,
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - Name is null.
+* <code>NullPointerException</code> - Name is null.
 
 ### SetHeader
-    public Message SetHeader(java.lang.String name, java.lang.String value)
+    public Message SetHeader(String name, String value)
 Sets the value of this message's header field. If a header field with the
  same name exists, its value is replaced.
 
@@ -527,15 +551,15 @@ Sets the value of this message's header field. If a header field with the
 
 **Throws:**
 
-* <code>java.lang.IllegalArgumentException</code> - The header field name is too long or contains an
+* <code>IllegalArgumentException</code> - The header field name is too long or contains an
  invalid character, or the header field's value is syntactically
  invalid.
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>name</code> or <code>value</code> is
+* <code>NullPointerException</code> - The parameter <code>name</code> or <code>value</code> is
  null.
 
 ### RemoveHeader
-    public Message RemoveHeader(java.lang.String name)
+    public Message RemoveHeader(String name)
 Removes all instances of the given header field from this message. If this
  is a multipart message, the header field is not removed from its body
  part headers.
@@ -550,10 +574,10 @@ Removes all instances of the given header field from this message. If this
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>name</code> is null.
+* <code>NullPointerException</code> - The parameter <code>name</code> is null.
 
 ### Generate
-    public java.lang.String Generate()
+    public String Generate()
 Generates this message's data in text form. <p>The generated message will
  always be 7-bit ASCII, and the transfer encoding will always be 7bit,
  quoted-printable, or base64 (the declared transfer encoding for this

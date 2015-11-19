@@ -31,11 +31,11 @@ Reads a sequence of Unicode code points from a data source.
 
 * <code>chars</code> - Output buffer.
 
-* <code>index</code> - Index in the output buffer to start writing to.
-
-* <code>length</code> - Maximum number of code points to write.
-
 **Returns:**
 
 * The number of Unicode code points read, or 0 if the end of the
  source is reached.
+
+**Throws:**
+
+* <code>NullPointerException</code> - Should be thrown if "chars" is null.

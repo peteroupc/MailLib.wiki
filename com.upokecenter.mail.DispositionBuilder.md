@@ -1,6 +1,6 @@
 # com.upokecenter.mail.DispositionBuilder
 
-    public class DispositionBuilder extends java.lang.Object
+    public class DispositionBuilder extends Object
 
 Description of DispositionBuilder.
 ## Methods
@@ -9,26 +9,26 @@ Description of DispositionBuilder.
  Initializes a new instance of the DispositionBuilder class.
 * `DispositionBuilder(ContentDisposition mt)`<br>
  Initializes a new instance of the DispositionBuilder class.
-* `DispositionBuilder(java.lang.String type)`<br>
+* `DispositionBuilder(String type)`<br>
  Initializes a new instance of the DispositionBuilder class.
-* `java.lang.String getDispositionType()`<br>
+* `String getDispositionType()`<br>
  Gets this value's disposition type, such value, such as "inline" or
  "attachment".
 * `boolean isMultipart()`<br>
  Gets a value indicating whether this is a multipart media type.
 * `boolean isText()`<br>
  Gets a value indicating whether this is a text media type.
-* `DispositionBuilder RemoveParameter(java.lang.String name)`<br>
+* `DispositionBuilder RemoveParameter(String name)`<br>
  Removes a parameter from this content disposition.
-* `void setDispositionType(java.lang.String value)`<br>
-* `DispositionBuilder SetDispositionType(java.lang.String str)`<br>
+* `void setDispositionType(String value)`<br>
+* `DispositionBuilder SetDispositionType(String str)`<br>
  Sets the disposition type, such as "inline".
-* `DispositionBuilder SetParameter(java.lang.String name,
-            java.lang.String value)`<br>
+* `DispositionBuilder SetParameter(String name,
+            String value)`<br>
  Sets a parameter of this content disposition.
 * `ContentDisposition ToDisposition()`<br>
  Converts this object to an immutable ContentDisposition object.
-* `java.lang.String toString()`<br>
+* `String toString()`<br>
  Converts this object to a text string.
 
 ## Constructors
@@ -37,7 +37,7 @@ Description of DispositionBuilder.
  Initializes a new instance of the DispositionBuilder class.
 * `DispositionBuilder(ContentDisposition mt)`<br>
  Initializes a new instance of the DispositionBuilder class.
-* `DispositionBuilder(java.lang.String type)`<br>
+* `DispositionBuilder(String type)`<br>
  Initializes a new instance of the DispositionBuilder class.
 
 ## Method Details
@@ -55,10 +55,10 @@ Initializes a new instance of the DispositionBuilder class.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>mt</code> is null.
+* <code>NullPointerException</code> - The parameter <code>mt</code> is null.
 
 ### DispositionBuilder
-    public DispositionBuilder(java.lang.String type)
+    public DispositionBuilder(String type)
 Initializes a new instance of the DispositionBuilder class.
 
 **Parameters:**
@@ -66,7 +66,7 @@ Initializes a new instance of the DispositionBuilder class.
 * <code>type</code> - A string object.
 
 ### getDispositionType
-    public final java.lang.String getDispositionType()
+    public final String getDispositionType()
 Gets this value's disposition type, such value, such as "inline" or
  "attachment".
 
@@ -76,7 +76,7 @@ Gets this value's disposition type, such value, such as "inline" or
  "attachment".
 
 ### setDispositionType
-    public final void setDispositionType(java.lang.String value)
+    public final void setDispositionType(String value)
 ### isText
     public final boolean isText()
 Gets a value indicating whether this is a text media type.
@@ -102,7 +102,7 @@ Converts this object to an immutable ContentDisposition object.
 * A MediaType object.
 
 ### SetDispositionType
-    public DispositionBuilder SetDispositionType(java.lang.String str)
+    public DispositionBuilder SetDispositionType(String str)
 Sets the disposition type, such as "inline".
 
 **Parameters:**
@@ -115,10 +115,10 @@ Sets the disposition type, such as "inline".
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>str</code> is null.
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### RemoveParameter
-    public DispositionBuilder RemoveParameter(java.lang.String name)
+    public DispositionBuilder RemoveParameter(String name)
 Removes a parameter from this content disposition.
 
 **Parameters:**
@@ -132,10 +132,10 @@ Removes a parameter from this content disposition.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - The parameter <code>name</code> is null.
+* <code>NullPointerException</code> - The parameter <code>name</code> is null.
 
 ### SetParameter
-    public DispositionBuilder SetParameter(java.lang.String name, java.lang.String value)
+    public DispositionBuilder SetParameter(String name, String value)
 Sets a parameter of this content disposition.
 
 **Parameters:**
@@ -151,18 +151,18 @@ Sets a parameter of this content disposition.
 
 **Throws:**
 
-* <code>java.lang.NullPointerException</code> - Either <code>value</code> or <code>name</code> is null.
+* <code>NullPointerException</code> - Either <code>value</code> or <code>name</code> is null.
 
-* <code>java.lang.IllegalArgumentException</code> - The parameter <code>name</code> is empty, or it isn't a
+* <code>IllegalArgumentException</code> - The parameter <code>name</code> is empty, or it isn't a
  well-formed parameter name.
 
 ### toString
-    public java.lang.String toString()
+    public String toString()
 Converts this object to a text string.
 
 **Overrides:**
 
-* <code>toString</code>&nbsp;in class&nbsp;<code>java.lang.Object</code>
+* <code>toString</code>&nbsp;in class&nbsp;<code>Object</code>
 
 **Returns:**
 
