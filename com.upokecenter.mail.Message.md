@@ -492,10 +492,9 @@ Sets the value of this message's header field. If a header field with the
 
 **Parameters:**
 
-* <code>name</code> - The name of a header field, such as &#x22;from&#x22; or
- &#x22;subject&#x22;.
+* <code>name</code> - The name of a header field, such as "from" or "subject".
 
-* <code>value</code> - The header field&#x27;s value.
+* <code>value</code> - The header field's value.
 
 **Returns:**
 

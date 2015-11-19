@@ -17,7 +17,7 @@
  Tries to encode each label of a domain name into Punycode.
 * `static boolean IsValidDomainName(String str,
                  boolean lookupRules)`<br>
- Not documented yet.
+ Determines whether the given string is a syntactically valid domain name.
 
 ## Method Details
 
@@ -41,14 +41,17 @@ Tries to encode each label of a domain name into Punycode.
 
 ### IsValidDomainName
     public static boolean IsValidDomainName(String str, boolean lookupRules)
-Not documented yet.
+Determines whether the given string is a syntactically valid domain name.
 
 **Parameters:**
 
 * <code>str</code> - A string object.
 
-* <code>lookupRules</code> - Another Boolean object.
+* <code>lookupRules</code> - If true, uses rules to apply when looking up the string
+ as a domain name. If false, uses rules to apply when registering the
+ string as a domain name.
 
 **Returns:**
 
-* A Boolean object.
+* True if the given string is a syntactically valid domain name;
+ otherwise; false.

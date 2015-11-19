@@ -10,13 +10,13 @@ A growable array of bytes.
 * `ArrayWriter(int initialSize)`<br>
  Initializes a new instance of the ArrayWriter class.
 * `byte[] ToArray()`<br>
- Not documented yet.
+ Generates an array of all bytes written so far to it.
 * `void write(byte[] src,
      int offset,
      int length)`<br>
  Not documented yet.
 * `void write(int byteValue)`<br>
- Writes an 8-bit byte to a data source.
+ Not documented yet.
 
 ## Constructors
 
@@ -40,7 +40,7 @@ Initializes a new instance of the ArrayWriter class.
 
 ### ToArray
     public byte[] ToArray()
-Not documented yet.
+Generates an array of all bytes written so far to it.
 
 **Returns:**
 
@@ -48,7 +48,7 @@ Not documented yet.
 
 ### write
     public void write(int byteValue)
-<span class='descfrmTypeLabel'>Description copied from interface:&nbsp;<code>IByteWriter</code></span>
+Not documented yet.
 
 **Specified by:**
 
@@ -56,13 +56,28 @@ Not documented yet.
 
 **Parameters:**
 
-* <code>byteValue</code> - Byte to write to the data source. Only the lower 8 bits of this
- value are used.
+* <code>byteValue</code> - A 32-bit signed integer.
 
 ### write
     public void write(byte[] src, int offset, int length)
-<span class='descfrmTypeLabel'>Description copied from interface:&nbsp;<code>IWriter</code></span>
+Not documented yet.
 
 **Specified by:**
 
 * <code>write</code>&nbsp;in interface&nbsp;<code>IWriter</code>
+
+**Parameters:**
+
+* <code>src</code> - Byte array containing the data to write.
+
+* <code>offset</code> - A 32-bit signed integer.
+
+* <code>length</code> - Another 32-bit signed integer.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>src</code> is null.
+
+* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0
+ or greater than "src"'s length, or "src"'s length minus "offset" is
+ less than "length".

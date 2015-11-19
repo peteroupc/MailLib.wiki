@@ -161,7 +161,7 @@ Gets a parameter from this disposition object.
 **Parameters:**
 
 * <code>name</code> - The name of the parameter to get. The name will be matched
- case-insensitively. Can&#x27;t be null.
+ case-insensitively. Can't be null.
 
 **Returns:**
 

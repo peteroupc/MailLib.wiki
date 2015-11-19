@@ -30,7 +30,7 @@ A mutable media type object.
  Not documented yet.
 * `void setTopLevelType(String value)`<br>
 * `MediaTypeBuilder SetTopLevelType(String str)`<br>
- Not documented yet.
+ Sets this media type's top-level type.
 * `MediaType ToMediaType()`<br>
  Converts this builder to an immutable media type object.
 * `String toString()`<br>
@@ -119,11 +119,12 @@ Converts this builder to an immutable media type object.
 
 ### SetTopLevelType
     public MediaTypeBuilder SetTopLevelType(String str)
-Not documented yet.
+Sets this media type's top-level type.
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A string object naming a top-level type, such as "text" or
+ "audio".
 
 **Returns:**
 
@@ -132,6 +133,9 @@ Not documented yet.
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
+
+* <code>IllegalArgumentException</code> - The parameter <code>str</code> is syntactically invalid
+ for a top-level type.
 
 ### RemoveParameter
     public MediaTypeBuilder RemoveParameter(String name)

@@ -30,9 +30,8 @@
 
 * `boolean equals(Object obj)`<br>
  Determines whether this object and another object are equal.
-* `String GetCharset() "us-ascii"`<br>
- Returns the charset parameter, converted to ASCII lower-case, if it exists,
- or "us-ascii" if the media type is ill-formed (RFC2045 sec.
+* `String GetCharset()`<br>
+ Gets this media type's charset parameter.
 * `String GetParameter(String name)`<br>
  Gets the value of a parameter in this media type, such as "charset".
 * `Map<String,String> getParameters()`<br>
@@ -164,16 +163,16 @@ Converts this object to a text string.
 
 ### GetCharset
     public String GetCharset()
-Returns the charset parameter, converted to ASCII lower-case, if it exists,
- or <code>"us-ascii"</code> if the media type is ill-formed (RFC2045 sec.
+Gets this media type's charset parameter.
+
+**Returns:**
+
+* Returns the charset parameter, converted to ASCII lower-case, if it
+ exists, or "us-ascii" if the media type is ill-formed (RFC2045 sec.
  5.2), or if the media type is "text/plain" and doesn't have a charset
  parameter (see RFC2046), or the default charset, if any, for the
  media type if the charset parameter is absent. Returns an empty
  string in all other cases.
-
-**Returns:**
-
-* Not documented yet.
 
 ### GetParameter
     public String GetParameter(String name)

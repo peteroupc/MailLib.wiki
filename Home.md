@@ -71,7 +71,8 @@ A generic interface for writing bytes of data.
 A growable array of bytes.
 
 * [com.upokecenter.util.DataIO](wiki/com.upokecenter.util.DataIO) -
-Not documented yet.
+Convenience class that contains static methods for wrapping byte arrays and
+ streams into byte readers and byte writers.
 
 * [com.upokecenter.util.DataUtilities](wiki/com.upokecenter.util.DataUtilities) -
 Contains methods useful for reading and writing strings.

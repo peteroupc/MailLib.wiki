@@ -2,7 +2,8 @@
 
     public final class DataIO extends Object
 
-Not documented yet.
+Convenience class that contains static methods for wrapping byte arrays and
+ streams into byte readers and byte writers.
 ## Methods
 
 * `static IByteReader ToTransform(byte[] bytes)`<br>
@@ -10,13 +11,14 @@ Not documented yet.
 * `static IByteReader ToTransform(byte[] bytes,
            int offset,
            int length)`<br>
- Not documented yet.
+ Wraps a portion of a byte array into a byte reader object.
 * `static IByteReader ToTransform(InputStream input)`<br>
- Not documented yet.
+ Wraps an input stream into a reader object.
 * `static IWriter ToWriter(IByteWriter output)`<br>
- Not documented yet.
-* `static IWriter ToWriter(InputStream output)`<br>
- Not documented yet.
+ Wraps a byte writer (one that only implements a ReadByte method) to a writer
+ (one that also implements a three-parameter Read method.)
+* `static IWriter ToWriter(OutputStream output)`<br>
+ Wraps an output stream into a writer object.
 
 ## Method Details
 
@@ -43,22 +45,22 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 ### ToTransform
     public static IByteReader ToTransform(byte[] bytes, int offset, int length)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing byte[]
- and can be called as follows: <code>bytes.ToTransform(offset,
- length)</code>. If the object's class already has a ToTransform method
- with the same parameters, that method takes precedence over this
- extension method.</p>
+Wraps a portion of a byte array into a byte reader object. <p>In the .NET
+ implementation, this method is implemented as an extension method to
+ any object implementing byte[] and can be called as follows:
+ <code>bytes.ToTransform(offset, length)</code>. If the object's class
+ already has a ToTransform method with the same parameters, that
+ method takes precedence over this extension method.</p>
 
 **Parameters:**
 
-* <code>bytes</code> - Not documented yet.
+* <code>bytes</code> - The byte array to wrap.
 
-* <code>offset</code> - A zero-based index showing where the desired portion of.
- <paramref name='bytes'/> begins.
+* <code>offset</code> - A zero-based index showing where the desired portion of
+ "bytes" begins.
 
-* <code>length</code> - The length, in bytes, of the desired portion of. <paramref name='bytes'/> (but not more than <paramref name='bytes'/> 's
- length).
+* <code>length</code> - The length, in bytes, of the desired portion of "bytes" (but
+ not more than "bytes" 's length).
 
 **Returns:**
 
@@ -74,12 +76,13 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 ### ToTransform
     public static IByteReader ToTransform(InputStream input)
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing InputStream
- and can be called as follows: <code>input.ToTransform()</code>. If the
- object's class already has a ToTransform method with the same
- parameters, that method takes precedence over this extension
- method.</p>
+Wraps an input stream into a reader object. If an IOException is thrown by
+ the input stream, the reader object throws IllegalStateException
+ instead. <p>In the .NET implementation, this method is implemented as
+ an extension method to any object implementing InputStream and can be
+ called as follows: <code>input.ToTransform()</code>. If the object's class
+ already has a ToTransform method with the same parameters, that
+ method takes precedence over this extension method.</p>
 
 **Parameters:**
 
@@ -94,17 +97,18 @@ Not documented yet. <p>In the .NET implementation, this method is
 * <code>NullPointerException</code> - The parameter <code>input</code> is null.
 
 ### ToWriter
-    public static IWriter ToWriter(InputStream output) throws IOException
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing InputStream
- and can be called as follows: <code>output.ToWriter()</code>. If the
- object's class already has a ToWriter method with the same
- parameters, that method takes precedence over this extension
- method.</p>
+    public static IWriter ToWriter(OutputStream output) throws IOException
+Wraps an output stream into a writer object. If an IOException is thrown by
+ the input stream, the writer object throws IllegalStateException
+ instead. <p>In the .NET implementation, this method is implemented as
+ an extension method to any object implementing InputStream and can be
+ called as follows: <code>output.ToWriter()</code>. If the object's class
+ already has a ToWriter method with the same parameters, that method
+ takes precedence over this extension method.</p>
 
 **Parameters:**
 
-* <code>output</code> - Not documented yet.
+* <code>output</code> - Output stream to wrap.
 
 **Returns:**
 
@@ -118,16 +122,17 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 ### ToWriter
     public static IWriter ToWriter(IByteWriter output) throws IOException
-Not documented yet. <p>In the .NET implementation, this method is
- implemented as an extension method to any object implementing
- IByteWriter and can be called as follows: <code>output.ToWriter()</code>.
- If the object's class already has a ToWriter method with the same
- parameters, that method takes precedence over this extension
- method.</p>
+Wraps a byte writer (one that only implements a ReadByte method) to a writer
+ (one that also implements a three-parameter Read method.) <p>In the
+ .NET implementation, this method is implemented as an extension
+ method to any object implementing IByteWriter and can be called as
+ follows: <code>output.ToWriter()</code>. If the object's class already has
+ a ToWriter method with the same parameters, that method takes
+ precedence over this extension method.</p>
 
 **Parameters:**
 
-* <code>output</code> - Not documented yet.
+* <code>output</code> - A byte stream.
 
 **Returns:**
 

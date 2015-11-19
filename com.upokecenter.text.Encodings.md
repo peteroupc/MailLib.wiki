@@ -147,39 +147,9 @@ Resolves a character encoding's name to a standard form.
 
 * <code>name</code> - A string that names a given character encoding. Can be null. Any
  leading and trailing whitespace is removed and the name converted to
- lowercase before resolving the encoding&#x27;s name. The Encoding
- Standard supports only the following encodings (and defines aliases
- for most of them):. <ul> <li><code>utf-8</code> - UTF-8 (8-bit universal
- character set, the encoding recommended by the Encoding Standard for
- new data formats)</li> <li><code>utf-16le</code> - UTF-16 little-endian
- (16-bit UCS)</li> <li><code>utf-16be</code> - UTF-16 big-endian (16-bit
- UCS)</li> <li>Two special purpose encodings: <code>x-user-defined</code>
- and <code>replacement</code></li> <li>28 legacy single-byte encodings: <ul>
- <li><code>windows-1252</code> - Western Europe (Note: The Encoding Standard
- aliases the names <code>us-ascii</code> and <code>iso-8859-1</code> to
- <code>windows-1252</code>, which specifies a different character set from
- either; it differs from <code>iso-8859-1</code> by assigning different
- characters to some bytes from 0x80 to 0x9F. The Encoding Standard
- does this for compatibility with existing Web pages.)</li>
- <li><code>iso-8859-2</code>, <code>windows-1250</code> : Central Europe</li>
- <li><code>iso-8859-10</code> : Northern Europe</li> <li><code>iso-8859-4</code>,
- <code>windows-1257</code> : Baltic</li> <li><code>iso-8859-13</code> :
- Estonian</li> <li><code>iso-8859-14</code> : Celtic</li>
- <li><code>iso-8859-16</code> : Romanian</li> <li><code>iso-8859-5</code>,
- <code>ibm866</code>, <code>koi8-r</code>, <code>windows-1251</code>,
- <code>x-mac-cyrillic</code> : Cyrillic</li> <li><code>koi8-u</code> :
- Ukrainian</li> <li><code>iso-8859-7</code>, <code>windows-1253</code> :
- Greek</li> <li><code>iso-8859-6</code>, <code>windows-1256</code> : Arabic</li>
- <li><code>iso-8859-8</code>, <code>iso-8859-8-i</code>, <code>windows-1255</code> :
- Hebrew</li> <li><code>iso-8859-3</code> : Latin 3</li>
- <li><code>iso-8859-15</code> : Latin 9</li> <li><code>windows-1254</code> :
- Turkish</li> <li><code>windows-874</code> : Thai</li>
- <li><code>windows-1258</code> : Vietnamese</li> <li><code>macintosh</code> : Mac
- Roman</li></ul></li> <li>Three legacy Japanese encodings:
- <code>shift_jis</code>, <code>euc-jp</code>, <code>iso-2022-jp</code></li> <li>Two
- legacy simplified Chinese encodings: <code>gbk</code> and
- <code>gb18030</code></li> <li><code>big5</code> : legacy traditional Chinese
- encoding</li> <li><code>euc-kr</code> : legacy Korean encoding</li></ul>
+ lowercase before resolving the encoding's name. The Encoding Standard
+ supports only the following encodings (and defines aliases for most
+ of them):.
 
 **Returns:**
 
@@ -198,12 +168,7 @@ Resolves a character encoding's name to a canonical form, using rules more
  modified version of the rules in the Encoding Standard to better
  conform, in some cases, to email standards like MIME. In addition to
  the encodings mentioned in ResolveAlias, the following additional
- encodings are supported:. <ul> <li><code>us-ascii</code> - ASCII 7-bit
- encoding, rather than an alias to <code>windows-1252</code>, as specified
- in the Encoding Standard</li> <li><code>iso-8859-1</code> - Latin-1 8-bit
- encoding, rather than an alias to <code>windows-1252</code>, as specified
- in the Encoding Standard</li> <li><code>utf-7</code> - UTF-7 (7-bit
- universal character set)</li></ul>
+ encodings are supported:.
 
 **Returns:**
 
@@ -224,7 +189,7 @@ Reads bytes from a data source and converts the bytes from a given encoding
 **Parameters:**
 
 * <code>encoding</code> - An object that implements a given character encoding. Any
- bytes that can&#x27;t be decoded are converted to the replacement
+ bytes that can't be decoded are converted to the replacement
  character (U + FFFD).
 
 * <code>transform</code> - An object that implements a byte stream.
@@ -430,11 +395,11 @@ Not documented yet. <p>In the .NET implementation, this method is
 
 * <code>bytes</code> - A byte array.
 
-* <code>offset</code> - A zero-based index showing where the desired portion of.
- <paramref name='bytes'/> begins.
+* <code>offset</code> - A zero-based index showing where the desired portion of
+ "bytes" begins.
 
-* <code>length</code> - The length, in bytes, of the desired portion of. <paramref name='bytes'/> (but not more than <paramref name='bytes'/> 's
- length).
+* <code>length</code> - The length, in bytes, of the desired portion of "bytes" (but
+ not more than "bytes" 's length).
 
 **Returns:**
 
@@ -445,9 +410,9 @@ Not documented yet. <p>In the .NET implementation, this method is
 * <code>NullPointerException</code> - The parameter <code>enc</code> or <code>bytes</code> is
  null.
 
-* <code>IllegalArgumentException</code> - Either "offset" or "length" is less than 0
- or greater than "bytes"'s length, or "bytes"'s length minus "offset"
- is less than "length".
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+ than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
+ length minus <code>offset</code> is less than <code>length</code>.
 
 ### EncodeToBytes
     public static byte[] EncodeToBytes(String str, ICharacterEncoding enc)
@@ -519,12 +484,11 @@ Converts a portion of a text string to a character input. The resulting
 
 * <code>str</code> - A string object.
 
-* <code>offset</code> - A zero-based index showing where the desired portion of.
- <paramref name='str'/> begins.
+* <code>offset</code> - A zero-based index showing where the desired portion of "str"
+ begins.
 
-* <code>length</code> - The length, in code units, of the desired portion of.
- <paramref name='str'/> (but not more than <paramref name='str'/> 's
- length).
+* <code>length</code> - The length, in code units, of the desired portion of "str"
+ (but not more than "str" 's length).
 
 **Returns:**
 
