@@ -262,6 +262,10 @@ Determines whether the text provided by a character input is normalized.
 
 * True if the text is normalized; otherwise, false.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>chars</code> is null.
+
 ### Normalize
     public static String Normalize(String str, Normalization form)
 Converts a string to the given Unicode normalization form.
@@ -296,6 +300,10 @@ Determines whether the given string is in the given Unicode normalization
 
 * True if the given string is in the given Unicode normalization form;
  otherwise, false.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
 ### IsNormalized
     public static boolean IsNormalized(List<Integer> charList, Normalization form)

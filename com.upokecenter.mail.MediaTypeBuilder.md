@@ -139,7 +139,8 @@ Sets this media type's top-level type.
 
 ### RemoveParameter
     public MediaTypeBuilder RemoveParameter(String name)
-Removes a parameter from this builder object.
+Removes a parameter from this builder object. Does nothing if the
+ parameter's name doesn't exist.
 
 **Parameters:**
 

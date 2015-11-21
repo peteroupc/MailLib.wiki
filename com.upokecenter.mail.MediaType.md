@@ -208,7 +208,8 @@ Parses a media type string and returns a media type object.
 
 **Parameters:**
 
-* <code>mediaTypeValue</code> - A string object.
+* <code>mediaTypeValue</code> - A string object representing a media type. This media
+ type can include parameters.
 
 **Returns:**
 
@@ -222,7 +223,8 @@ Parses a media type string and returns a media type object, or the default
 
 **Parameters:**
 
-* <code>str</code> - A string object representing a media type.
+* <code>str</code> - A string object representing a media type. This media type can
+ include parameters.
 
 * <code>defaultValue</code> - The media type to return if the string is syntactically
  invalid. Can be null.

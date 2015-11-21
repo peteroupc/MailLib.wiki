@@ -29,7 +29,8 @@ Represents an email address and a name for that address. Can represent a
  Gets a read-only list of addresses that make up the group, if this object
  represents a group, or an empty list otherwise.
 * `String getName()`<br>
- Gets the display name for this email address.
+ Gets the display name for this email address (or the email address's value
+ if the display name is absent).
 * `boolean isGroup()`<br>
  Gets a value indicating whether this represents a group of addresses rather
  than a single address.
@@ -60,16 +61,35 @@ Represents an email address and a name for that address. Can represent a
 
 ### NamedAddress
     public NamedAddress(String address)
-Initializes a new instance of the NamedAddress class. Examples:<ul>
- <li><code>"John" &lt;john@example.com&gt;</code></li> </ul>
+Initializes a new instance of the NamedAddress class. Examples: <ul>
+ <li><code>john@example.com</code></li> <li><code>"John Doe"
+ &lt;john@example.com&gt;</code></li>
+ <li><code>=?utf-8?q?John</code><code>=</code><code>27s_Office?=
+ &lt;john@example.com&gt;</code></li> <li><code>John
+ &lt;john@example.com&gt;</code></li> <li><code>"Group" : Tom
+ &lt;tom@example.com&gt;, Jane &lt;jane@example.com&gt;;</code></li></ul>
 
 **Parameters:**
 
-* <code>address</code> - A string object.
+* <code>address</code> - A string object identifying a single email address or a group
+ of email addresses. Comments, or text within parentheses, can appear.
+ Multiple email addresses are not allowed unless they appear in the
+ group syntax given above. Encoded words under RFC 2047 that appear
+ within comments or display names will be decoded. <para>An RFC 2047
+ encoded word consists of "=?", a character encoding name, such as
+ <code>utf-8</code>, either "?B?" or "?Q?" (in upper or lower case), a
+ series of bytes in the character encoding, further encoded using B or
+ Q encoding, and finally "?=". B encoding uses Base64, while in Q
+ encoding, spaces are changed to "_", equals are changed to "=3D",
+ and most bytes other than ASCII letters and digits are changed to "="
+ followed by their 2-digit hexadecimal form. An encoded word's maximum
+ length is 75 characters. See the second example.</para>.
 
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>address</code> is null.
+
+* <code>IllegalArgumentException</code> - The named address has an invalid syntax.
 
 ### NamedAddress
     public NamedAddress(String displayName, String address)
@@ -78,13 +98,17 @@ Initializes a new instance of the NamedAddress class using the given display
 
 **Parameters:**
 
-* <code>displayName</code> - A string object.
+* <code>displayName</code> - The address's display name. Can be null or empty, in
+ which case the email address is used instead. Encoded words under RFC
+ 2047 will not be decoded.
 
-* <code>address</code> - Another string object.
+* <code>address</code> - An email address.
 
 **Throws:**
 
 * <code>NullPointerException</code> - The parameter <code>address</code> is null.
+
+* <code>IllegalArgumentException</code> - The display name or address has an invalid syntax.
 
 ### NamedAddress
     public NamedAddress(String displayName, Address address)
@@ -92,7 +116,9 @@ Initializes a new instance of the NamedAddress class.
 
 **Parameters:**
 
-* <code>displayName</code> - A string object.
+* <code>displayName</code> - A string object. If this value is null or empty, uses the
+ email address as the display name. Encoded words under RFC 2047 will
+ not be decoded.
 
 * <code>address</code> - An email address.
 
@@ -107,11 +133,12 @@ Initializes a new instance of the NamedAddress class using the given name
 
 **Parameters:**
 
-* <code>displayName</code> - A string object.
+* <code>displayName</code> - A string object. If this value is null or empty, uses the
+ email address as the display name.
 
-* <code>localPart</code> - Another string object.
+* <code>localPart</code> - The local part of the email address (before the "@").
 
-* <code>domain</code> - A string object. (3).
+* <code>domain</code> - The domain of the email address (before the "@").
 
 **Throws:**
 
@@ -125,9 +152,9 @@ Initializes a new instance of the NamedAddress class. Takes a group name and
 
 **Parameters:**
 
-* <code>groupName</code> - A string object.
+* <code>groupName</code> - The group's name.
 
-* <code>mailboxes</code> - An List object.
+* <code>mailboxes</code> - A list of named addresses that make up the group.
 
 **Throws:**
 
@@ -138,7 +165,8 @@ Initializes a new instance of the NamedAddress class. Takes a group name and
 
 ### getName
     public final String getName()
-Gets the display name for this email address.
+Gets the display name for this email address (or the email address's value
+ if the display name is absent).
 
 **Returns:**
 

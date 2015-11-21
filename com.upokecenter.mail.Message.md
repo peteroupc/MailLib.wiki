@@ -27,12 +27,15 @@
  contain only comments and whitespace, but these "empty" header fields
  will be omitted when generating.</li> <li>There is no line length
  limit imposed when parsing quoted-printable or base64 encoded
- bodies.</li> <li>In the following cases, if the transfer encoding is
- absent or ((declared instanceof 7bit) ? (7bit)declared : null), 8-bit
- bytes are still allowed:</li> <li>(a) The preamble and epilogue of
- multipart messages, which will be ignored.</li> <li>(b) If the
- charset is declared to be <code>utf-8</code>.</li> <li>(c) If the content
- type is "text/html" and the charset is declared to be <code>ascii</code>,
+ bodies.</li> <li>If the transfer encoding is absent and the content
+ type is "message/rfc822", 8-bit bytes are still allowed, despite the
+ default value of "7bit" for "Content-Transfer-Encoding".</li> <li>In
+ the following cases, if the transfer encoding is absent or ((declared
+ instanceof 7bit) ? (7bit)declared : null), 8-bit bytes are still
+ allowed:</li> <li>(a) The preamble and epilogue of multipart
+ messages, which will be ignored.</li> <li>(b) If the charset is
+ declared to be <code>utf-8</code>.</li> <li>(c) If the content type is
+ "text/html" and the charset is declared to be <code>ascii</code>,
  <code>us-ascii</code>, "windows-1252", "windows-1251", or "iso-8859-*" (all
  single byte encodings).</li> <li>(d) In non-MIME message bodies and
  in text/plain message bodies. Any 8-bit bytes are replaced with the
@@ -54,8 +57,7 @@
 ## Methods
 
 * `Message()`<br>
- Initializes a new instance of the Message class The message will be plain
- text and have an artificial From address.
+ Initializes a new instance of the Message class.
 * `Message(byte[] bytes)`<br>
  Initializes a new instance of the Message class.
 * `Message(InputStream stream)`<br>
@@ -134,8 +136,7 @@
 ## Constructors
 
 * `Message()`<br>
- Initializes a new instance of the Message class The message will be plain
- text and have an artificial From address.
+ Initializes a new instance of the Message class.
 * `Message(byte[] bytes)`<br>
  Initializes a new instance of the Message class.
 * `Message(InputStream stream)`<br>
@@ -171,7 +172,7 @@ Initializes a new instance of the Message class. Reads from the given byte
 
 ### Message
     public Message()
-Initializes a new instance of the Message class The message will be plain
+Initializes a new instance of the Message class. The message will be plain
  text and have an artificial From address.
 ### getParts
     public final List<Message> getParts()
@@ -208,8 +209,8 @@ Gets the name and value of a header field by index.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
- number of header fields.
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
+ high as the number of header fields.
 
 ### RemoveHeader
     public Message RemoveHeader(int index)
@@ -225,8 +226,8 @@ Removes a header field by index.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
- number of header fields.
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
+ high as the number of header fields.
 
 ### AddHeader
     public Message AddHeader(Map.Entry<String,String> header)
@@ -283,11 +284,11 @@ Sets the name and value of a header field by index.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
- number of header fields.
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
+ high as the number of header fields.
 
-* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
- number of header fields.
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
+ high as the number of header fields.
 
 * <code>NullPointerException</code> - The key or value of <code>header</code> is null.
 
@@ -309,8 +310,8 @@ Sets the name and value of a header field by index.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
- number of header fields.
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
+ high as the number of header fields.
 
 * <code>NullPointerException</code> - The parameter <code>name</code> or <code>value</code> is
  null.
@@ -331,8 +332,8 @@ Sets the value of a header field by index without changing its name.
 
 **Throws:**
 
-* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least the
- number of header fields.
+* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
+ high as the number of header fields.
 
 * <code>NullPointerException</code> - The parameter <code>value</code> is null.
 
@@ -365,7 +366,7 @@ Sets the body of this message to the specified plain text string. The
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A string consisting of the message in plain text format.
 
 **Returns:**
 
@@ -384,7 +385,7 @@ Sets the body of this message to the specified string in HTML format. The
 
 **Parameters:**
 
-* <code>str</code> - A string object.
+* <code>str</code> - A string consisting of the message in HTML format.
 
 **Returns:**
 
@@ -403,9 +404,9 @@ Sets the body of this message to a multipart body with plain text and HTML
 
 **Parameters:**
 
-* <code>text</code> - A string object.
+* <code>text</code> - A string consisting of the plain text version of the message.
 
-* <code>html</code> - Another string object.
+* <code>html</code> - A string consisting of the HTML version of the message.
 
 **Returns:**
 

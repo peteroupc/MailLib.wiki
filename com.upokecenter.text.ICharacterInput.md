@@ -31,6 +31,11 @@ Reads a sequence of Unicode code points from a data source.
 
 * <code>chars</code> - Output buffer.
 
+* <code>index</code> - A zero-based index showing where the desired portion of <code>chars</code> begins.
+
+* <code>length</code> - The number of elements in the desired portion of <code>chars</code>
+ (but not more than <code>chars</code> 's length).
+
 **Returns:**
 
 * The number of Unicode code points read, or 0 if the end of the

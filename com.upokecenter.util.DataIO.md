@@ -113,7 +113,7 @@ Wraps an output stream into a writer object. If an IOException is thrown by
 
 **Returns:**
 
-* An IWriter object.
+* A byte writer that wraps the given output stream.
 
 **Throws:**
 
@@ -135,7 +135,7 @@ Wraps a byte writer (one that only implements a ReadByte method) to a writer
 
 **Returns:**
 
-* An IWriter object.
+* A writer that wraps the given stream.
 
 **Throws:**
 

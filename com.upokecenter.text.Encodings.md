@@ -17,7 +17,7 @@ Contains methods for converting text from one character encoding to another.
  universal character set (otherwise known under the name Unicode). An
  encoder implements the <code>ICharacterEncoder</code> interface.</li> <li>A
  <b>decoder</b> is a class that converts a sequence of Unicode code
- points to a sequence of bytes. An encoder implements the
+ points to a sequence of bytes. A decoder implements the
  <code>ICharacterDecoder</code> interface.</li> <li>An <b>encoding</b> is a
  mapping from bytes to universal code points and from universal code
  points to bytes. An encoding allows access to both an encoder and a
@@ -34,28 +34,32 @@ Contains methods for converting text from one character encoding to another.
  as the first 128 code points of their character sets. (Here, ASCII is
  the same as the International Reference Version of the ISO 646
  standard.)</li> <li><b>Multi-byte encodings</b> define a character
- set that assigns some or all code points to several bytes. For
- example, most legacy East Asian encodings, such as <code>shift_jis</code>,
- <code>gbk</code> , and <code>big5</code> are multi-byte encodings, as well as
- <code>utf-8</code> and <code>utf-16</code>, which both encode the Unicode
- character set.</li> <li><b>Escape-based encodings</b> use escape
- sequences to encode one or more character sets in the same sequence
- of bytes. The best example of an escape-based encoding supported in
- the Encoding Standard is <code>iso-2022-jp</code>, which defines a
- Katakana, a Kanji, and an ASCII character set.</li> <li>The Encoding
- Standard also defines a <b>replacement encoding</b>, which causes a
- decoding error and is used to alias a few problematic or unsupported
- encoding names, such as <code>hz-gb-2312</code>.</li></ul> <p><b>Getting an
- Encoding</b></p> <p>The Encoding Standard includes UTF-8, UTF-16 and
- many legacy encodings, and gives each one of them a name. The
- <code>GetEncoding(name)</code> method takes a name string and returns an
- ICharacterEncoding object that implements that encoding, or
- <code>null</code> if the name is unrecognized.</p> <p>However, the Encoding
- Standard is designed to include only encodings commonly used on Web
- pages, not in other protocols such as email. For email, the Encoding
- class includes an alternate function <code>GetEncoding(name,
- forEmail)</code>. Setting <code>forEmail</code> to <code>true</code> will use
- modified rules from the Encoding Standard to better suit encoding and
+ set that assigns some or all code points to several bytes. (They can
+ include multiple character sets, such as single-byte ASCII and a
+ multi-byte Chinese character set.) For example, most legacy East
+ Asian encodings, such as <code>shift_jis</code>, <code>gbk</code>, and
+ <code>big5</code> are multi-byte encodings, as well as <code>utf-8</code> and
+ UTF-16, which both encode the Unicode character set.</li>
+ <li><b>Escape-based encodings</b> use escape sequences to encode one
+ or more character sets in the same sequence of bytes. Each escape
+ sequence "shifts" the bytes that follow into a different character
+ set. The best example of an escape-based encoding supported in the
+ Encoding Standard is <code>iso-2022-jp</code>, which supports several
+ escape sequences that shift into different character sets, including
+ a Katakana, a Kanji, and an ASCII character set.</li> <li>The
+ Encoding Standard also defines a <b>replacement encoding</b>, which
+ causes a decoding error and is used to alias a few problematic or
+ unsupported encoding names, such as <code>hz-gb-2312</code>.</li></ul>
+ <p><b>Getting an Encoding</b></p> <p>The Encoding Standard includes
+ UTF-8, UTF-16, and many legacy encodings, and gives each one of them
+ a name. The <code>GetEncoding(name)</code> method takes a name string and
+ returns an ICharacterEncoding object that implements that encoding,
+ or <code>null</code> if the name is unrecognized.</p> <p>However, the
+ Encoding Standard is designed to include only encodings commonly used
+ on Web pages, not in other protocols such as email. For email, the
+ Encoding class includes an alternate function <code>GetEncoding(name,
+ forEmail)</code>. Setting <code>forEmail</code> to <code>true</code> will use rules
+ modified from the Encoding Standard to better suit encoding and
  decoding text from email messages.</p>
 ## Fields
 
@@ -408,7 +412,7 @@ Reads a byte array from a data source and converts the bytes from a given
 
 **Returns:**
 
-* A string object.
+* A string consisting of the decoded text.
 
 **Throws:**
 
@@ -441,7 +445,7 @@ Reads a portion of a byte array from a data source and converts the bytes
 
 **Returns:**
 
-* A string object.
+* A string consisting of the decoded text.
 
 **Throws:**
 

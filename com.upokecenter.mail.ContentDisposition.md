@@ -141,7 +141,7 @@ Converts a filename from the Content-Disposition header to a suitable name
 
 **Parameters:**
 
-* <code>str</code> - A string representing a file name.
+* <code>str</code> - A string representing a file name. Can be null.
 
 **Returns:**
 
@@ -186,6 +186,10 @@ Parses a content disposition string and returns a content disposition
 
 * A content disposition object, or "Attachment" if <code>dispoValue</code>
  is empty or syntactically invalid.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>dispoValue</code> is null.
 
 ### Parse
     public static ContentDisposition Parse(String dispositionValue, ContentDisposition defaultValue)
