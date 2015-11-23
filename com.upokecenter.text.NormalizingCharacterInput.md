@@ -13,7 +13,7 @@
  Database is given here:</p> <p>COPYRIGHT AND PERMISSION NOTICE</p>
  <p>Copyright (c) 1991-2014 Unicode, Inc. All rights reserved.
  Distributed under the Terms of Use in
- http://www.unicode.org/copyright.html.</p> <p>Permission is hereby
+ [http://www.unicode.org/copyright.html.</p>](http://www.unicode.org/copyright.html.</p>) <p>Permission is hereby
  granted, free of charge, to any person obtaining a copy of the
  Unicode data files and any associated documentation (the "Data
  Files") or Unicode software and any associated documentation (the
