@@ -4,6 +4,7 @@
 
 Represents an email address and a name for that address. Can represent a
  group of email addresses instead.
+
 ## Methods
 
 * `NamedAddress(String address)`<br>
@@ -75,7 +76,7 @@ Initializes a new instance of the NamedAddress class. Examples: <ul>
  of email addresses. Comments, or text within parentheses, can appear.
  Multiple email addresses are not allowed unless they appear in the
  group syntax given above. Encoded words under RFC 2047 that appear
- within comments or display names will be decoded. <para>An RFC 2047
+ within comments or display names will be decoded. <p>An RFC 2047
  encoded word consists of "=?", a character encoding name, such as
  <code>utf-8</code>, either "?B?" or "?Q?" (in upper or lower case), a
  series of bytes in the character encoding, further encoded using B or
@@ -83,7 +84,7 @@ Initializes a new instance of the NamedAddress class. Examples: <ul>
  encoding, spaces are changed to "_", equals are changed to "=3D",
  and most bytes other than ASCII letters and digits are changed to "="
  followed by their 2-digit hexadecimal form. An encoded word's maximum
- length is 75 characters. See the second example.</para>.
+ length is 75 characters. See the second example.</p>.
 
 **Throws:**
 
@@ -178,7 +179,8 @@ Gets the email address associated with this object.
 
 **Returns:**
 
-* The email address associated with this object.
+* The email address associated with this object. This value is null if
+ this object represents a group of addresses instead.
 
 ### isGroup
     public final boolean isGroup()

@@ -3,6 +3,7 @@
     public final class MediaTypeBuilder extends Object
 
 A mutable media type object.
+
 ## Methods
 
 * `MediaTypeBuilder()`<br>

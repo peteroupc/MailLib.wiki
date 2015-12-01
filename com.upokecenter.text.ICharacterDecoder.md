@@ -4,6 +4,7 @@
 
 Defines a method that can be implemented by classes that convert a stream of
  bytes to Unicode code points.
+
 ## Methods
 
 * `int ReadChar(IByteReader input)`<br>

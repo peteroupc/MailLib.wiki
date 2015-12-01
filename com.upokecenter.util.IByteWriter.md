@@ -3,6 +3,7 @@
     public interface IByteWriter
 
 A generic interface for writing bytes of data.
+
 ## Methods
 
 * `void write(int b)`<br>

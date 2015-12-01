@@ -54,6 +54,7 @@
  even if the encoded word's payload ends in a different mode from
  ASCII mode. (Each encoded word still starts in ASCII mode,
  though.)</li></ul>
+
 ## Methods
 
 * `Message()`<br>

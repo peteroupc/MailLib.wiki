@@ -3,6 +3,7 @@
     public interface IWriter extends IByteWriter
 
 A generic interface for writing bytes of data.
+
 ## Methods
 
 * `void write(byte[] bytes,

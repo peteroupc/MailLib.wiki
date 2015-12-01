@@ -3,6 +3,7 @@
     public class MessageDataException extends RuntimeException
 
 Exception thrown when a message has invalid syntax.
+
 ## Methods
 
 * `MessageDataException()`<br>

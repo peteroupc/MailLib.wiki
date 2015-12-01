@@ -3,6 +3,7 @@
     public class Address extends Object
 
 Represents an email address.
+
 ## Methods
 
 * `Address(String addressValue)`<br>

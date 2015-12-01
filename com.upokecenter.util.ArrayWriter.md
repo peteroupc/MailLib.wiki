@@ -3,6 +3,7 @@
     public final class ArrayWriter extends Object implements IWriter
 
 A growable array of bytes.
+
 ## Methods
 
 * `ArrayWriter()`<br>

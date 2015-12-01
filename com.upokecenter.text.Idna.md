@@ -11,6 +11,7 @@
  Database. See the documentation for the NormalizingCharacterInput
  class for the permission notice for the Unicode Character
  Database.</p>
+
 ## Methods
 
 * `static String EncodeDomainName(String value)`<br>

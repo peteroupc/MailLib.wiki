@@ -3,6 +3,7 @@
     public enum Normalization extends Enum<Normalization>
 
 Represents a Unicode normalization form.
+
 ## Enum Constants
 
 * `NFC`<br>

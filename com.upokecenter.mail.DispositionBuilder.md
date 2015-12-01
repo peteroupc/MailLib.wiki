@@ -3,6 +3,7 @@
     public class DispositionBuilder extends Object
 
 Description of DispositionBuilder.
+
 ## Methods
 
 * `DispositionBuilder()`<br>
@@ -15,9 +16,13 @@ Description of DispositionBuilder.
  Gets this value's disposition type, such value, such as "inline" or
  "attachment".
 * `boolean isMultipart()`<br>
- Gets a value indicating whether this is a multipart media type.
+ Deprecated.
+Irrelevant for content dispositions; will be removed in the future.
+ Irrelevant for content dispositions; will be removed in the future.
 * `boolean isText()`<br>
- Gets a value indicating whether this is a text media type.
+ Deprecated.
+Irrelevant for content dispositions; will be removed in the future.
+ Irrelevant for content dispositions; will be removed in the future.
 * `DispositionBuilder RemoveParameter(String name)`<br>
  Removes a parameter from this content disposition.
 * `void setDispositionType(String value)`<br>
@@ -65,6 +70,10 @@ Initializes a new instance of the DispositionBuilder class.
 
 * <code>type</code> - A string object.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>type</code> is null.
+
 ### getDispositionType
     public final String getDispositionType()
 Gets this value's disposition type, such value, such as "inline" or
@@ -78,16 +87,16 @@ Gets this value's disposition type, such value, such as "inline" or
 ### setDispositionType
     public final void setDispositionType(String value)
 ### isText
-    public final boolean isText()
-Gets a value indicating whether this is a text media type.
+    @Deprecated public final boolean isText()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Irrelevant for content dispositions; will be removed in the future.</span>
 
 **Returns:**
 
 * True if this is a text media type; otherwise, false.
 
 ### isMultipart
-    public final boolean isMultipart()
-Gets a value indicating whether this is a multipart media type.
+    @Deprecated public final boolean isMultipart()
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Irrelevant for content dispositions; will be removed in the future.</span>
 
 **Returns:**
 

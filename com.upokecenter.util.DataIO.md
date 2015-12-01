@@ -4,16 +4,31 @@
 
 Convenience class that contains static methods for wrapping byte arrays and
  streams into byte readers and byte writers.
+
 ## Methods
 
-* `static IByteReader ToTransform(byte[] bytes)`<br>
+* `static IByteReader ToByteReader(byte[] bytes)`<br>
  Wraps a byte array into a byte reader.
+* `static IByteReader ToByteReader(byte[] bytes,
+            int offset,
+            int length)`<br>
+ Wraps a portion of a byte array into a byte reader object.
+* `static IByteReader ToByteReader(InputStream input)`<br>
+ Wraps an input stream into a reader object.
+* `static IByteReader ToTransform(byte[] bytes)`<br>
+ Deprecated.
+Renamed to ToByteReader.
+ Renamed to ToByteReader.
 * `static IByteReader ToTransform(byte[] bytes,
            int offset,
            int length)`<br>
- Wraps a portion of a byte array into a byte reader object.
+ Deprecated.
+Renamed to ToByteReader.
+ Renamed to ToByteReader.
 * `static IByteReader ToTransform(InputStream input)`<br>
- Wraps an input stream into a reader object.
+ Deprecated.
+Renamed to ToByteReader.
+ Renamed to ToByteReader.
 * `static IWriter ToWriter(IByteWriter output)`<br>
  Wraps a byte writer (one that only implements a ReadByte method) to a writer
  (one that also implements a three-parameter Read method.)
@@ -22,14 +37,14 @@ Convenience class that contains static methods for wrapping byte arrays and
 
 ## Method Details
 
-### ToTransform
-    public static IByteReader ToTransform(byte[] bytes)
+### ToByteReader
+    public static IByteReader ToByteReader(byte[] bytes)
 Wraps a byte array into a byte reader. The reader will start at the
  beginning of the byte array. <p>In the .NET implementation, this
  method is implemented as an extension method to any object
  implementing byte[] and can be called as follows:
- <code>bytes.ToTransform()</code>. If the object's class already has a
- ToTransform method with the same parameters, that method takes
+ <code>bytes.ToByteReader()</code>. If the object's class already has a
+ ToByteReader method with the same parameters, that method takes
  precedence over this extension method.</p>
 
 **Parameters:**
@@ -44,13 +59,13 @@ Wraps a byte array into a byte reader. The reader will start at the
 
 * <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
 
-### ToTransform
-    public static IByteReader ToTransform(byte[] bytes, int offset, int length)
+### ToByteReader
+    public static IByteReader ToByteReader(byte[] bytes, int offset, int length)
 Wraps a portion of a byte array into a byte reader object. <p>In the .NET
  implementation, this method is implemented as an extension method to
  any object implementing byte[] and can be called as follows:
- <code>bytes.ToTransform(offset, length)</code>. If the object's class
- already has a ToTransform method with the same parameters, that
+ <code>bytes.ToByteReader(offset, length)</code>. If the object's class
+ already has a ToByteReader method with the same parameters, that
  method takes precedence over this extension method.</p>
 
 **Parameters:**
@@ -75,15 +90,73 @@ Wraps a portion of a byte array into a byte reader object. <p>In the .NET
  than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
  length minus <code>offset</code> is less than <code>length</code>.
 
-### ToTransform
-    public static IByteReader ToTransform(InputStream input)
+### ToByteReader
+    public static IByteReader ToByteReader(InputStream input)
 Wraps an input stream into a reader object. If an IOException is thrown by
  the input stream, the reader object throws IllegalStateException
  instead. <p>In the .NET implementation, this method is implemented as
  an extension method to any object implementing InputStream and can be
- called as follows: <code>input.ToTransform()</code>. If the object's class
- already has a ToTransform method with the same parameters, that
+ called as follows: <code>input.ToByteReader()</code>. If the object's class
+ already has a ToByteReader method with the same parameters, that
  method takes precedence over this extension method.</p>
+
+**Parameters:**
+
+* <code>input</code> - The input stream to wrap.
+
+**Returns:**
+
+* A byte reader wrapping the input stream.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>input</code> is null.
+
+### ToTransform
+    @Deprecated public static IByteReader ToTransform(byte[] bytes)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToByteReader.</span>
+
+**Parameters:**
+
+* <code>bytes</code> - The byte array to wrap.
+
+**Returns:**
+
+* A byte reader wrapping the byte array.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
+
+### ToTransform
+    @Deprecated public static IByteReader ToTransform(byte[] bytes, int offset, int length)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToByteReader.</span>
+
+**Parameters:**
+
+* <code>bytes</code> - The byte array to wrap.
+
+* <code>offset</code> - A zero-based index showing where the desired portion of
+ "bytes" begins.
+
+* <code>length</code> - The length, in bytes, of the desired portion of "bytes" (but
+ not more than "bytes" 's length).
+
+**Returns:**
+
+* A byte reader wrapping the byte array.
+
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter <code>bytes</code> is null.
+
+* <code>IllegalArgumentException</code> - Either <code>offset</code> or <code>length</code> is less
+ than 0 or greater than <code>bytes</code> 's length, or <code>bytes</code> 's
+ length minus <code>offset</code> is less than <code>length</code>.
+
+### ToTransform
+    @Deprecated public static IByteReader ToTransform(InputStream input)
+<span class='deprecatedLabel'>Deprecated.</span>&nbsp;<span class='deprecationComment'>Renamed to ToByteReader.</span>
 
 **Parameters:**
 

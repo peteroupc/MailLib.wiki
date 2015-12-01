@@ -3,6 +3,7 @@
     public interface IByteReader
 
 A generic interface for reading data one byte at a time.
+
 ## Methods
 
 * `int read()`<br>

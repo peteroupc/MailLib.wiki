@@ -4,6 +4,7 @@
 
 Defines a method that can be implemented by classes that convert Unicode
  code points to bytes.
+
 ## Methods
 
 * `int Encode(int c,

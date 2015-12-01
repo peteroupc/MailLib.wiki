@@ -3,6 +3,7 @@
     public interface ICharacterInput
 
 An interface for reading Unicode characters from a data source.
+
 ## Methods
 
 * `int Read(int[] chars,
