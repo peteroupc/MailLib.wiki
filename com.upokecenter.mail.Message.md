@@ -248,6 +248,10 @@ Adds a header field to the end of the message's header.
 
 * <code>NullPointerException</code> - The key or value of <code>header</code> is null.
 
+* <code>IllegalArgumentException</code> - The header field name is too long or contains an
+ invalid character, or the header field's value is syntactically
+ invalid.
+
 ### AddHeader
     public Message AddHeader(String name, String value)
 Adds a header field to the end of the message's header.
@@ -266,6 +270,10 @@ Adds a header field to the end of the message's header.
 
 * <code>NullPointerException</code> - The parameter <code>name</code> or <code>value</code> is
  null.
+
+* <code>IllegalArgumentException</code> - The header field name is too long or contains an
+ invalid character, or the header field's value is syntactically
+ invalid.
 
 ### SetHeader
     public Message SetHeader(int index, Map.Entry<String,String> header)
@@ -286,10 +294,9 @@ Sets the name and value of a header field by index.
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
- high as the number of header fields.
-
-* <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
- high as the number of header fields.
+ high as the number of header fields; or, the header field name is too
+ long or contains an invalid character, or the header field's value is
+ syntactically invalid.
 
 * <code>NullPointerException</code> - The key or value of <code>header</code> is null.
 
@@ -312,7 +319,9 @@ Sets the name and value of a header field by index.
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
- high as the number of header fields.
+ high as the number of header fieldss; or, the header field name is
+ too long or contains an invalid character, or the header field's
+ value is syntactically invalid.
 
 * <code>NullPointerException</code> - The parameter <code>name</code> or <code>value</code> is
  null.
@@ -334,7 +343,9 @@ Sets the value of a header field by index without changing its name.
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
- high as the number of header fields.
+ high as the number of header fieldss; or, the header field name is
+ too long or contains an invalid character, or the header field's
+ value is syntactically invalid.
 
 * <code>NullPointerException</code> - The parameter <code>value</code> is null.
 
