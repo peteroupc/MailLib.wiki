@@ -41,11 +41,11 @@ Renamed to ToByteReader.
     public static IByteReader ToByteReader(byte[] bytes)
 Wraps a byte array into a byte reader. The reader will start at the
  beginning of the byte array. <p>In the .NET implementation, this
- method is implemented as an extension method to any object
- implementing byte[] and can be called as follows:
- <code>bytes.ToByteReader()</code>. If the object's class already has a
- ToByteReader method with the same parameters, that method takes
- precedence over this extension method.</p>
+ method is implemented as an extension method to any byte array object
+ and can be called as follows: <code>bytes.ToByteReader()</code>. If the
+ object's class already has a ToByteReader method with the same
+ parameters, that method takes precedence over this extension
+ method.</p>
 
 **Parameters:**
 
@@ -63,7 +63,7 @@ Wraps a byte array into a byte reader. The reader will start at the
     public static IByteReader ToByteReader(byte[] bytes, int offset, int length)
 Wraps a portion of a byte array into a byte reader object. <p>In the .NET
  implementation, this method is implemented as an extension method to
- any object implementing byte[] and can be called as follows:
+ any byte array object and can be called as follows:
  <code>bytes.ToByteReader(offset, length)</code>. If the object's class
  already has a ToByteReader method with the same parameters, that
  method takes precedence over this extension method.</p>
