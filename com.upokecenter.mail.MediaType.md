@@ -7,11 +7,11 @@
  subtype (the specific type), and an optional list of parameters. For
  example, the media type <code>text/plain; charset = utf-8</code> is a text
  media type ("text"), namely, a plain text type ("plain"), and the
- parameters say that the data uses the character set UTF-8, a form of
- Unicode ("charset=utf-8"). Other top-level types include "audio",
- "video", and "application".</p> <p>This type is immutable, meaning
- its values can't be changed once it' s created. To create a
- changeable media type object, use the MediaTypeBuilder class.</p>
+ parameters say that the data uses UTF-8, a Unicode character encoding
+ ("charset=utf-8"). Other top-level types include "audio", "video",
+ and "application".</p> <p>This type is immutable, meaning its values
+ can't be changed once it' s created. To create a changeable media
+ type object, use the MediaTypeBuilder class.</p>
 
 ## Fields
 
@@ -21,20 +21,22 @@
 * `static MediaType MessageRfc822`<br>
  Specifies the media type "message/rfc822" , used for Internet mail messages.
 * `static MediaType TextPlainAscii`<br>
- Specifies the media type "text/plain" and the charset "US-ASCII", used for
- plain text data.
+ Specifies the media type "text/plain" and the "charset" parameter
+ "US-ASCII", used for plain text data.
 * `static MediaType TextPlainUtf8`<br>
- Specifies the media type "text/plain" and the charset "utf-8", used for
- Unicode plain text data.
+ Specifies the media type "text/plain" and the "charset" parameter "utf-8",
+ used for Unicode plain text data.
 
 ## Methods
 
 * `boolean equals(Object obj)`<br>
  Determines whether this object and another object are equal.
 * `String GetCharset()`<br>
- Gets this media type's charset parameter.
+ Gets this media type's "charset" parameter, naming a character encoding used
+ to represent text in the data that uses this media type.
 * `String GetParameter(String name)`<br>
- Gets the value of a parameter in this media type, such as "charset".
+ Gets the value of a parameter in this media type, such as "charset" or
+ "format".
 * `Map<String,String> getParameters()`<br>
  Gets a sorted list of the parameters contained in this media type object.
 * `String getSubType()`<br>
@@ -64,12 +66,12 @@
 
 ### TextPlainAscii
     public static final MediaType TextPlainAscii
-Specifies the media type "text/plain" and the charset "US-ASCII", used for
- plain text data.
+Specifies the media type "text/plain" and the "charset" parameter
+ "US-ASCII", used for plain text data.
 ### TextPlainUtf8
     public static final MediaType TextPlainUtf8
-Specifies the media type "text/plain" and the charset "utf-8", used for
- Unicode plain text data.
+Specifies the media type "text/plain" and the "charset" parameter "utf-8",
+ used for Unicode plain text data.
 ### MessageRfc822
     public static final MediaType MessageRfc822
 Specifies the media type "message/rfc822" , used for Internet mail messages.
@@ -164,20 +166,23 @@ Converts this object to a text string.
 
 ### GetCharset
     public String GetCharset()
-Gets this media type's charset parameter.
+Gets this media type's "charset" parameter, naming a character encoding used
+ to represent text in the data that uses this media type.
 
 **Returns:**
 
-* Returns the charset parameter, converted to ASCII lower-case, if it
- exists, or "us-ascii" if the media type is ill-formed (RFC2045 sec.
- 5.2), or if the media type is "text/plain" and doesn't have a charset
- parameter (see RFC2046), or the default charset, if any, for the
- media type if the charset parameter is absent. Returns an empty
- string in all other cases.
+* If the "charset" parameter exists, returns that parameter with the
+ basic upper-case letters A to Z (U + 0041 to U + 005A) converted to
+ lower case. Returns "us-ascii" instead if the media type is
+ ill-formed (RFC2045 sec. 5.2), or if the media type is "text/plain"
+ and doesn't have a "charset" parameter (see RFC2046), or the default
+ value for that parameter, if any, for the media type if the "charset"
+ parameter is absent. Returns an empty string in all other cases.
 
 ### GetParameter
     public String GetParameter(String name)
-Gets the value of a parameter in this media type, such as "charset".
+Gets the value of a parameter in this media type, such as "charset" or
+ "format".
 
 **Parameters:**
 
