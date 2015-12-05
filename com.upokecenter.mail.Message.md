@@ -398,7 +398,7 @@ Gets the name and value of a header field by index.
     public String GetHeader(String name)
 Gets the first instance of the header field with the specified name, using a
  basic case-insensitive comparison. (Two strings are equal in such a
- comparison, if they match after converting the basic-upper case
+ comparison, if they match after converting the basic upper-case
  letters A to Z (U + 0041 to U + 005A) in both strings to lower
  case.).
 
@@ -438,7 +438,7 @@ Removes all instances of the given header field from this message. If this
  is a multipart message, the header field is not removed from its body
  part headers. A basic case-insensitive comparison is used. (Two
  strings are equal in such a comparison, if they match after
- converting the basic-upper case letters A to Z (U + 0041 to U + 005A)
+ converting the basic upper-case letters A to Z (U + 0041 to U + 005A)
  in both strings to lower case.).
 
 **Parameters:**
