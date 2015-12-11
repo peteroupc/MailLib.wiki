@@ -10,6 +10,8 @@ A growable array of bytes.
  Initializes a new instance of the ArrayWriter class.
 * `ArrayWriter(int initialSize)`<br>
  Initializes a new instance of the ArrayWriter class.
+* `void Clear()`<br>
+ Offers a fast way to reset the length of the array writer's data to 0.
 * `byte[] ToArray()`<br>
  Generates an array of all bytes written so far to it.
 * `void write(byte[] src,
@@ -39,6 +41,9 @@ Initializes a new instance of the ArrayWriter class.
 
 * <code>initialSize</code> - A 32-bit signed integer.
 
+### Clear
+    public void Clear()
+Offers a fast way to reset the length of the array writer's data to 0.
 ### ToArray
     public byte[] ToArray()
 Generates an array of all bytes written so far to it.
@@ -57,7 +62,8 @@ Writes an 8-bit byte to the array.
 
 **Parameters:**
 
-* <code>byteValue</code> - A 32-bit signed integer.
+* <code>byteValue</code> - An integer containing the byte to write. Only the lower 8
+ bits of this value will be used.
 
 ### write
     public void write(byte[] src, int offset, int length)
