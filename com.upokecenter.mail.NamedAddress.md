@@ -149,8 +149,8 @@ Initializes a new instance of the NamedAddress class using the given name
 ### NamedAddress
     public NamedAddress(String groupName, List<NamedAddress> mailboxes)
 Initializes a new instance of the NamedAddress class. Takes a group name and
- several named email ((addresses instanceof parameters) ?
- (parameters)addresses : null), and forms a group with them.
+ several named email addresses as parameters, and forms a group with
+ them.
 
 **Parameters:**
 

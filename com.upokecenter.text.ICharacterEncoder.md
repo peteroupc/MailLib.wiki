@@ -35,8 +35,8 @@ Converts a Unicode code point to bytes and writes the bytes to an output
 
 * <code>output</code> - Output stream where the converted bytes will be written. The
  decoder can maintain internal state, including data on bytes already
- ((passed instanceof input) ? (input)passed : null), so this parameter
- should not change when using the same character encoder object.
+ passed as input, so this parameter should not change when using the
+ same character encoder object.
 
 **Returns:**
 
@@ -68,8 +68,8 @@ Converts a Unicode code point to bytes and writes the bytes to an output
 
 * <code>output</code> - Output stream where the converted bytes will be written. The
  decoder can maintain internal state, including data on bytes already
- ((passed instanceof input) ? (input)passed : null), so this parameter
- should not change when using the same character encoder object.
+ passed as input, so this parameter should not change when using the
+ same character encoder object.
 
 **Returns:**
 
