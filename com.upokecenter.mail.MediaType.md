@@ -9,7 +9,7 @@
  media type ("text"), namely, a plain text type ("plain"), and the
  parameters say that the data uses UTF-8, a Unicode character encoding
  ("charset=utf-8"). Other top-level types include "audio", "video",
- and "application".</p> <p>A media is sometimes known as a "MIME
+ and "application".</p> <p>A media type is sometimes known as a "MIME
  type", for Multipurpose Internet Mail Extensions, the standard that
  introduced media types.</p> <p>This type is immutable, meaning its
  values can't be changed once it' s created. To create a changeable
