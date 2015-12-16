@@ -1,6 +1,6 @@
 # com.upokecenter.text.NormalizingCharacterInput
 
-    public final class NormalizingCharacterInput extends Object implements ICharacterInput
+    public final class NormalizingCharacterInput extends Object
 
 <p>A character input class that implements the Unicode normalization
  algorithm and contains methods and functionality to test and convert
@@ -101,18 +101,6 @@
 * `static boolean IsNormalized(ICharacterInput chars,
             Normalization form)`<br>
  Determines whether the text provided by a character input is normalized.
-* `static boolean IsNormalized(int[] charArray,
-            Normalization form)`<br>
- Determines whether the given array of characters is in the given Unicode
- normalization form.
-* `static boolean IsNormalized(List<Integer> charList,
-            Normalization form)`<br>
- Determines whether the given list of characters is in the given Unicode
- normalization form.
-* `static boolean IsNormalized(String str,
-            Normalization form)`<br>
- Determines whether the given string is in the given Unicode normalization
- form.
 * `static String Normalize(String str,
          Normalization form)`<br>
  Converts a string to the given Unicode normalization form.
@@ -312,76 +300,9 @@ Converts a string to the given Unicode normalization form.
 
 * <code>NullPointerException</code> - The parameter <code>str</code> is null.
 
-### IsNormalized
-    public static boolean IsNormalized(String str, Normalization form)
-Determines whether the given string is in the given Unicode normalization
- form.
-
-**Parameters:**
-
-* <code>str</code> - An arbitrary string.
-
-* <code>form</code> - Specifies the normalization form to use when normalizing the
- text.
-
-**Returns:**
-
-* True if the given string is in the given Unicode normalization form;
- otherwise, false.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>str</code> is null.
-
-### IsNormalized
-    public static boolean IsNormalized(int[] charArray, Normalization form)
-Determines whether the given array of characters is in the given Unicode
- normalization form.
-
-**Parameters:**
-
-* <code>charArray</code> - An array of Unicode code points.
-
-* <code>form</code> - Specifies the normalization form to use when normalizing the
- text.
-
-**Returns:**
-
-* True if the given list of characters is in the given Unicode
- normalization form; otherwise, false.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter "charList" is null.
-
-### IsNormalized
-    public static boolean IsNormalized(List<Integer> charList, Normalization form)
-Determines whether the given list of characters is in the given Unicode
- normalization form.
-
-**Parameters:**
-
-* <code>charList</code> - A list of Unicode code points.
-
-* <code>form</code> - Specifies the normalization form to use when normalizing the
- text.
-
-**Returns:**
-
-* True if the given list of characters is in the given Unicode
- normalization form; otherwise, false.
-
-**Throws:**
-
-* <code>NullPointerException</code> - The parameter <code>charList</code> is null.
-
 ### ReadChar
     public int ReadChar()
 Reads a Unicode character from a data source.
-
-**Specified by:**
-
-* <code>ReadChar</code>&nbsp;in interface&nbsp;<code>ICharacterInput</code>
 
 **Returns:**
 
@@ -391,10 +312,6 @@ Reads a Unicode character from a data source.
 ### Read
     public int Read(int[] chars, int index, int length)
 Reads a sequence of Unicode code points from a data source.
-
-**Specified by:**
-
-* <code>Read</code>&nbsp;in interface&nbsp;<code>ICharacterInput</code>
 
 **Parameters:**
 

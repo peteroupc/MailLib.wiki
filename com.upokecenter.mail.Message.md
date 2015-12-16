@@ -96,6 +96,9 @@
 * `String GetHeader(String name)`<br>
  Gets the first instance of the header field with the specified name, using a
  basic case-insensitive comparison.
+* `String[] GetHeaderArray(String name)`<br>
+ Gets an array with the values of all header fields with the specified name,
+ using a basic case-insensitive comparison.
 * `List<Map.Entry<String,String>> getHeaderFields()`<br>
  Gets a snapshot of the header fields of this message, in the order they were
  added.
@@ -409,6 +412,28 @@ Gets the first instance of the header field with the specified name, using a
 
 * The value of the first header field with that name, or null if there
  is none.
+
+**Throws:**
+
+* <code>NullPointerException</code> - Name is null.
+
+### GetHeaderArray
+    public String[] GetHeaderArray(String name)
+Gets an array with the values of all header fields with the specified name,
+ using a basic case-insensitive comparison. (Two strings are equal in
+ such a comparison, if they match after converting the basic
+ upper-case letters A to Z (U + 0041 to U + 005A) in both strings to
+ lower case.).
+
+**Parameters:**
+
+* <code>name</code> - The name of a header field.
+
+**Returns:**
+
+* An array containing the values of all header fields with the given
+ name, in the order they appear in the message. The array will be
+ empty if no header field has that name.
 
 **Throws:**
 

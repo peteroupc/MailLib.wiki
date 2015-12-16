@@ -45,7 +45,7 @@
  Gets this media type's subtype.
 * `String getTopLevelType()`<br>
  Gets the name of this media type's top-level type (such as "text" or
- "audio".
+ "audio").
 * `String getTypeAndSubType()`<br>
  Gets the top level type and subtype of this media type, separated by a
  slash; for example, "text/plain".
@@ -86,7 +86,7 @@ Specifies the media type "application/octet-stream", used for arbitrary
 ### getTopLevelType
     public final String getTopLevelType()
 Gets the name of this media type's top-level type (such as "text" or
- "audio".
+ "audio").
 
 **Returns:**
 
