@@ -32,7 +32,7 @@ Specifies how a message body should be displayed or handled by a mail user
 * `boolean isInline()`<br>
  Gets a value indicating whether the disposition type is inline.
 * `static String MakeFilename(String str)`<br>
- Converts a filename from the Content-Disposition header to a suitable name
+ Converts a file name from the Content-Disposition header to a suitable name
  for saving data to a file.
 * `static ContentDisposition Parse(String dispoValue)`<br>
  Parses a content disposition string and returns a content disposition
@@ -131,7 +131,7 @@ Converts this object to a text string.
 
 ### MakeFilename
     public static String MakeFilename(String str)
-Converts a filename from the Content-Disposition header to a suitable name
+Converts a file name from the Content-Disposition header to a suitable name
  for saving data to a file. <p>Examples:</p>
  <p>"=?utf-8?q?hello=2Etxt?=" -&gt; "hello.txt" (RFC 2047
  encoding)</p> <p>"=?utf-8?q?long_filename?=" -&gt; "long filename"
@@ -151,9 +151,11 @@ Converts a filename from the Content-Disposition header to a suitable name
  frequently in Content-Disposition filenames); the value is decoded
  under RFC 2231 if possible; characters unsuitable for use in a
  filename (including the directory separators slash and backslash) are
- replaced with underscores; and the filename is truncated if it would
- otherwise be too long. The returned string will be in normalization
- form C. Returns an empty string if <code>str</code> is null.
+ replaced with underscores; spaces and tabs are collapsed to a single
+ space; leading and trailing spaces and tabs are removed; and the
+ filename is truncated if it would otherwise be too long. The returned
+ string will be in normalization form C. Returns an empty string if
+ <code>str</code> is null.
 
 ### GetParameter
     public String GetParameter(String name)

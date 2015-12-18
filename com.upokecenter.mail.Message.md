@@ -100,8 +100,8 @@
  Gets an array with the values of all header fields with the specified name,
  using a basic case-insensitive comparison.
 * `List<Map.Entry<String,String>> getHeaderFields()`<br>
- Gets a snapshot of the header fields of this message, in the order they were
- added.
+ Gets a snapshot of the header fields of this message, in the order in which
+ they appear in the message.
 * `List<Message> getParts()`<br>
  Gets a list of all the parts of this message.
 * `String getSubject()`<br>
@@ -255,9 +255,11 @@ Gets a list of addresses found in the From header field or fields.
 
 ### getHeaderFields
     public final List<Map.Entry<String,String>> getHeaderFields()
-Gets a snapshot of the header fields of this message, in the order they were
- added. For each item in the list, the key is the header field's name
- and the value is its value.
+Gets a snapshot of the header fields of this message, in the order in which
+ they appear in the message. For each item in the list, the key is the
+ header field's name (where any basic upper-case letters [U+0041 to U
+ + 005A] are converted to lower case) and the value is the header
+ field's value.
 
 **Returns:**
 
@@ -534,9 +536,9 @@ Sets the name and value of a header field by index.
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
- high as the number of header fieldss; or, the header field name is
- too long or contains an invalid character, or the header field's
- value is syntactically invalid.
+ high as the number of header fields; or, the header field name is too
+ long or contains an invalid character, or the header field's value is
+ syntactically invalid.
 
 * <code>NullPointerException</code> - The parameter <code>name</code> or <code>value</code> is
  null.
@@ -558,9 +560,9 @@ Sets the value of a header field by index without changing its name.
 **Throws:**
 
 * <code>IllegalArgumentException</code> - The parameter <code>index</code> is 0 or at least as
- high as the number of header fieldss; or, the header field name is
- too long or contains an invalid character, or the header field's
- value is syntactically invalid.
+ high as the number of header fields; or, the header field name is too
+ long or contains an invalid character, or the header field's value is
+ syntactically invalid.
 
 * <code>NullPointerException</code> - The parameter <code>value</code> is null.
 
@@ -593,7 +595,8 @@ Sets the value of this message's header field. If a header field with the
 ### SetHtmlBody
     public Message SetHtmlBody(String str)
 Sets the body of this message to the specified string in HTML format. The
- character sequences CR, LF, and CR/LF will be converted to CR/LF line
+ character sequences CR (carriage return, "\r", U+000D), LF (line
+ feed, "\n" , U+000A), and CR/LF will be converted to CR/LF line
  breaks. Unpaired surrogate code points will be replaced with
  replacement characters.
 
@@ -612,8 +615,9 @@ Sets the body of this message to the specified string in HTML format. The
 ### SetTextAndHtml
     public Message SetTextAndHtml(String text, String html)
 Sets the body of this message to a multipart body with plain text and HTML
- versions of the same message. The character sequences CR, LF, and
- CR/LF will be converted to CR/LF line breaks. Unpaired surrogate code
+ versions of the same message. The character sequences CR (carriage
+ return, "\r" , U+000D), LF (line feed, "\n", U + 000A), and CR/LF
+ will be converted to CR/LF line breaks. Unpaired surrogate code
  points will be replaced with replacement characters.
 
 **Parameters:**
@@ -634,9 +638,11 @@ Sets the body of this message to a multipart body with plain text and HTML
 ### SetTextBody
     public Message SetTextBody(String str)
 Sets the body of this message to the specified plain text string. The
- character sequences CR, LF, and CR/LF will be converted to CR/LF line
+ character sequences CR (carriage return, "\r" , U+000D), LF (line
+ feed, "\n" , U+000A), and CR/LF will be converted to CR/LF line
  breaks. Unpaired surrogate code points will be replaced with
- replacement characters.
+ replacement characters. This method changes this message's media type
+ to plain text.
 
 **Parameters:**
 
