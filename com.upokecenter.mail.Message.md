@@ -116,6 +116,8 @@
  Sets the body of this message to the given byte array.
 * `void setContentDisposition(ContentDisposition value)`<br>
 * `void setContentType(MediaType value)`<br>
+* `Message SetCurrentDate()`<br>
+ Sets this message's Date header field to the current time as its value.
 * `Message SetHeader(int index,
          Map.Entry<String,String> header)`<br>
  Sets the name and value of a header field by index.
@@ -180,6 +182,14 @@ Initializes a new instance of the Message class. Reads from the given byte
     public Message()
 Initializes a new instance of the Message class. The message will be plain
  text and have an artificial From address.
+### SetCurrentDate
+    public Message SetCurrentDate()
+Sets this message's Date header field to the current time as its value.
+
+**Returns:**
+
+* This object.
+
 ### getBccAddresses
     public final List<NamedAddress> getBccAddresses()
 Gets a list of addresses found in the BCC header field or fields.
@@ -212,7 +222,8 @@ Gets a list of addresses found in the CC header field or fields.
 ### getContentDisposition
     public final ContentDisposition getContentDisposition()
 Gets this message's content disposition. The content disposition specifies
- how a user agent should handle or otherwise display this message.
+ how a user agent should handle or otherwise display this message. Can
+ be set to null.
 
 **Returns:**
 
@@ -295,7 +306,9 @@ Gets a list of addresses found in the To header field or fields.
 
 ### AddHeader
     public Message AddHeader(Map.Entry<String,String> header)
-Adds a header field to the end of the message's header.
+Adds a header field to the end of the message's header. <p>Updates the
+ ContentType and ContentDisposition properties if those header fields
+ have been modified by this method.</p>
 
 **Parameters:**
 
@@ -317,7 +330,9 @@ Adds a header field to the end of the message's header.
 
 ### AddHeader
     public Message AddHeader(String name, String value)
-Adds a header field to the end of the message's header.
+Adds a header field to the end of the message's header. <p>Updates the
+ ContentType and ContentDisposition properties if those header fields
+ have been modified by this method.</p>
 
 **Parameters:**
 
@@ -444,7 +459,9 @@ Gets an array with the values of all header fields with the specified name,
 
 ### RemoveHeader
     public Message RemoveHeader(int index)
-Removes a header field by index.
+Removes a header field by index. <p>Updates the ContentType and
+ ContentDisposition properties if those header fields have been
+ modified by this method.</p>
 
 **Parameters:**
 
@@ -466,7 +483,9 @@ Removes all instances of the given header field from this message. If this
  part headers. A basic case-insensitive comparison is used. (Two
  strings are equal in such a comparison, if they match after
  converting the basic upper-case letters A to Z (U + 0041 to U + 005A)
- in both strings to lower case.).
+ in both strings to lower case.). <p>Updates the ContentType and
+ ContentDisposition properties if those header fields have been
+ modified by this method.</p> s.
 
 **Parameters:**
 
@@ -495,7 +514,9 @@ Sets the body of this message to the given byte array. This method doesn't
 
 ### SetHeader
     public Message SetHeader(int index, Map.Entry<String,String> header)
-Sets the name and value of a header field by index.
+Sets the name and value of a header field by index. <p>Updates the
+ ContentType and ContentDisposition properties if those header fields
+ have been modified by this method.</p>
 
 **Parameters:**
 
@@ -520,7 +541,9 @@ Sets the name and value of a header field by index.
 
 ### SetHeader
     public Message SetHeader(int index, String name, String value)
-Sets the name and value of a header field by index.
+Sets the name and value of a header field by index. <p>Updates the
+ ContentType and ContentDisposition properties if those header fields
+ have been modified by this method.</p>
 
 **Parameters:**
 
@@ -547,6 +570,8 @@ Sets the name and value of a header field by index.
 ### SetHeader
     public Message SetHeader(int index, String value)
 Sets the value of a header field by index without changing its name.
+ <p>Updates the ContentType and ContentDisposition properties if those
+ header fields have been modified by this method.</p>
 
 **Parameters:**
 
@@ -572,7 +597,9 @@ Sets the value of a header field by index without changing its name.
 Sets the value of this message's header field. If a header field with the
  same name exists, its value is replaced. If the header field's name
  occurs more than once, only the first instance of the header field is
- replaced.
+ replaced. <p>Updates the ContentType and ContentDisposition
+ properties if those header fields have been modified by this
+ method.</p>
 
 **Parameters:**
 
