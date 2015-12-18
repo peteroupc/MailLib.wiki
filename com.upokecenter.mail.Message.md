@@ -257,8 +257,8 @@ Gets a list of addresses found in the From header field or fields.
     public final List<Map.Entry<String,String>> getHeaderFields()
 Gets a snapshot of the header fields of this message, in the order in which
  they appear in the message. For each item in the list, the key is the
- header field's name (where any basic upper-case letters [U+0041 to U
- + 005A] are converted to lower case) and the value is the header
+ header field's name (where any basic upper-case letters [U + 0041 to
+ U + 005A] are converted to lower case) and the value is the header
  field's value.
 
 **Returns:**
@@ -352,7 +352,8 @@ Generates this message's data in text form. <p>The generated message will
  <code>me@[header-name]-address.invalid</code> as the address (a
  <code>.invalid</code> address is a reserved address that can never belong
  to anyone). The generated message should always have a From header
- field.</p>
+ field.</p> <p>If a Date header field doesn't exist, a Date field will
+ be generated using the current local time.</p>
 
 **Returns:**
 
@@ -638,7 +639,7 @@ Sets the body of this message to a multipart body with plain text and HTML
 ### SetTextBody
     public Message SetTextBody(String str)
 Sets the body of this message to the specified plain text string. The
- character sequences CR (carriage return, "\r" , U+000D), LF (line
+ character sequences CR (carriage return, "\r", U+000D), LF (line
  feed, "\n" , U+000A), and CR/LF will be converted to CR/LF line
  breaks. Unpaired surrogate code points will be replaced with
  replacement characters. This method changes this message's media type
