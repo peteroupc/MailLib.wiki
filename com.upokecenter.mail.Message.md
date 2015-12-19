@@ -185,6 +185,9 @@ Initializes a new instance of the Message class. The message will be plain
 ### SetCurrentDate
     public Message SetCurrentDate()
 Sets this message's Date header field to the current time as its value.
+ <p>This method can be used when the message is considered complete
+ and ready to be generated, for example, using the "Generate()"
+ method.</p>
 
 **Returns:**
 
@@ -367,8 +370,13 @@ Generates this message's data in text form. <p>The generated message will
  <code>me@[header-name]-address.invalid</code> as the address (a
  <code>.invalid</code> address is a reserved address that can never belong
  to anyone). The generated message should always have a From header
- field.</p> <p>If a Date header field doesn't exist, a Date field will
- be generated using the current local time.</p>
+ field.</p> <p>If a Date and/or Message-ID header field doesn't exist,
+ a field with that name will be generated (using the current local
+ time for the Date field).</p> <p>When encoding the message's body, if
+ the message has a text content type ("text/*"), the line breaks are a
+ CR byte (carriage return, 0x0d) followed by an LF byte (line feed,
+ 0x0a), CR alone, or LF alone. If the message has any other content
+ type, only CR followed by LF is considered a line break.</p>
 
 **Returns:**
 
