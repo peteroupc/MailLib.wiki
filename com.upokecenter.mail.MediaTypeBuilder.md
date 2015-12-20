@@ -7,9 +7,11 @@ A mutable media type object.
 ## Methods
 
 * `MediaTypeBuilder()`<br>
- Initializes a new instance of the MediaTypeBuilder class.
+ Initializes a new instance of the MediaTypeBuilder class, using the type
+ "application/octet-stream".
 * `MediaTypeBuilder(MediaType mt)`<br>
- Initializes a new instance of the MediaTypeBuilder class.
+ Initializes a new instance of the MediaTypeBuilder class using the data from
+ another media type.
 * `MediaTypeBuilder(String type,
                 String subtype)`<br>
  Initializes a new instance of the MediaTypeBuilder class.
@@ -40,9 +42,11 @@ A mutable media type object.
 ## Constructors
 
 * `MediaTypeBuilder()`<br>
- Initializes a new instance of the MediaTypeBuilder class.
+ Initializes a new instance of the MediaTypeBuilder class, using the type
+ "application/octet-stream".
 * `MediaTypeBuilder(MediaType mt)`<br>
- Initializes a new instance of the MediaTypeBuilder class.
+ Initializes a new instance of the MediaTypeBuilder class using the data from
+ another media type.
 * `MediaTypeBuilder(String type,
                 String subtype)`<br>
  Initializes a new instance of the MediaTypeBuilder class.
@@ -51,10 +55,12 @@ A mutable media type object.
 
 ### MediaTypeBuilder
     public MediaTypeBuilder()
-Initializes a new instance of the MediaTypeBuilder class.
+Initializes a new instance of the MediaTypeBuilder class, using the type
+ "application/octet-stream".
 ### MediaTypeBuilder
     public MediaTypeBuilder(MediaType mt)
-Initializes a new instance of the MediaTypeBuilder class.
+Initializes a new instance of the MediaTypeBuilder class using the data from
+ another media type.
 
 **Parameters:**
 
@@ -70,9 +76,9 @@ Initializes a new instance of the MediaTypeBuilder class.
 
 **Parameters:**
 
-* <code>type</code> - A string object.
+* <code>type</code> - The media type's top-level type.
 
-* <code>subtype</code> - Another string object.
+* <code>subtype</code> - The media type's subtype.
 
 ### getTopLevelType
     public final String getTopLevelType()
