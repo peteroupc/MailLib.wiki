@@ -212,7 +212,10 @@ Gets the top level type and subtype of this media type, separated by a
 
 ### Parse
     public static MediaType Parse(String mediaTypeValue)
-Parses a media type string and returns a media type object.
+Parses a media type string and returns a media type object. This method
+ checks the syntactic validity of the string, but not whether it has
+ all parameters it's required to have or whether the parameters
+ themselves are set to valid values for the parameter.
 
 **Parameters:**
 
@@ -227,7 +230,10 @@ Parses a media type string and returns a media type object.
 ### Parse
     public static MediaType Parse(String str, MediaType defaultValue)
 Parses a media type string and returns a media type object, or the default
- value if the string is invalid.
+ value if the string is invalid. This method checks the syntactic
+ validity of the string, but not whether it has all parameters it's
+ required to have or whether the parameters themselves are set to
+ valid values for the parameter.
 
 **Parameters:**
 

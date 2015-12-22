@@ -113,7 +113,7 @@
  Removes a header field by index.
 * `Message RemoveHeader(String name)`<br>
  Removes all instances of the given header field from this message.
-* `void SetBody(byte[] bytes)`<br>
+* `Message SetBody(byte[] bytes)`<br>
  Sets the body of this message to the given byte array.
 * `void setContentDisposition(ContentDisposition value)`<br>
 * `void setContentType(MediaType value)`<br>
@@ -510,13 +510,17 @@ Removes all instances of the given header field from this message. If this
 * <code>NullPointerException</code> - The parameter <code>name</code> is null.
 
 ### SetBody
-    public void SetBody(byte[] bytes)
+    public Message SetBody(byte[] bytes)
 Sets the body of this message to the given byte array. This method doesn't
  make a copy of that byte array.
 
 **Parameters:**
 
 * <code>bytes</code> - A byte array.
+
+**Returns:**
+
+* This object.
 
 **Throws:**
 
