@@ -87,6 +87,8 @@
  Gets this message's content disposition.
 * `MediaType getContentType()`<br>
  Gets this message's media type.
+* `int[] GetDate()`<br>
+ Gets the date and time extracted from this message's Date header field.
 * `String getFileName()`<br>
  Gets a filename suggested by this message for saving the message's body to a
  file.
@@ -119,6 +121,8 @@
 * `void setContentType(MediaType value)`<br>
 * `Message SetCurrentDate()`<br>
  Sets this message's Date header field to the current time as its value.
+* `Message SetDate(int[] dateTime)`<br>
+ Sets this message's Date header field to the given date and time.
 * `Message SetHeader(int index,
          Map.Entry<String,String> header)`<br>
  Sets the name and value of a header field by index.
@@ -396,6 +400,64 @@ Gets the byte array for this message's body. This method doesn't make a copy
 **Returns:**
 
 * A byte array.
+
+### GetDate
+    public int[] GetDate()
+Gets the date and time extracted from this message's Date header field. Each
+ element of the array (starting from 0) is as follows: <ul> <li>0 -
+ The year. For example, a value 2000 means 2000 C.E.</li> <li>1 -
+ Month of the year, from 1 (January) through 12 (December).</li> <li>2
+ - Day of the month, from 1 through 31.</li> <li>3 - Hour of the day,
+ from 0 through 23.</li> <li>4 - Minute of the hour, from 0 through
+ 59.</li> <li>5 - Second of the minute, from 0 through 60 (this value
+ can go up to 60 to accommodate leap seconds). (Leap seconds are
+ additional seconds added to adjust international atomic time, or TAI,
+ to an approximation of astronomical time known as coordinated
+ universal time, or UTC.)</li> <li>6 - Milliseconds of the second,
+ from 0 through 999. Will always be 0.</li> <li>7 - Number of minutes
+ to subtract from this date and time to get global time. This number
+ can be positive or negative.</li></ul>
+
+**Returns:**
+
+* An array containing eight elements. Returns null if the Date header
+ doesn't exist, if the Date field is syntactically or semantically
+ invalid, or if the field's year would overflow a 32-bit signed
+ integer.
+
+### SetDate
+    public Message SetDate(int[] dateTime)
+Sets this message's Date header field to the given date and time.
+
+**Parameters:**
+
+* <code>dateTime</code> - An array containing eight elements. Each element of the
+ array (starting from 0) is as follows: <ul> <li>0 - The year. For
+ example, a value 2000 means 2000 C.E.</li> <li>1 - Month of the year,
+ from 1 (January) through 12 (December).</li> <li>2 - Day of the
+ month, from 1 through 31.</li> <li>3 - Hour of the day, from 0
+ through 23.</li> <li>4 - Minute of the hour, from 0 through 59.</li>
+ <li>5 - Second of the minute, from 0 through 60 (this value can go up
+ to 60 to accommodate leap seconds). (Leap seconds are additional
+ seconds added to adjust international atomic time, or TAI, to an
+ approximation of astronomical time known as coordinated universal
+ time, or UTC.)</li> <li>6 - Milliseconds of the second, from 0
+ through 999. This value is not used to generate the date string, but
+ must still be valid.</li> <li>7 - Number of minutes to subtract from
+ this date and time to get global time. This number can be positive or
+ negative.</li></ul>.
+
+**Returns:**
+
+* This object.
+
+**Throws:**
+
+* <code>IllegalArgumentException</code> - The parameter <code>dateTime</code> contains fewer than
+ eight elements, contains invalid values, or contains a year less than
+ 0.
+
+* <code>NullPointerException</code> - The parameter <code>dateTime</code> is null.
 
 ### GetBodyMessage
     public Message GetBodyMessage()
