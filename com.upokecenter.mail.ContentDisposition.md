@@ -157,6 +157,11 @@ Converts a file name from the Content-Disposition header to a suitable name
  string will be in normalization form C. Returns an empty string if
  <code>str</code> is null.
 
+**Throws:**
+
+* <code>NullPointerException</code> - The parameter "name" or <code>str</code> or
+ "dispoValue" or "dispositionValue" is null.
+
 ### GetParameter
     public String GetParameter(String name)
 Gets a parameter from this disposition object.
