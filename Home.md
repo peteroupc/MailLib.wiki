@@ -42,5 +42,4 @@ A character input class that implements the Unicode normalization
 * [com.upokecenter.text.Normalization](wiki/com.upokecenter.text.Normalization) -
 Represents a Unicode normalization form.
 
-* [com.upokecenter.util.DataUtilities](wiki/com.upokecenter.util.DataUtilities) -
-Contains methods useful for reading and writing strings.
+* [com.upokecenter.util.DataUtilities](wiki/com.upokecenter.util.DataUtilities) - &nbsp;
