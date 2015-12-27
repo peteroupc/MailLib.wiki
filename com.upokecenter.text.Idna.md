@@ -34,8 +34,8 @@ Tries to encode each label of a domain name into Punycode.
 **Returns:**
 
 * The domain name where each label with code points outside the Basic
- Latin range (U + 0000 to U + 007F) is encoded into Punycode. Labels
- where this is not possible remain unchanged.
+ Latin range (U + 0000 to U + 007F) is encoded into Punycode. Labels where
+ this is not possible remain unchanged.
 
 **Throws:**
 

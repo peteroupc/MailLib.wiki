@@ -50,9 +50,9 @@
  <code>windows-1252</code> , even though it's not an IANA registered
  alias.</li> <li>The following deviations involve encoded words under
  RFC 2047:</li> <li>(a) If a sequence of encoded words decodes to a
- string with a CTL character (U + 007F, or a character less than U +
- 0020 and not TAB) after being converted to Unicode, the encoded words
- are left un-decoded.</li> <li>(b) This implementation can decode an
+ string with a CTL character (U + 007F, or a character less than U + 0020
+ and not TAB) after being converted to Unicode, the encoded words are
+ left un-decoded.</li> <li>(b) This implementation can decode an
  encoded word that uses ISO-2022-JP (the only supported encoding that
  uses code switching) even if the encoded word's payload ends in a
  different mode from "ASCII mode". (Each encoded word still starts in
@@ -278,7 +278,7 @@ Gets a list of addresses found in the From header field or fields.
     public final List<Map.Entry<String,String>> getHeaderFields()
 Gets a snapshot of the header fields of this message, in the order in which
  they appear in the message. For each item in the list, the key is the
- header field's name (where any basic upper-case letters [U + 0041 to
+ header field's name (where any basic upper-case letters [U+0041 to
  U + 005A] are converted to lower case) and the value is the header
  field's value.
 
@@ -493,8 +493,7 @@ Gets the name and value of a header field by index.
 Gets the first instance of the header field with the specified name, using a
  basic case-insensitive comparison. (Two strings are equal in such a
  comparison, if they match after converting the basic upper-case
- letters A to Z (U + 0041 to U + 005A) in both strings to lower
- case.).
+ letters A to Z (U + 0041 to U + 005A) in both strings to lower case.).
 
 **Parameters:**
 
@@ -514,8 +513,8 @@ Gets the first instance of the header field with the specified name, using a
 Gets an array with the values of all header fields with the specified name,
  using a basic case-insensitive comparison. (Two strings are equal in
  such a comparison, if they match after converting the basic
- upper-case letters A to Z (U + 0041 to U + 005A) in both strings to
- lower case.).
+ upper-case letters A to Z (U + 0041 to U + 005A) in both strings to lower
+ case.).
 
 **Parameters:**
 
@@ -556,8 +555,8 @@ Removes all instances of the given header field from this message. If this
  is a multipart message, the header field is not removed from its body
  part headers. A basic case-insensitive comparison is used. (Two
  strings are equal in such a comparison, if they match after
- converting the basic upper-case letters A to Z (U + 0041 to U + 005A)
- in both strings to lower case.). <p>Updates the ContentType and
+ converting the basic upper-case letters A to Z (U + 0041 to U + 005A) in
+ both strings to lower case.). <p>Updates the ContentType and
  ContentDisposition properties if those header fields have been
  modified by this method.</p>
 
@@ -722,9 +721,9 @@ Sets the body of this message to the specified string in HTML format. The
     public Message SetTextAndHtml(String text, String html)
 Sets the body of this message to a multipart body with plain text and HTML
  versions of the same message. The character sequences CR (carriage
- return, "\r" , U+000D), LF (line feed, "\n", U + 000A), and CR/LF
- will be converted to CR/LF line breaks. Unpaired surrogate code
- points will be replaced with replacement characters.
+ return, "\r" , U+000D), LF (line feed, "\n", U+000A), and CR/LF will
+ be converted to CR/LF line breaks. Unpaired surrogate code points
+ will be replaced with replacement characters.
 
 **Parameters:**
 
